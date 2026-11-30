@@ -4,6 +4,11 @@ from django.contrib.auth import authenticate
 from django.core.exceptions import ValidationError
 from .models import User
 
+# Whitelisted test emails explicitly allowed to hold multiple accounts/actors
+MULTI_ACCOUNT_TEST_EMAILS = {
+    "rezegahmed@hotmail.fr",
+}
+
 
 class LoginForm(AuthenticationForm):
     """
@@ -63,6 +68,10 @@ class BaseRegisterForm(forms.ModelForm):
             })
         for name in ("password1", "password2"):
             self.fields[name].widget.attrs["placeholder"] = "••••••••"
+
+    def clean_email(self):
+        email = (self.cleaned_data.get("email") or "").strip().lower()
+        return email
 
     def clean_password2(self):
         password = self.cleaned_data.get("password2")

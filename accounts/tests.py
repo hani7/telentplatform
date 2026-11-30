@@ -65,3 +65,46 @@ class RegistrationTests(TestCase):
                 self.assertTrue(OTPCode.objects.filter(user=user, is_used=False).exists())
                 self.assertEqual(self.client.session["otp_user_id"], user.pk)
         self.assertEqual(send_email.call_count, 4)
+
+    @patch("accounts.views._send_otp_email")
+    def test_test_email_can_register_and_login_multiple_actors(self, send_email):
+        test_email = "rezegahmed@hotmail.fr"
+        for idx, role in enumerate(User.Role.values, start=1):
+            username = f"ahmed_{role.lower()}"
+            password = f"football-pass-{idx}-2026"
+            response = self.client.post(
+                reverse(f"accounts:register_{role.lower()}"),
+                self.payload(
+                    email=test_email,
+                    username=username,
+                    password1=password,
+                    password2=password,
+                ),
+            )
+            self.assertRedirects(response, reverse("accounts:verify_otp"))
+            user = User.objects.get(username=username)
+            self.assertEqual(user.email, test_email)
+            self.assertEqual(user.role, role)
+
+        self.assertEqual(User.objects.filter(email=test_email).count(), 4)
+        self.assertEqual(send_email.call_count, 4)
+
+        # Login by username works for each actor, and login by shared email resolves matching password
+        for idx, role in enumerate(User.Role.values, start=1):
+            username = f"ahmed_{role.lower()}"
+            password = f"football-pass-{idx}-2026"
+            self.client.logout()
+            login_by_username = self.client.post(
+                reverse("accounts:login"),
+                {"username": username, "password": password},
+            )
+            self.assertEqual(login_by_username.status_code, 302)
+            self.assertEqual(int(self.client.session["_auth_user_id"]), User.objects.get(username=username).pk)
+
+            self.client.logout()
+            login_by_email = self.client.post(
+                reverse("accounts:login"),
+                {"username": test_email, "password": password},
+            )
+            self.assertEqual(login_by_email.status_code, 302)
+            self.assertEqual(int(self.client.session["_auth_user_id"]), User.objects.get(username=username).pk)

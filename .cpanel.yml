@@ -2,8 +2,8 @@
 deployment:
   tasks:
     - export DEPLOYPATH="${PWD}"
-    - export VENV_BIN="$(find "$HOME/virtualenv" -maxdepth 4 -type f -name python 2>/dev/null | head -n 1 | xargs -r dirname)"
-    - export PY_BIN="${VENV_BIN:-$(dirname "$(command -v python3)")}"
+    - export PY_EXE="$(find "$HOME/virtualenv" -maxdepth 4 \( -type f -o -type l \) -name python 2>/dev/null | head -n 1)"
+    - export PY_BIN="$(dirname "${PY_EXE:-$(command -v python3)}")"
     - "$PY_BIN/pip" install -r "$DEPLOYPATH/requirements.txt" --quiet
     - "$PY_BIN/python" "$DEPLOYPATH/manage.py" migrate --noinput
     - "$PY_BIN/python" "$DEPLOYPATH/manage.py" collectstatic --noinput

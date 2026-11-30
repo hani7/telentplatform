@@ -14,22 +14,32 @@ class FlexibleAuthBackend(ModelBackend):
             return None
 
         identifier = username.strip()
+        if not identifier:
+            return None
 
-        try:
-            # Try to find user by username, email, or phone (case-insensitive for email)
-            user = User.objects.get(
-                Q(username__iexact=identifier) |
-                Q(email__iexact=identifier) |
-                Q(phone=identifier)
+        # 1. Exact username lookup first (usernames are unique across actors)
+        exact_user = User.objects.filter(username__iexact=identifier).first()
+        if exact_user is not None:
+            if exact_user.check_password(password) and self.user_can_authenticate(exact_user):
+                return exact_user
+            return None
+
+        # 2. Email or phone lookup (supports multiple test/actor accounts per email)
+        candidates = (
+            User.objects.filter(
+                Q(email__iexact=identifier) | Q(phone=identifier)
             )
-        except User.DoesNotExist:
+            .distinct()
+            .order_by("-is_verified", "-last_login", "-date_joined", "-id")
+        )
+
+        matched_any_candidate = False
+        for candidate in candidates:
+            matched_any_candidate = True
+            if candidate.check_password(password) and self.user_can_authenticate(candidate):
+                return candidate
+
+        if not matched_any_candidate:
             # Run default password hasher to mitigate timing attacks
             User().set_password(password)
-            return None
-        except User.MultipleObjectsReturned:
-            # If multiple users share the same identifier (shouldn't happen), deny
-            return None
-
-        if user.check_password(password) and self.user_can_authenticate(user):
-            return user
         return None
