@@ -31,8 +31,44 @@ class LoginForm(AuthenticationForm):
 class BaseRegisterForm(forms.ModelForm):
     password1 = forms.CharField(
         label="Mot de passe",
+        min_length=8,
+        help_text="Au moins 8 caractères",
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"})
     )
+    password2 = forms.CharField(
+        label="Confirmer le mot de passe",
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+    )
+    terms = forms.BooleanField(label="Conditions d’utilisation", required=True)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].required = True
+        self.order_fields([
+            "email", "username", "first_name", "last_name",
+            "password1", "password2", "terms", "phone",
+        ])
+        placeholders = {
+            "email": "vous@exemple.com", "username": "Choisissez un identifiant",
+            "first_name": "Votre prénom", "last_name": "Votre nom",
+        }
+        autocomplete = {
+            "email": "email", "username": "username",
+            "first_name": "given-name", "last_name": "family-name",
+        }
+        for name, placeholder in placeholders.items():
+            self.fields[name].widget.attrs.update({
+                "placeholder": placeholder, "data-placeholder": name,
+                "autocomplete": autocomplete[name],
+            })
+        for name in ("password1", "password2"):
+            self.fields[name].widget.attrs["placeholder"] = "••••••••"
+
+    def clean_password2(self):
+        password = self.cleaned_data.get("password2")
+        if self.cleaned_data.get("password1") and password != self.cleaned_data["password1"]:
+            raise ValidationError("Les mots de passe ne correspondent pas.")
+        return password
 
     class Meta:
         model = User

@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071f18">
+  <title>Administration — FOOTOP</title>
+  <link rel="stylesheet" href="{% static 'css/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin_portal.css' %}?v=14">
+</head>
+<body class="admin-login-page">
+  <main class="admin-login">
+    <section class="login-visual">
+      <a class="admin-brand light" href="{% url 'home' %}"><img class="admin-brand-img" src="{% static 'img/core-img/footop-admin-logo.png' %}" alt="FOOTOP"></a>
+      <div class="visual-copy">
+        <p class="kicker">La performance commence ici</p>
+        <h1>Le talent mérite d’être <em>vu.</em></h1>
+        <p>Pilotez l’écosystème FOOTOP depuis un espace unique, clair et sécurisé.</p>
+        <div class="visual-stats"><span><strong>4</strong> communautés</span><span><strong>1</strong> vision</span><span><strong>100%</strong> connecté</span></div>
+      </div>
+      <small>© 2026 FOOTOP — Talent Platform</small>
+    </section>
+    <section class="login-form-panel">
+      <form method="post" class="admin-login-form">
+        {% csrf_token %}
+        <div class="login-panel-brand" style="margin-bottom: 20px;">
+          <img src="{% static 'img/core-img/footop-admin-logo.png' %}" alt="FOOTOP" style="max-height: 40px; width: auto; object-fit: contain;">
+        </div>
+        <p class="kicker">Espace sécurisé</p>
+        <h2>Bon retour.</h2>
+        <p class="muted">Connectez-vous avec un compte administrateur.</p>
+        {% if messages %}{% for message in messages %}<div class="notice success">{{ message }}</div>{% endfor %}{% endif %}
+        {% if form.non_field_errors %}<div class="notice error">{{ form.non_field_errors|striptags }}</div>{% endif %}
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        <div class="control"><i class="ti ti-user"></i>{{ form.username }}</div>
+        <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        <div class="control"><i class="ti ti-lock"></i>{{ form.password }}<button type="button" class="password-toggle" aria-label="Afficher le mot de passe"><i class="ti ti-eye"></i></button></div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="login-submit" type="submit">Se connecter <i class="ti ti-arrow-right"></i></button>
+        <a class="back-site" href="{% url 'home' %}"><i class="ti ti-arrow-left"></i> Retour au site</a>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.querySelector('.password-toggle').addEventListener('click',function(){const input=document.querySelector('#id_password');input.type=input.type==='password'?'text':'password';this.querySelector('i').className=input.type==='password'?'ti ti-eye':'ti ti-eye-off'});
+    // A login form restored with the browser Back button contains a stale CSRF token.
+    window.addEventListener('pageshow', function(event){if(event.persisted){window.location.reload()}});
+    if ('caches' in window) caches.delete('footop-v1');
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(function(registration){if(registration) registration.update()});
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{% block language %}fr{% endblock %}" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#031b12">
+  <title>{% block title %}Créer un compte — FOOTOP{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/icons/icon-96x96.png' %}">
+  <link rel="stylesheet" href="{% static 'css/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/registration.css' %}?v=5">
+  <script src="{% static 'js/registration.js' %}?v=2" defer></script>
+</head>
+<body class="{% block page_class %}account-page{% endblock %}" data-role="{{ role|default:'PLAYER' }}">
+  <div class="registration-shell">
+    <header class="registration-header">
+      <a class="back-button" href="{% block back_url %}{% url 'accounts:register_role' %}{% endblock %}" aria-label="Retour" data-aria="back"><i class="ti ti-arrow-left" aria-hidden="true"></i></a>
+      {% block header_brand %}<a href="{% url 'home' %}" class="registration-brand" aria-label="FOOTOP"><span class="brand-mark" aria-hidden="true"></span><span>FOOT<span class="gold">OP</span></span></a>{% endblock %}
+      {% block languages %}{% endblock %}
+    </header>
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

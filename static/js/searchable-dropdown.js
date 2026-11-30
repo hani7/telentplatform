@@ -36,6 +36,17 @@
     .sd-trigger .sd-val.placeholder { color:rgba(255,255,255,.38); }
     .sd-trigger .sd-arrow { color:rgba(255,255,255,.45); font-size:.8rem; flex-shrink:0; transition:transform .2s; }
 
+    /* ── Inside .input-wrap (seamless) ── */
+    .sd-wrap.in-input-wrap { position:static; margin:0; width:100%; height:100%; display:flex; align-items:center; }
+    .sd-trigger.in-input-wrap {
+      background:transparent !important; border:none !important; border-radius:0 !important;
+      padding:0 36px 0 42px !important; width:100% !important; height:100% !important;
+      box-shadow:none !important; margin:0 !important;
+    }
+    .sd-trigger.in-input-wrap .sd-val { color:#fff; font-size:.85rem; font-weight:500; }
+    .sd-trigger.in-input-wrap .sd-val.placeholder { color:rgba(255,255,255,.45); }
+    .sd-trigger.in-input-wrap .sd-arrow { display:none !important; }
+
     /* ── Popup overlay ── */
     .sd-overlay {
       position:fixed; inset:0; z-index:9000;
@@ -189,21 +200,22 @@
     select.dataset.sdDone = '1';
     select.classList.add('sd-hidden-select');
 
+    const inWrap = !!select.closest('.input-wrap');
     const wrap    = document.createElement('div');
-    wrap.className = 'sd-wrap';
+    wrap.className = 'sd-wrap' + (inWrap ? ' in-input-wrap' : '');
 
     const selOpt  = select.options[select.selectedIndex];
     const hasVal  = selOpt && selOpt.value;
 
     const trigger = document.createElement('div');
-    trigger.className = 'sd-trigger';
+    trigger.className = 'sd-trigger' + (inWrap ? ' in-input-wrap' : '');
     trigger.setAttribute('role', 'button');
     trigger.setAttribute('tabindex', '0');
     trigger.innerHTML = `
-      <span class="sd-val ${hasVal ? '' : 'placeholder'}">${hasVal ? selOpt.text : 'Sélectionner…'}</span>
-      <span class="sd-arrow">▼</span>`;
+      <span class="sd-val ${hasVal ? '' : 'placeholder'}">${hasVal ? selOpt.text : 'Sélectionnez'}</span>
+      ${inWrap ? '' : '<span class="sd-arrow">▼</span>'}`;
 
-    const label = select.closest('.col-6, .col-4, .col-12, .fsi, .fc')
+    const label = select.closest('.col-6, .col-5, .col-4, .col-3, .col-12, .fsi, .fc')
                         ?.querySelector('.fl, label')?.textContent?.trim() || '';
 
     trigger.addEventListener('click', () => openOverlay(select, trigger, label));
@@ -214,7 +226,7 @@
       const cur = select.options[select.selectedIndex];
       const valEl = trigger.querySelector('.sd-val');
       if (cur && cur.value) { valEl.textContent = cur.text; valEl.classList.remove('placeholder'); }
-      else { valEl.textContent = 'Sélectionner…'; valEl.classList.add('placeholder'); }
+      else { valEl.textContent = 'Sélectionnez'; valEl.classList.add('placeholder'); }
     });
 
     wrap.appendChild(trigger);

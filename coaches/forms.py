@@ -18,6 +18,13 @@ class CoachProfileForm(forms.ModelForm):
         label="Pays"
     )
 
+    parent_nationality = forms.ChoiceField(
+        choices=[('', '-- Nationalité du parent --')] + COUNTRIES,
+        required=False,
+        label="Nationalité",
+        widget=forms.Select()
+    )
+
     currency = forms.ChoiceField(
         choices=[
             ('EUR', 'Euro (EUR)'),
@@ -69,7 +76,7 @@ class CoachProfileForm(forms.ModelForm):
     class Meta:
         model = CoachProfile
         fields = [
-            "first_name", "last_name", "birth_date", "birth_place", "gender", "nationality", "profile_photo",
+            "first_name", "last_name", "birth_date", "birth_place", "gender", "profile_photo",
             "diplomas_certificates", "status", "availability", "salary_min", "salary_max", "currency",
             "current_club_name", "current_club_country", "current_club_division",
             "current_club_start", "current_club_end", "achievements",
@@ -79,7 +86,7 @@ class CoachProfileForm(forms.ModelForm):
             "search_objective", "target_club_notes",
             "visibility_filters", "visibility_exceptions",
             "is_minor", "parent_name", "parent_relation", "parent_relation_other",
-            "parent_birth_date", "parent_nationality", "parent_address",
+            "parent_birth_date", "parent_address",
             "parent_phone", "parent_email", "parents_notes"
         ]
         labels = {
@@ -161,6 +168,12 @@ class CoachProfileForm(forms.ModelForm):
         
         self.fields['nationality'].required = True
 
+        if self.instance and self.instance.pk:
+            if getattr(self.instance, "nationality", None):
+                self.fields['nationality'].initial = self.instance.nationality.name
+            if getattr(self.instance, "parent_nationality", None):
+                self.fields['parent_nationality'].initial = self.instance.parent_nationality.name
+
     def clean(self):
         cleaned = super().clean()
         smin, smax = cleaned.get("salary_min"), cleaned.get("salary_max")
@@ -199,6 +212,13 @@ class CoachProfileForm(forms.ModelForm):
             instance.nationality = nationality_obj
         else:
             instance.nationality = None
+
+        parent_nat_name = self.cleaned_data.get('parent_nationality')
+        if parent_nat_name:
+            parent_nat_obj, _ = Nationality.objects.get_or_create(name=parent_nat_name)
+            instance.parent_nationality = parent_nat_obj
+        else:
+            instance.parent_nationality = None
 
         if commit:
             instance.save()

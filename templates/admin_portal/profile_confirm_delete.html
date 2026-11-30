@@ -1,0 +1,16 @@
+{% extends 'admin_portal/base.html' %}
+{% block title %}Supprimer {{ name }}{% endblock %}
+{% block crumb %}Supprimer un profil{% endblock %}
+{% block content %}
+<section class="panel delete-confirmation">
+  <span class="delete-confirmation-icon"><i class="ti ti-trash"></i></span>
+  <p class="kicker">Confirmation requise</p>
+  <h1>Supprimer {{ name }}&nbsp;?</h1>
+  <p>Cette action supprimera définitivement ce profil de la plateforme. Elle ne peut pas être annulée.</p>
+  <form method="post">
+    {% csrf_token %}
+    <a class="cancel-button" href="{% url 'admin_portal:directory' section %}">Annuler</a>
+    <button class="danger-button" type="submit"><i class="ti ti-trash"></i> Supprimer le profil</button>
+  </form>
+</section>
+{% endblock %}

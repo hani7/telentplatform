@@ -93,7 +93,9 @@ def _register_generic(request, role, template_name):
     else:
         form = BaseRegisterForm()
 
-    return render(request, template_name, {"form": form})
+    return render(request, template_name, {
+        "form": form, "role": role, "role_label": dict(User.Role.choices)[role],
+    })
 
 
 def register_player(request):
@@ -161,9 +163,14 @@ def verify_otp(request):
                 return redirect("clubs:profile_edit")
             return redirect("home")
 
+    role = getattr(user, "role", None) or request.session.get("otp_role", User.Role.PLAYER)
+    role_label = dict(User.Role.choices).get(role, "Joueur")
+
     return render(request, "accounts/verify_otp.html", {
         "email": user.email,
         "error": error,
+        "role": role,
+        "role_label": role_label,
     })
 
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'footop-v1';
+const CACHE_NAME = 'footop-v2';
 const OFFLINE_URL = '/offline/';
 
 const PRECACHE_ASSETS = [
@@ -39,6 +39,12 @@ self.addEventListener('fetch', (event) => {
 
   // Skip non-HTTP requests
   if (!event.request.url.startsWith('http')) return;
+
+  const url = new URL(event.request.url);
+  if (url.pathname.startsWith('/administration/') || url.pathname.startsWith('/admin/') || url.pathname.startsWith('/accounts/')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)

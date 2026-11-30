@@ -1,3 +1,67 @@
-from django.test import TestCase
+from unittest.mock import patch
 
-# Create your tests here.
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from .forms import BaseRegisterForm
+from .models import OTPCode, User
+
+
+@override_settings(SECURE_SSL_REDIRECT=False)
+class RegistrationTests(TestCase):
+    def payload(self, **changes):
+        data = {
+            "email": "talent@example.com", "username": "newtalent",
+            "first_name": "New", "last_name": "Talent",
+            "password1": "football-strong-2026", "password2": "football-strong-2026",
+            "terms": "on",
+        }
+        return {**data, **changes}
+
+    def test_role_selection_routes_and_forms(self):
+        response = self.client.get(reverse("accounts:register_role"))
+        self.assertContains(response, 'name="role"', count=4)
+        for role in User.Role.values:
+            url = reverse(f"accounts:register_{role.lower()}")
+            response = self.client.post(reverse("accounts:register_role"), {"role": role})
+            self.assertRedirects(response, url)
+            response = self.client.get(url)
+            self.assertContains(response, f'data-role="{role}"')
+            self.assertContains(response, 'name="password2"')
+            self.assertContains(response, 'name="terms"')
+
+    def test_password_confirmation_and_displayed_requirements(self):
+        for changes, field in (
+            ({"password2": "different-password"}, "password2"),
+            ({"password1": "short", "password2": "short"}, "password1"),
+            ({"terms": ""}, "terms"),
+            ({"email": ""}, "email"),
+        ):
+            with self.subTest(field=field):
+                form = BaseRegisterForm(self.payload(**changes))
+                self.assertFalse(form.is_valid())
+                self.assertIn(field, form.errors)
+
+    def test_invalid_form_preserves_input_without_creating_user(self):
+        response = self.client.post(reverse("accounts:register_player"), self.payload(password2="wrong"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'value="newtalent"')
+        self.assertContains(response, 'id="id_password2_error"')
+        self.assertFalse(User.objects.exists())
+
+    @patch("accounts.views._send_otp_email")
+    def test_valid_registration_creates_profile_and_continues_to_otp(self, send_email):
+        for role in User.Role.values:
+            with self.subTest(role=role):
+                username = f"new_{role.lower()}"
+                response = self.client.post(
+                    reverse(f"accounts:register_{role.lower()}"), self.payload(username=username),
+                )
+                self.assertRedirects(response, reverse("accounts:verify_otp"))
+                user = User.objects.get(username=username)
+                self.assertEqual(user.role, role)
+                self.assertTrue(user.check_password("football-strong-2026"))
+                self.assertTrue(hasattr(user, f"{role.lower()}_profile"))
+                self.assertTrue(OTPCode.objects.filter(user=user, is_used=False).exists())
+                self.assertEqual(self.client.session["otp_user_id"], user.pk)
+        self.assertEqual(send_email.call_count, 4)

@@ -9,127 +9,60 @@
   <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/tabler-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/player_edit.css' %}?v=5">
   <link rel="manifest" href="{% static 'manifest.json' %}">
 
   <style>
-    html,body{margin:0;padding:0;min-height:100vh}
-
-    .pw{min-height:100vh;background-image:url("{% static 'img/bg-img/bg-home.jpg' %}");background-size:cover;background-position:center;position:relative;display:flex;flex-direction:column;align-items:center}
-    .pw-ovl{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,20,8,.93) 100%);z-index:0}
-    .pw-content{position:relative;z-index:1;width:100%;max-width:600px;padding:1.5rem 1rem 6rem;box-sizing:border-box}
-
-    /* Header */
-    .ph{text-align:center;margin-bottom:1.4rem}
-    .ph .logo-wrap{display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
-    .ph .logo-wrap img{height:36px;width:auto}
-    .ph h1{color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.2rem}
-    .ph p{color:rgba(255,255,255,.6);font-size:.82rem;margin:0}
-
-    /* Step indicator */
-    .steps{display:flex;gap:6px;margin-bottom:1.2rem}
-    .si{flex:1;text-align:center;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s}
-    .si.active{background:#f1b10f;border-color:#f1b10f;color:#000;font-weight:700}
-    .si.done{background:rgba(241,177,15,.2);border-color:rgba(241,177,15,.5);color:#f1b10f}
-
-    /* Form card */
-    .fc{background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.18);border-radius:20px;padding:1.4rem 1.1rem;margin-bottom:1rem;display:none}
-    .fc.active{display:block;animation:fadeUp .25s ease}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-    .fc h5{color:#f1b10f;font-size:1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:6px}
-    .fc hr{border:none;border-top:1px solid rgba(255,255,255,.12);margin:1rem 0}
-
-    /* All Django widgets inside form card */
-    .fc input[type=text],.fc input[type=number],.fc input[type=date],.fc input[type=email],.fc input[type=tel],.fc select,.fc textarea{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:50px;color:#fff;padding:.6rem .9rem;width:100%;font-size:.88rem;box-sizing:border-box;transition:border-color .2s,background .2s;margin-bottom:.6rem}
-    .fc textarea{border-radius:15px;min-height:80px;resize:vertical}
-    .fc input[type=file]{background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.2);border-radius:50px;padding:12px;color:rgba(255,255,255,.6);font-size:.85rem;width:100%;margin-bottom:.6rem;cursor:pointer;transition:all .2s ease;box-sizing:border-box;display:block}
-    .fc input[type=file]:hover{background:rgba(255,255,255,.06);border-color:rgba(241,177,15,.6)}
-    .fc input[type=file]::file-selector-button{background:var(--gradient-primary, linear-gradient(135deg, #f1b10f, #e67e22));color:#111;border:none;padding:6px 14px;border-radius:50px;margin-right:15px;cursor:pointer;font-weight:700;font-size:.8rem;transition:opacity .2s}
-    .fc input[type=file]::file-selector-button:hover{opacity:.85}
-    /* Hide Title field in files robustly */
+    /* Specific formset helpers */
     .file-entry label[for$="-title"], .file-entry input[type="text"] { display:none !important; }
-    .fc input::placeholder,.fc textarea::placeholder{color:rgba(255,255,255,.38)}
-    .fc input:focus,.fc select:focus,.fc textarea:focus{outline:none;border-color:#f1b10f;background:rgba(255,255,255,.13)}
-    .fc select option{background:#0d2b18;color:#fff}
-    .fc textarea{min-height:80px;resize:vertical}
-
-    /* Labels */
-    .fl{color:rgba(255,255,255,.72);font-size:.8rem;font-weight:600;margin-bottom:4px;display:block}
-
-    /* Checkbox row */
-    .ck{display:flex;align-items:center;gap:8px;margin-bottom:.7rem;color:rgba(255,255,255,.72);font-size:.85rem}
-    .ck input[type=checkbox]{accent-color:#f1b10f;width:18px;height:18px}
-
-    /* Formset item */
-    .fsi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.9rem;margin-bottom:.7rem}
-    .fsi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
-    .fsi-title{color:rgba(255,255,255,.7);font-weight:600;font-size:.85rem}
-    .btn-clear{background:transparent;border:1px solid rgba(220,53,69,.6);color:#dc3545;padding:4px 10px;border-radius:8px;font-size:.75rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px}
-    .btn-clear:hover{background:#dc3545;color:#fff}
-
-    /* Formset Django auto-rendered */
-    .fsi p{margin-bottom:.4rem}
-    .fsi label{color:rgba(255,255,255,.62);font-size:.78rem;font-weight:600;display:block;margin-bottom:2px}
-    .fsi input[type=text],.fsi input[type=number],.fsi input[type=date],.fsi input[type=email],.fsi input[type=tel],.fsi select,.fsi textarea{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:50px;color:#fff;padding:6px 10px;width:100%;font-size:.85rem;box-sizing:border-box;margin-bottom:.4rem}
-    .fsi input[type=file]{width:100%;margin-bottom:.4rem;padding:10px 0;color:#fff;cursor:pointer;position:relative;z-index:50;display:block;opacity:1}
-    .fsi input:focus,.fsi select:focus,.fsi textarea:focus{outline:none;border-color:#f1b10f;background:rgba(255,255,255,.13)}
-    .fsi select option{background:#0d2b18;color:#fff}
-
-    /* Hide DELETE checkbox */
-    input[name*="DELETE"],label[for*="DELETE"]{display:none!important}
-    .helptext{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:-4px;margin-bottom:.5rem;display:block}
-    .errorlist{list-style:none;padding:0;margin:0 0 .5rem}
-    .errorlist li{color:#f87171;font-size:.82rem}
-
-    /* Nav buttons */
-    .wnav{display:flex;gap:8px;margin-top:.6rem;margin-bottom:5rem}
-    .wb{flex:1;padding:12px;border-radius:50px;font-weight:700;font-size:.88rem;border:none;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
-    .wb-prev{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
-    .wb-prev:hover{background:rgba(255,255,255,.18);color:#fff}
-    .wb-next{background:#f1b10f;color:#000}
-    .wb-next:hover{background:#d9a00d}
-    .wb-sub{background:#f1b10f;color:#000}
-    .wb-sub:hover{background:#d49a0a}
-
-    .msg-bar{border-radius:12px;padding:.65rem 1rem;font-size:.85rem;margin-bottom:1rem}
-
-    /* Footer — Premium Glassmorphic */
-    .footer-outer{position:fixed;bottom:0;left:0;right:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));z-index:999;display:flex;justify-content:center;pointer-events:none}
-    .footer-pill { pointer-events: auto; background: #1db95b; border-radius: 999px; display: flex; align-items: center; justify-content: space-around; padding: 6px 8px; width: 100%; max-width: 480px; box-shadow: 0 10px 25px rgba(29,185,91,0.3); }
-    .footer-pill-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.65rem; font-weight: 500; padding: 6px 2px; border-radius: 14px; transition: all 0.2s ease; flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; }
-    .footer-pill-item i{font-size:1.35rem;line-height:1;display:block;transition:transform .25s cubic-bezier(.4,0,.2,1),color .25s}
-    .footer-pill-item span{transition:color .25s}
-    .footer-pill-item:hover{color:#fff}
-    .footer-pill-item:hover i{transform:translateY(-1px)}
-    .footer-pill-item:active i{transform:scale(.9)}
-    .footer-pill-item.is-active{color:#fff;font-weight:700}
-    .footer-pill-item.is-active i{color:#fff;transform:translateY(-2px);filter:drop-shadow(0 2px 6px rgba(255,255,255,.5))}
+    input[name*="DELETE"], label[for*="DELETE"] { display:none !important; }
   </style>
 </head>
 
 <body>
 <div class="pw">
-  <div class="pw-ovl"></div>
-
   <div class="pw-content">
 
-    <!-- Header -->
-    <div class="ph">
-      <div class="logo-wrap"><img src="{% static 'img/core-img/footop-logo-white.png' %}" alt="FOOTOP"></div>
-      <h1><i class="ti ti-ball-football" style="color:#f1b10f"></i> <span data-i18n="edit.title">Profil Joueur</span></h1>
-      <p data-i18n="edit.subtitle">Complète ton profil pour le rendre visible aux clubs et agents</p>
+    <!-- Top Header -->
+    <header class="player-top-header">
+      <a href="{% url 'home' %}" class="top-back-btn" aria-label="Retour">
+        <i class="ti ti-arrow-left"></i>
+      </a>
+      <div class="top-header-logo">
+        <img src="{% static 'img/core-img/footop-logo-white.png' %}" alt="FOOTOP">
+      </div>
+      <div class="top-lang-pill lang-switcher" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+        <span class="lang-sep">|</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <span class="lang-sep">|</span>
+        <button type="button" class="lang-btn" data-lang="ar">AR</button>
+      </div>
+    </header>
+
+    <!-- Profile Title Section -->
+    <div class="player-title-section">
+      <div class="player-title-row">
+        <div class="player-title-icon"><i class="ti ti-user-circle"></i></div>
+        <h1>Profil <span class="gold">Joueur</span></h1>
+      </div>
+      <p class="player-subtitle" data-i18n="edit.subtitle">Complétez les informations de votre profil pour accéder à toutes les fonctionnalités.</p>
     </div>
 
+
+
     {% for msg in messages %}
-      <div class="msg-bar alert alert-{% if msg.tags == 'success' %}success{% elif msg.tags == 'error' %}danger{% else %}info{% endif %}">{{ msg }}</div>
+      {% if "Compte vérifié" not in msg|stringformat:"s" %}
+        <div class="player-msg-bar msg-{{ msg.tags }}">{{ msg }}</div>
+      {% endif %}
     {% endfor %}
 
     <!-- Step Tabs -->
-    <div class="steps">
-      <div class="si active"><i class="ti ti-user"></i> <span data-i18n="edit.tab_infos">Infos</span></div>
-      <div class="si"><i class="ti ti-building"></i> <span data-i18n="edit.tab_clubs">Clubs</span></div>
-      <div class="si"><i class="ti ti-file-upload"></i> <span data-i18n="edit.tab_files">Fichiers</span></div>
-      <div class="si"><i class="ti ti-shield-check"></i> <span data-i18n="edit.tab_consent">Consent</span></div>
+    <div class="player-step-tabs steps">
+      <div class="si step-tab active" data-step="1"><i class="ti ti-user"></i> <span data-i18n="edit.tab_infos">Infos</span></div>
+      <div class="si step-tab" data-step="2"><i class="ti ti-shield"></i> <span data-i18n="edit.tab_clubs">Clubs</span></div>
+      <div class="si step-tab" data-step="3"><i class="ti ti-file-text"></i> <span data-i18n="edit.tab_files">Archives</span></div>
+      <div class="si step-tab" data-step="4"><i class="ti ti-message-circle"></i> <span data-i18n="edit.tab_consent">Commentaires</span></div>
     </div>
 
     <!-- Form -->
@@ -139,38 +72,58 @@
 
       <!-- ═══ STEP 1 ═══ -->
       <div class="fc active" data-step="1">
-        <h5><i class="ti ti-user"></i> Informations du joueur</h5>
+        <div class="fc-header"><i class="ti ti-user"></i> <span>Informations du joueur</span></div>
 
         <div class="row g-2">
           <div class="col-6">
             {{ form.first_name.errors }}
-            <span class="fl">{{ form.first_name.label }}</span>
-            {{ form.first_name }}
+            <span class="fl">{{ form.first_name.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-user field-ico" aria-hidden="true"></i>
+              {{ form.first_name }}
+            </div>
           </div>
           <div class="col-6">
             {{ form.last_name.errors }}
-            <span class="fl">{{ form.last_name.label }}</span>
-            {{ form.last_name }}
+            <span class="fl">{{ form.last_name.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-user field-ico" aria-hidden="true"></i>
+              {{ form.last_name }}
+            </div>
           </div>
           <div class="col-6">
             {{ form.birth_date.errors }}
-            <span class="fl">{{ form.birth_date.label }}</span>
-            {{ form.birth_date }}
+            <span class="fl">{{ form.birth_date.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-calendar field-ico" aria-hidden="true"></i>
+              {{ form.birth_date }}
+            </div>
           </div>
           <div class="col-6">
             {{ form.birth_place.errors }}
-            <span class="fl">{{ form.birth_place.label }}</span>
-            {{ form.birth_place }}
+            <span class="fl">{{ form.birth_place.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-map-pin field-ico" aria-hidden="true"></i>
+              {{ form.birth_place }}
+            </div>
           </div>
           <div class="col-6">
             {{ form.nationality.errors }}
-            <span class="fl">{{ form.nationality.label }}</span>
-            {{ form.nationality }}
+            <span class="fl">{{ form.nationality.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-world field-ico" aria-hidden="true"></i>
+              {{ form.nationality }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
           <div class="col-6">
             {{ form.gender.errors }}
-            <span class="fl">{{ form.gender.label }}</span>
-            {{ form.gender }}
+            <span class="fl">{{ form.gender.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-star field-ico" aria-hidden="true"></i>
+              {{ form.gender }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
         </div>
 
@@ -179,28 +132,46 @@
         <div class="row g-2">
           <div class="col-6">
             {{ form.status.errors }}
-            <span class="fl">{{ form.status.label }}</span>
-            {{ form.status }}
+            <span class="fl">{{ form.status.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-user field-ico" aria-hidden="true"></i>
+              {{ form.status }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
           <div class="col-6">
             {{ form.position.errors }}
-            <span class="fl">{{ form.position.label }}</span>
-            {{ form.position }}
+            <span class="fl">{{ form.position.label }} <span class="req">*</span></span>
+            <div class="input-wrap">
+              <i class="ti ti-shirt field-ico" aria-hidden="true"></i>
+              {{ form.position }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
           <div class="col-4">
             {{ form.foot.errors }}
             <span class="fl">{{ form.foot.label }}</span>
-            {{ form.foot }}
+            <div class="input-wrap">
+              <i class="ti ti-ball-football field-ico" aria-hidden="true"></i>
+              {{ form.foot }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
           <div class="col-4">
             {{ form.height_cm.errors }}
             <span class="fl">{{ form.height_cm.label }}</span>
-            {{ form.height_cm }}
+            <div class="input-wrap">
+              <i class="ti ti-ruler-2 field-ico" aria-hidden="true"></i>
+              {{ form.height_cm }}
+            </div>
           </div>
           <div class="col-4">
             {{ form.weight_kg.errors }}
             <span class="fl">{{ form.weight_kg.label }}</span>
-            {{ form.weight_kg }}
+            <div class="input-wrap">
+              <i class="ti ti-scale field-ico" aria-hidden="true"></i>
+              {{ form.weight_kg }}
+            </div>
           </div>
         </div>
 
@@ -210,121 +181,182 @@
           <div class="col-12">
             {{ form.availability.errors }}
             <span class="fl">{{ form.availability.label }}</span>
-            {{ form.availability }}
+            <div class="input-wrap">
+              <i class="ti ti-clock field-ico" aria-hidden="true"></i>
+              {{ form.availability }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
         </div>
 
-        <div id="current-club-wrap" class="row g-2" style="display: none; padding: 15px; border: 1px dashed rgba(241,177,15,0.6); border-radius: 8px; background: rgba(241,177,15,0.05); margin-top: 10px;">
-          <h6 style="color:#f1b10f; font-size:0.9rem; margin-bottom:10px; width: 100%;">Informations du club actuel</h6>
+        <div id="current-club-wrap" class="row g-2" style="display: none; padding: 15px; border: 1px dashed rgba(241,177,15,0.6); border-radius: 16px; background: rgba(241,177,15,0.05); margin-top: 10px;">
+          <h6 style="color:#ffca43; font-size:0.9rem; font-weight:700; margin-bottom:12px; width: 100%; display:flex; align-items:center; gap:6px;">
+            <i class="ti ti-shield"></i> Informations du club actuel
+          </h6>
           <div class="col-6 club-name-container" style="position:relative;">
             {{ form.current_club_name.errors }}
             <span class="fl">{{ form.current_club_name.label }}</span>
-            {{ form.current_club_name }}
-            <div class="club-autocomplete-results" style="display:none; position:absolute; z-index:100; background:#1c1c1e; border:1px solid rgba(255,255,255,.1); border-radius:8px; width:100%; max-height:200px; overflow-y:auto; box-shadow:0 10px 15px -3px rgba(0,0,0,0.5); margin-top:4px;"></div>
+            <div class="input-wrap">
+              <i class="ti ti-shield field-ico" aria-hidden="true"></i>
+              {{ form.current_club_name }}
+            </div>
+            <div class="club-autocomplete-results" style="display:none; position:absolute; z-index:100; background:#082014; border:1px solid rgba(123,242,104,0.3); border-radius:10px; width:100%; max-height:200px; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.6); margin-top:4px;"></div>
           </div>
           <div class="col-6">
             {{ form.current_club_country.errors }}
             <span class="fl">{{ form.current_club_country.label }}</span>
-            {{ form.current_club_country }}
+            <div class="input-wrap">
+              <i class="ti ti-world field-ico" aria-hidden="true"></i>
+              {{ form.current_club_country }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
           <div class="col-4">
             {{ form.current_club_division.errors }}
             <span class="fl">{{ form.current_club_division.label }}</span>
-            {{ form.current_club_division }}
+            <div class="input-wrap">
+              <i class="ti ti-trophy field-ico" aria-hidden="true"></i>
+              {{ form.current_club_division }}
+            </div>
           </div>
           <div class="col-4">
             {{ form.current_club_start.errors }}
             <span class="fl">{{ form.current_club_start.label }}</span>
-            {{ form.current_club_start }}
+            <div class="input-wrap">
+              <i class="ti ti-calendar field-ico" aria-hidden="true"></i>
+              {{ form.current_club_start }}
+            </div>
           </div>
           <div class="col-4">
             {{ form.current_club_end.errors }}
             <span class="fl">{{ form.current_club_end.label }}</span>
-            {{ form.current_club_end }}
+            <div class="input-wrap">
+              <i class="ti ti-calendar field-ico" aria-hidden="true"></i>
+              {{ form.current_club_end }}
+            </div>
           </div>
         </div>
 
         <hr>
 
-        <div class="row g-2" style="flex-wrap: nowrap; margin-bottom: 1rem;">
-          <div style="width: 35%;">
+        <div class="row g-2 mb-3">
+          <div class="col-5">
             {{ form.desired_salary.errors }}
             <span class="fl">{{ form.desired_salary.label }}</span>
-            {{ form.desired_salary }}
+            <div class="input-wrap">
+              <i class="ti ti-coin field-ico" aria-hidden="true"></i>
+              {{ form.desired_salary }}
+            </div>
           </div>
-          <div style="width: 35%;">
+          <div class="col-4">
             {{ form.player_value.errors }}
             <span class="fl">{{ form.player_value.label }}</span>
-            {{ form.player_value }}
+            <div class="input-wrap">
+              <i class="ti ti-cash field-ico" aria-hidden="true"></i>
+              {{ form.player_value }}
+            </div>
           </div>
-          <div style="width: 30%;">
+          <div class="col-3">
             {{ form.currency.errors }}
             <span class="fl">{{ form.currency.label }}</span>
-            {{ form.currency }}
+            <div class="input-wrap">
+              {{ form.currency }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
         </div>
         <div class="row g-2">
           <div class="col-12">
             {{ form.search_objective.errors }}
             <span class="fl">{{ form.search_objective.label }}</span>
-            {{ form.search_objective }}
+            <div class="input-wrap">
+              <i class="ti ti-target field-ico" aria-hidden="true"></i>
+              {{ form.search_objective }}
+              <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
         </div>
         <hr>
         <div class="col-12">
           {{ form.has_agent_contract.errors }}
           <span class="fl">{{ form.has_agent_contract.label }}</span>
-          {{ form.has_agent_contract }}
+          <div class="input-wrap">
+            <i class="ti ti-briefcase field-ico" aria-hidden="true"></i>
+            {{ form.has_agent_contract }}
+            <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+          </div>
         </div>
-        <div id="agent-wrap" style="display:none; margin-top: 5px;">
+        <div id="agent-wrap" style="display:none; margin-top: 10px;">
           <div class="row g-2">
             <div class="col-6">
               {{ form.agent_full_name.errors }}
               <span class="fl">{{ form.agent_full_name.label }}</span>
-              {{ form.agent_full_name }}
+              <div class="input-wrap">
+                <i class="ti ti-user field-ico" aria-hidden="true"></i>
+                {{ form.agent_full_name }}
+              </div>
             </div>
             <div class="col-6">
               {{ form.agent_id.errors }}
               <span class="fl">{{ form.agent_id.label }}</span>
-              {{ form.agent_id }}
+              <div class="input-wrap">
+                <i class="ti ti-id field-ico" aria-hidden="true"></i>
+                {{ form.agent_id }}
+              </div>
             </div>
           </div>
           
-          <div style="margin-top: 15px; padding: 15px; border: 1px dashed rgba(241,177,15,0.6); border-radius: 8px; background: rgba(241,177,15,0.05);">
-            <h6 style="color:#f1b10f; font-size:0.9rem; margin-bottom:10px; width: 100%;">Accord de représentation</h6>
+          <div style="margin-top: 12px; padding: 14px; border: 1px dashed rgba(241,177,15,0.5); border-radius: 14px; background: rgba(241,177,15,0.04);">
+            <h6 style="color:#ffca43; font-size:0.88rem; font-weight:700; margin-bottom:10px; width: 100%;">Accord de représentation</h6>
             <div class="row g-2">
               <div class="col-6">
                 {{ form.agent_contract_start.errors }}
                 <span class="fl">{{ form.agent_contract_start.label }}</span>
-                {{ form.agent_contract_start }}
+                <div class="input-wrap">
+                  <i class="ti ti-calendar field-ico" aria-hidden="true"></i>
+                  {{ form.agent_contract_start }}
+                </div>
               </div>
               <div class="col-6">
                 {{ form.agent_contract_end.errors }}
                 <span class="fl">{{ form.agent_contract_end.label }}</span>
-                {{ form.agent_contract_end }}
+                <div class="input-wrap">
+                  <i class="ti ti-calendar field-ico" aria-hidden="true"></i>
+                  {{ form.agent_contract_end }}
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div id="looking-for-agent-wrap" class="col-12" style="display:none; margin-top: 5px;">
+        <div id="looking-for-agent-wrap" class="col-12" style="display:none; margin-top: 10px;">
           {{ form.looking_for_agent.errors }}
           <span class="fl">{{ form.looking_for_agent.label }}</span>
-          {{ form.looking_for_agent }}
+          <div class="input-wrap">
+            <i class="ti ti-search field-ico" aria-hidden="true"></i>
+            {{ form.looking_for_agent }}
+            <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+          </div>
         </div>
-
 
         <hr>
 
         <div class="col-12">
           {{ form.has_transfermarkt.errors }}
           <span class="fl">{{ form.has_transfermarkt.label }}</span>
-          {{ form.has_transfermarkt }}
+          <div class="input-wrap">
+            <i class="ti ti-link field-ico" aria-hidden="true"></i>
+            {{ form.has_transfermarkt }}
+            <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
+          </div>
         </div>
-        <div id="transfermarkt-wrap" style="display:none; margin-top: 5px; margin-bottom: 10px;">
+        <div id="transfermarkt-wrap" style="display:none; margin-top: 10px; margin-bottom: 10px;">
           {{ form.transfermarkt_username.errors }}
           <span class="fl">{{ form.transfermarkt_username.label }}</span>
-          {{ form.transfermarkt_username }}
+          <div class="input-wrap">
+            <i class="ti ti-brand-linktree field-ico" aria-hidden="true"></i>
+            {{ form.transfermarkt_username }}
+          </div>
         </div>
 
         <hr>
@@ -333,14 +365,17 @@
           <div class="col-12">
             {{ form.target_club_notes.errors }}
             <span class="fl">{{ form.target_club_notes.label }}</span>
-            {{ form.target_club_notes }}
+            <div class="input-wrap" style="height: auto; min-height: 80px; padding: 10px;">
+              <i class="ti ti-notes field-ico" style="top: 14px;" aria-hidden="true"></i>
+              {{ form.target_club_notes }}
+            </div>
           </div>
         </div>
       </div>
 
       <!-- ═══ STEP 2 : Clubs ═══ -->
       <div class="fc" data-step="2">
-        <h5><i class="ti ti-building"></i> Clubs précédents</h5>
+        <div class="fc-header"><i class="ti ti-shield"></i> <span>Clubs précédents</span></div>
         <p style="color:rgba(255,255,255,.5);font-size:.82rem;margin-bottom:1rem">Ajoute tes expériences dans des clubs</p>
         {{ clubs_fs.management_form }}
         <div id="clubs-container">
@@ -492,7 +527,7 @@
 
       <!-- ═══ STEP 3 : Fichiers ═══ -->
       <div class="fc" data-step="3">
-        <h5><i class="ti ti-file-upload"></i> Fichiers (CV / Photos / Vidéos)</h5>
+        <div class="fc-header"><i class="ti ti-file-text"></i> <span>Fichiers (CV / Photos / Vidéos)</span></div>
         <p style="color:rgba(255,255,255,.5);font-size:.82rem;margin-bottom:1rem">Ajoute au moins un fichier pour compléter ton profil</p>
 
         <!-- Profile Photo Area -->
@@ -563,7 +598,7 @@
 
       <!-- ═══ STEP 4 : Consentement ═══ -->
       <div class="fc" data-step="4">
-        <h5><i class="ti ti-shield-check"></i> Consentement</h5>
+        <div class="fc-header"><i class="ti ti-shield-check"></i> <span>Consentement</span></div>
         <p style="color:rgba(255,255,255,.5);font-size:.82rem;margin-bottom:1rem">Confirme tes informations et donne ton accord</p>
 
         <div class="ck" style="display:none;">{{ form.is_minor }} <label>{{ form.is_minor.label }}</label></div>
@@ -644,29 +679,29 @@
   </div>
 </div>
 
-<!-- Footer -->
+<!-- Footer Dock -->
 <div class="footer-outer">
-  <nav class="footer-pill">
-    {% if profile.pk %}
-      <a href="{% url 'players:public_profile' profile.pk %}" class="footer-pill-item">
-        <i class="ti ti-user-circle"></i><span data-i18n="edit_footer.profile">Profil</span>
-      </a>
-    {% else %}
-      <a href="#" class="footer-pill-item">
-        <i class="ti ti-user-circle"></i><span data-i18n="edit_footer.profile">Profil</span>
-      </a>
-    {% endif %}
-    <a href="{% url 'players:profile_complete' %}" class="footer-pill-item">
-      <i class="ti ti-eye"></i><span data-i18n="edit_footer.apercu">Aperçu</span>
+  <nav class="footer-dock">
+    <a href="{% url 'home' %}" class="dock-item">
+      <i class="ti ti-home"></i>
+      <span data-i18n="dock.home">Accueil</span>
     </a>
-    <a href="{% url 'players:profile_edit' %}" class="footer-pill-item is-active">
-      <i class="ti ti-pencil"></i><span data-i18n="edit_footer.edit">Editer</span>
+    <a href="{% url 'players:profile_complete' %}" class="dock-item">
+      <i class="ti ti-eye"></i>
+      <span data-i18n="dock.explore">Explorer</span>
     </a>
-    <a href="/offers/my/" class="footer-pill-item">
-      <i class="ti ti-clipboard-text"></i><span data-i18n="edit_footer.offers">Mes offres</span>
+    <a href="{% url 'players:profile_edit' %}" class="dock-item is-active">
+      <i class="ti ti-pencil"></i>
+      <span data-i18n="dock.edit">Éditer</span>
+      <span class="active-dot"></span>
     </a>
-    <a href="/accounts/logout/" class="footer-pill-item">
-      <i class="ti ti-logout"></i><span data-i18n="edit_footer.logout">Déconnexion</span>
+    <a href="/offers/my/" class="dock-item">
+      <i class="ti ti-calendar"></i>
+      <span data-i18n="dock.offers">Mes offres</span>
+    </a>
+    <a href="/accounts/logout/" class="dock-item">
+      <i class="ti ti-file-text"></i>
+      <span data-i18n="dock.claims">Réclamations</span>
     </a>
   </nav>
 </div>
@@ -740,11 +775,14 @@
         el.required = (el.offsetParent !== null);
       }
       
-      const label = el.previousElementSibling;
-      if (label && label.classList.contains('fl')) {
-        label.innerHTML = label.innerHTML.replace(/ <span style="color:#f87171">\*<\/span>/g, '');
+      const wrap = el.closest('.input-wrap');
+      const label = (wrap && wrap.previousElementSibling && wrap.previousElementSibling.classList.contains('fl')) 
+        ? wrap.previousElementSibling 
+        : (el.previousElementSibling && el.previousElementSibling.classList.contains('fl') ? el.previousElementSibling : null);
+      if (label) {
+        label.innerHTML = label.innerHTML.replace(/ <span style="color:#f87171">\*<\/span>/g, '').replace(/ <span class="req">\*<\/span>/g, '');
         if (el.required) {
-          label.innerHTML += ' <span style="color:#f87171">*</span>';
+          label.innerHTML += ' <span class="req">*</span>';
         }
       }
     });
@@ -1139,7 +1177,7 @@
     }
   }
 </script>
-<script src="{% static 'js/searchable-dropdown.js' %}"></script>
+<script src="{% static 'js/searchable-dropdown.js' %}?v=2"></script>
 <script>
   initSearchableDropdowns();
 
@@ -1433,5 +1471,48 @@
   })();
 </script>
 <script src="{% static 'js/i18n.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Synchronize language buttons
+    const curLang = localStorage.getItem('footop_lang') || 'fr';
+    document.querySelectorAll('.top-lang-pill .lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === curLang);
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.top-lang-pill .lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Provide friendly placeholders matching mockup
+    const placeholders = {
+      'id_first_name': 'Votre prénom',
+      'id_last_name': 'Votre nom',
+      'id_birth_place': 'Votre lieu de naissance',
+      'id_birth_date': 'jj/mm/aaaa',
+      'id_desired_salary': 'Ex: 2500',
+      'id_player_value': 'Ex: 50000',
+      'id_height_cm': 'Ex: 182',
+      'id_weight_kg': 'Ex: 75',
+      'id_current_club_name': 'Nom de votre club',
+      'id_current_club_division': 'Ex: Ligue 1',
+      'id_current_club_start': 'Ex: 2022',
+      'id_current_club_end': 'Ex: 2025',
+      'id_agent_full_name': "Nom de l'agent",
+      'id_agent_id': "Identifiant agent",
+      'id_transfermarkt_username': 'Lien ou profil Transfermarkt',
+      'id_target_club_notes': 'Notes et préférences...',
+      'id_parent_name': 'Nom complet du parent',
+      'id_parent_address': 'Adresse complète',
+      'id_parent_phone': 'Téléphone du parent',
+      'id_parent_email': 'Email du parent'
+    };
+    for (const [id, ph] of Object.entries(placeholders)) {
+      const el = document.getElementById(id);
+      if (el && (!el.placeholder || el.placeholder === '')) {
+        el.placeholder = ph;
+      }
+    }
+  });
+</script>
 </body>
 </html>

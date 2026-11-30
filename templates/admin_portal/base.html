@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071f18">
+  <title>{% block title %}Administration{% endblock %} — FOOTOP</title>
+  <link rel="stylesheet" href="{% static 'css/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin_portal.css' %}?v=14">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="{% url 'admin_portal:dashboard' %}" aria-label="FOOTOP"><img class="admin-brand-img" src="{% static 'img/core-img/footop-admin-logo.png' %}" alt="FOOTOP"></a>
+      <p class="nav-caption">Principal</p>
+      <a class="nav-link {% if active_nav == 'dashboard' %}active{% endif %}" href="{% url 'admin_portal:dashboard' %}"><i class="ti ti-layout-dashboard"></i><span>Vue d’ensemble</span></a>
+      <p class="nav-caption">Communauté</p>
+      <a class="nav-link {% if active_nav == 'players' %}active{% endif %}" href="{% url 'admin_portal:directory' 'players' %}"><i class="ti ti-user"></i><span>Joueurs</span></a>
+      <a class="nav-link {% if active_nav == 'coaches' %}active{% endif %}" href="{% url 'admin_portal:directory' 'coaches' %}"><i class="ti ti-whistle"></i><span>Entraîneurs</span></a>
+      <a class="nav-link {% if active_nav == 'agents' %}active{% endif %}" href="{% url 'admin_portal:directory' 'agents' %}"><i class="ti ti-briefcase"></i><span>Agents</span></a>
+      <a class="nav-link {% if active_nav == 'clubs' %}active{% endif %}" href="{% url 'admin_portal:directory' 'clubs' %}"><i class="ti ti-shield-check"></i><span>Clubs</span></a>
+      <p class="nav-caption">Système</p>
+      <a class="nav-link" href="{% url 'admin:index' %}"><i class="ti ti-settings"></i><span>Django Admin</span></a>
+      <div class="admin-user"><span class="user-avatar">{{ request.user.username|slice:':2'|upper }}</span><div><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>Administrateur</small></div></div>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-topbar"><button class="mobile-menu" type="button"><i class="ti ti-menu-2"></i></button><p>Administration <span>/</span> <strong>{% block crumb %}Vue d’ensemble{% endblock %}</strong></p><div class="top-actions"><a href="{% url 'home' %}" title="Voir le site"><i class="ti ti-external-link"></i></a><a href="{% url 'admin_portal:logout' %}" title="Déconnexion"><i class="ti ti-logout"></i></a></div></header>
+      <main class="admin-content">{% block content %}{% endblock %}</main>
+    </div>
+  </div>
+  <script src="{% static 'js/admin_portal.js' %}?v=1"></script>
+</body>
+</html>

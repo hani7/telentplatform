@@ -1,238 +1,71 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FOOTOP - Plateforme de Découverte de Talents">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-  <meta name="theme-color" content="#1e9751">
+  <meta name="description" content="FOOTOP connects football players, agents, coaches and clubs. Discover talent and take the next step in your career.">
+  <meta name="theme-color" content="#101d22">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-
-  <!-- Title -->
-  <title>FOOTOP - Plateforme de Découverte de Talents</title>
-
-  <!-- Favicon -->
-  <link rel="icon" href="{% static 'img/core-img/favicon.ico' %}">
-  <link rel="apple-touch-icon" href="{% static 'img/icons/icon-96x96.png' %}">
-  <link rel="apple-touch-icon" sizes="152x152" href="{% static 'img/icons/icon-152x152.png' %}">
-  <link rel="apple-touch-icon" sizes="167x167" href="{% static 'img/icons/icon-167x167.png' %}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/icons/icon-180x180.png' %}">
-
-  <!-- Style CSS -->
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-
-  <!-- Web App Manifest -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>FOOTOP — Elevate Your Career</title>
+  <link rel="icon" href="{% static 'img/icons/icon-96x96.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/icons/icon-180x180.png' %}">
   <link rel="manifest" href="{% static 'manifest.json' %}">
-
-  <style>
-    /* ── Language Switcher ── */
-    .lang-switcher {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255,255,255,0.12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(255,255,255,0.25);
-      border-radius: 50px;
-      padding: 4px 8px;
-    }
-    .lang-btn {
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.6);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 3px 8px;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.2s;
-      line-height: 1;
-    }
-    .lang-btn:hover { color: #fff; background: rgba(255,255,255,0.12); }
-    .lang-btn.active { color: #fff; background: rgba(255,255,255,0.22); }
-    .lang-divider { color: rgba(255,255,255,0.25); font-size: 0.7rem; }
-  </style>
-
+  <link rel="preload" as="image" href="{% static 'img/bg-img/welcome-stadium.png' %}">
+  <link rel="stylesheet" href="{% static 'css/welcome.css' %}?v=2">
+  <script src="{% static 'js/welcome.js' %}" defer></script>
+  <script src="{% static 'js/pwa.js' %}" defer></script>
+</head>
 <body>
-  <!-- Preloader -->
-  <div id="preloader">
-    <div class="spinner-grow text-primary" role="status">
-      <span class="visually-hidden">Chargement...</span>
-    </div>
-  </div>
+  <div class="welcome">
+    <div class="welcome-inner">
+      <header class="welcome-header">
+        <a class="brand" href="{% url 'home' %}" aria-label="FOOTOP home">
+          <img src="{% static 'img/core-img/footop-logo-white.png' %}" alt="FOOTOP" width="980" height="240">
+        </a>
+        <nav class="language-selector" aria-label="Language">
+          <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+        </nav>
+      </header>
 
-  <!-- Hero Block Wrapper -->
-  <div class="home-hero-wrapper">
-    <!-- Dark overlay -->
-    <div class="home-hero-overlay"></div>
+      <main class="welcome-content" id="main-content">
+        <p class="eyebrow"><span aria-hidden="true"></span><span data-copy="eyebrow">Football recruitment platform</span></p>
+        <h1><span data-copy="title">Elevate Your</span><strong data-copy="accent">Career</strong></h1>
+        <p class="welcome-description" data-copy="description">Bridging the gap between talent and opportunity. A smart platform where players get discovered, agents recruit talent, and coaches build winning teams.</p>
+      </main>
 
-    <div class="home-hero-container">
-      <!-- Top Bar: Logo + Skip -->
-      <div class="home-topbar">
-        <!-- Logo -->
-        <img src="{% static 'img/core-img/footop-logo-white.png' %}" alt="FOOTOP Logo" class="home-logo">
-        <!-- Language Switcher -->
-        <div class="lang-switcher" id="langSwitcher">
-          <button class="lang-btn" data-lang="fr">FR</button>
-          <span class="lang-divider">|</span>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <span class="lang-divider">|</span>
-          <button class="lang-btn" data-lang="ar">AR</button>
-        </div>
-      </div>
-
-      <!-- Hero Block Content -->
-      <div class="home-hero-content">
-        <h1 class="home-hero-title"><span data-i18n="home_title">Élevez Votre </span><b data-i18n="home_title_bold">Carrière</b></h1>
-        <p class="home-hero-subtitle" data-i18n="home_subtitle">
-          Combler le fossé entre talent et opportunité. La plateforme ultime pour que les joueurs se fassent repérer, que les agents trouvent des talents et que les entraîneurs construisent des équipes gagnantes.
-        </p>
-        {% if user.is_authenticated %}
-          {% if user.role == 'PLAYER' %}
-            <a class="btn btn-warning btn-lg w-100" href="{% url 'players:profile_edit' %}">
-              Mon Profil <i class="ti ti-arrow-right"></i>
-            </a>
+      <footer class="welcome-footer">
+        <div class="welcome-actions">
+          {% if user.is_authenticated %}
+            {% if user.role == 'PLAYER' %}
+              <a class="action action-primary" href="{% url 'players:profile_edit' %}"><span data-copy="profile">My Profile</span><span aria-hidden="true">→</span></a>
+            {% elif user.role == 'COACH' %}
+              <a class="action action-primary" href="{% url 'coaches:profile_edit' %}"><span data-copy="profile">My Profile</span><span aria-hidden="true">→</span></a>
+            {% elif user.role == 'AGENT' %}
+              <a class="action action-primary" href="{% url 'agents:dashboard' %}"><span data-copy="dashboard">Dashboard</span><span aria-hidden="true">→</span></a>
+            {% elif user.role == 'CLUB' %}
+              <a class="action action-primary" href="{% url 'clubs:dashboard' %}"><span data-copy="dashboard">Dashboard</span><span aria-hidden="true">→</span></a>
+            {% else %}
+              <a class="action action-primary" href="{% url 'accounts:register_role' %}"><span data-copy="start">Get Started</span><span aria-hidden="true">→</span></a>
+            {% endif %}
+            {% if user.role == 'PLAYER' or user.role == 'COACH' %}
+              <a class="action action-secondary" href="{% url 'offers:my_offers' %}" data-copy="offers">My Offers</a>
+            {% else %}
+              <a class="action action-secondary" href="{% url 'offers:my_suggestions' %}" data-copy="offers">My Offers</a>
+            {% endif %}
           {% else %}
-            <a class="btn btn-warning btn-lg w-100" href="{% url 'home' %}">
-              Continuer <i class="ti ti-arrow-right"></i>
-            </a>
+            <a class="action action-primary" href="{% url 'accounts:register_role' %}"><span data-copy="start">Get Started</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="action action-secondary" href="{% url 'accounts:login' %}" data-copy="signin">Sign In</a>
           {% endif %}
-        {% else %}
-          <!-- Two buttons side by side -->
-          <div class="home-hero-actions">
-            <a class="btn btn-warning btn-lg home-btn-primary" href="{% url 'accounts:register_role' %}">
-              <span data-i18n="home_start">Commencer</span> <i class="ti ti-arrow-right"></i>
-            </a>
-            <a class="btn btn-lg home-btn-secondary" href="{% url 'accounts:login' %}">
-              <span data-i18n="home_login">Se Connecter</span>
-            </a>
-          </div>
-        {% endif %}
-      </div>
+        </div>
+        {% if user.is_authenticated %}<a class="signout" href="{% url 'accounts:logout' %}" data-copy="signout">Sign out</a>{% endif %}
+      </footer>
     </div>
   </div>
-
-  {% if user.is_authenticated %}
-  <!-- ── Figma Footer Nav ── -->
-  <div class="footer-outer">
-    <nav class="footer-pill">
-
-      {% if user.role == 'PLAYER' or user.role == 'COACH' %}
-        <a href="{% url 'offers:my_offers' %}" class="footer-pill-item {% if request.path == '/offers/my/' %}active{% endif %}">
-          <i class="ti ti-clipboard-list"></i>
-          <span>Offres</span>
-        </a>
-        {% if user.role == 'PLAYER' %}
-          <a href="{% url 'players:profile_edit' %}" class="footer-pill-item">
-            <i class="ti ti-user"></i>
-            <span>Profil</span>
-          </a>
-          <a href="{% url 'players:profile_edit' %}" class="footer-pill-item {% if 'edit' in request.path %}active{% endif %}">
-            <i class="ti ti-edit"></i>
-            <span>Modifier</span>
-          </a>
-        {% else %}
-          <a href="{% url 'coaches:profile_edit' %}" class="footer-pill-item">
-            <i class="ti ti-user"></i>
-            <span>Profil</span>
-          </a>
-          <a href="{% url 'coaches:profile_edit' %}" class="footer-pill-item">
-            <i class="ti ti-edit"></i>
-            <span>Modifier</span>
-          </a>
-        {% endif %}
-
-      {% elif user.role == 'AGENT' or user.role == 'CLUB' %}
-        <a href="{% url 'offers:my_suggestions' %}" class="footer-pill-item {% if 'suggestions' in request.path %}active{% endif %}">
-          <i class="ti ti-clipboard-list"></i>
-          <span>Offres</span>
-        </a>
-        <a href="{% url 'offers:send_offer' %}" class="footer-pill-item {% if 'send' in request.path %}active{% endif %}">
-          <i class="ti ti-send"></i>
-          <span>Envoyer</span>
-        </a>
-        <a href="{% url 'home' %}" class="footer-pill-item">
-          <i class="ti ti-home"></i>
-          <span>Accueil</span>
-        </a>
-      {% endif %}
-
-      <a href="{% url 'accounts:logout' %}" class="footer-pill-item">
-        <i class="ti ti-logout"></i>
-        <span>Déconnexion</span>
-      </a>
-
-    </nav>
-  </div>
-
-  <style>
-    /* ── Outer dark bar ── */
-    .footer-outer {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #111;
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      z-index: 200;
-      display: flex;
-      justify-content: center;
-    }
-
-    /* ── Green pill ── */
-    .footer-pill { pointer-events: auto; background: #1db95b; border-radius: 999px; display: flex; align-items: center; justify-content: space-around; padding: 6px 8px; width: 100%; max-width: 480px; box-shadow: 0 10px 25px rgba(29,185,91,0.3); }
-
-    /* ── Each item ── */
-    .footer-pill-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.65rem; font-weight: 500; padding: 6px 2px; border-radius: 14px; transition: all 0.2s ease; flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; }
-    .footer-pill-item i {
-      font-size: 1.4rem;
-      line-height: 1;
-    }
-    .footer-pill-item span {
-      letter-spacing: 0.01em;
-    }
-
-    /* Active state */
-    .footer-pill-item.active {
-      font-weight: 700;
-      color: #fff;
-      border-color: rgba(255,255,255,0.9);
-    }
-
-    /* Hover */
-    .footer-pill-item:hover {
-      color: #fff;
-      background: rgba(255,255,255,0.12);
-    }
-
-    /* Push page content above footer */
-    body { padding-bottom: 90px; }
-  </style>
-  {% endif %}
-
-
-
-  <!-- All JavaScript Files -->
-  <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-  <script src="{% static 'js/slideToggle.min.js' %}"></script>
-  <script src="{% static 'js/internet-status.js' %}"></script>
-  <script src="{% static 'js/tiny-slider.js' %}"></script>
-  <script src="{% static 'js/venobox.min.js' %}"></script>
-  <script src="{% static 'js/countdown.js' %}"></script>
-  <script src="{% static 'js/rangeslider.min.js' %}"></script>
-  <script src="{% static 'js/vanilla-dataTables.min.js' %}"></script>
-  <script src="{% static 'js/index.js' %}"></script>
-  <script src="{% static 'js/imagesloaded.pkgd.min.js' %}"></script>
-  <script src="{% static 'js/isotope.pkgd.min.js' %}"></script>
-  <script src="{% static 'js/nice-select2.js' %}"></script>
-  <script src="{% static 'js/dark-rtl.js' %}"></script>
-  <script src="{% static 'js/i18n.js' %}"></script>
-  <script src="{% static 'js/active.js' %}"></script>
-  <script src="{% static 'js/pwa.js' %}"></script>
 </body>
-
 </html>

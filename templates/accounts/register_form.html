@@ -1,0 +1,30 @@
+{% extends 'accounts/registration_base.html' %}
+{% block content %}
+<main>
+  <div class="account-progress"><p data-i18n="creation">CRÉATION DU COMPTE</p><div class="progress-bars" aria-hidden="true"><span class="current"></span><span></span><span></span><span></span></div><div class="role-badge"><i class="ti {% if role == 'COACH' %}ti-chalkboard{% elif role == 'AGENT' %}ti-briefcase{% elif role == 'CLUB' %}ti-shield-star{% else %}ti-ball-football{% endif %}" aria-hidden="true"></i><span data-i18n="{{ role }}">{{ role_label }}</span></div></div>
+  <div class="account-heading"><h1 data-i18n="account_title">Votre avenir commence ici.</h1><p data-i18n="account_subtitle">Créez votre compte et révélez votre talent.</p></div>
+
+  <form method="post" class="account-form">
+    {% csrf_token %}
+    {% if form.errors %}<div class="error-summary" role="alert"><p data-i18n="errors">Veuillez corriger les champs indiqués ci-dessous.</p>{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      {% if field.name != 'terms' and field.name != 'phone' %}
+      <div class="form-field">
+        <label for="{{ field.id_for_label }}" data-i18n="{{ field.name }}">{{ field.label }}</label>
+        <div class="input-wrap {% if field.errors %}has-error{% endif %}">
+          <i class="ti {% if field.name == 'email' %}ti-mail{% elif field.name == 'password1' or field.name == 'password2' %}ti-lock{% else %}ti-user{% endif %} field-icon" aria-hidden="true"></i>
+          {{ field }}
+          {% if field.name == 'password1' or field.name == 'password2' %}<button type="button" class="password-toggle" data-password="{{ field.id_for_label }}" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="ti ti-eye" aria-hidden="true"></i></button>{% endif %}
+        </div>
+        {% if field.name == 'password1' %}<p class="field-help" id="id_password1_helptext" data-i18n="password_hint">Au moins 8 caractères</p>{% endif %}
+        {% if field.errors %}<div class="field-errors" id="{{ field.auto_id }}_error" role="alert">{{ field.errors }}</div>{% endif %}
+      </div>
+      {% endif %}
+    {% endfor %}
+    <label class="terms-label" for="id_terms">{{ form.terms }}<span><span data-i18n="accept">J’accepte les</span> <span class="gold" data-i18n="terms">conditions d’utilisation</span> <span data-i18n="and">et la</span> <span class="gold" data-i18n="privacy">politique de confidentialité</span>.</span></label>
+    {% if form.terms.errors %}<div class="field-errors" id="id_terms_error" role="alert">{{ form.terms.errors }}</div>{% endif %}
+    <button class="gold-button account-submit" type="submit"><span data-i18n="create">Créer mon compte</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </form>
+  <p class="login-link"><span data-i18n="already">Déjà inscrit ?</span> <a href="{% url 'accounts:login' %}" data-i18n="signin">Se connecter</a></p>
+</main>
+{% endblock %}

@@ -7730,7 +7730,15 @@ form .btn-lg {
 /* ====================
 :: RTL CSS
 ===================== */
+/* Arabic/RTL: use Tajawal as the primary font */
+[dir="rtl"],
+[dir="rtl"] body,
+[dir="rtl"] * {
+  font-family: 'Tajawal', sans-serif !important;
+}
+
 [dir="rtl"] .btn i.ti-arrow-right {
+
   -webkit-transform: rotate(180deg);
   transform: rotate(180deg);
 }

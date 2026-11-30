@@ -1,0 +1,172 @@
+{% extends 'admin_portal/base.html' %}
+{% load player_tags %}
+{% block title %}{{ name }}{% endblock %}{% block crumb %}{{ section_title }} / {{ name }}{% endblock %}
+{% block content %}
+<div class="profile-page-actions"><a class="back-button" href="{% url 'admin_portal:directory' section %}"><i class="ti ti-arrow-left"></i> Retour aux {{ section_title|lower }}</a><a class="primary-button wide" href="{{ admin_url }}"><i class="ti ti-edit"></i> Modifier le profil</a></div>
+<section class="profile-hero panel">
+  <div class="profile-photo">{% if photo_url %}<img src="{{ photo_url }}" alt="Photo de {{ name }}">{% else %}<span>{{ initials }}</span>{% endif %}</div>
+  <div class="profile-identity"><p class="kicker">Profil {{ section_title|lower }}</p><h1>{{ name }}</h1><p><i class="ti ti-mail"></i> {{ profile.user.email|default:'Aucune adresse e-mail' }}{% if profile.user.phone %}<span>•</span><i class="ti ti-phone"></i> {{ profile.user.phone }}{% endif %}</p></div>
+  <span class="status-badge large {% if profile.is_active %}is-active{% else %}is-pending{% endif %}">{% if profile.is_active %}Profil actif{% else %}En attente{% endif %}</span>
+</section>
+<section class="profile-detail-grid">
+  <div class="profile-main-column">
+    {% for group in field_groups %}
+    <article class="panel detail-card">
+      <div class="panel-title">
+        <div>
+          <h2><i class="{{ group.icon }}"></i> {{ group.title }}</h2>
+          {% if group.description %}<p>{{ group.description }}</p>{% endif %}
+        </div>
+      </div>
+      <dl>
+        {% for label, value in group.fields %}
+          {% if value %}
+            <div {% if value|length > 55 %}class="full-width"{% endif %}>
+              <dt>{{ label }}</dt>
+              <dd>
+                {% with f_url=value|flag_url %}
+                  {% if f_url %}
+                    <span class="country-cell">
+                      <img class="country-flag" src="{{ f_url }}" alt="Drapeau {{ value }}" width="20" height="14" loading="lazy">
+                      <span>{{ value }}</span>
+                    </span>
+                  {% elif label == "Club actuel" and club_logo_url %}
+                    <span class="club-cell">
+                      <img class="club-logo" src="{{ club_logo_url }}" alt="Logo {{ value }}" width="22" height="22" loading="lazy">
+                      <span class="club-name">{{ value }}</span>
+                    </span>
+                  {% elif "Transfermarkt" in label and "http" in value|stringformat:"s" %}
+                    <a href="{{ value }}" target="_blank" rel="noopener noreferrer" class="link-pill"><i class="ti ti-external-link"></i> {{ value }}</a>
+                  {% else %}
+                    {{ value|linebreaksbr }}
+                  {% endif %}
+                {% endwith %}
+              </dd>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </dl>
+    </article>
+    {% endfor %}
+
+    {% if parents_declaration_url %}
+    <article class="panel detail-card">
+      <div class="panel-title">
+        <div>
+          <h2><i class="ti ti-file-certificate"></i> Autorisation parentale / Déclaration</h2>
+          <p>Document officiel téléversé pour le joueur mineur</p>
+        </div>
+      </div>
+      <div style="padding: 6px 0 10px;">
+        <a class="doc-download-pill" href="{{ parents_declaration_url }}" target="_blank" rel="noopener noreferrer">
+          <i class="ti ti-download"></i> Consulter / Télécharger la déclaration parentale signée
+        </a>
+      </div>
+    </article>
+    {% endif %}
+
+    {% if previous_clubs %}
+    <article class="panel detail-card">
+      <div class="panel-title">
+        <div>
+          <h2><i class="ti ti-history"></i> Clubs précédents & Expériences</h2>
+          <p>Historique des clubs et statistiques associées</p>
+        </div>
+      </div>
+      <div class="prev-clubs-list">
+        {% for c in previous_clubs %}
+          <div class="prev-club-item">
+            <div class="prev-club-header">
+              <div class="prev-club-title">
+                <i class="ti ti-shield"></i>
+                <strong>{{ c.club_name }}</strong>
+                {% if c.division %}<span class="division-badge">{{ c.division }}</span>{% endif %}
+              </div>
+              {% if c.season %}<span class="soft-badge">{{ c.season }}</span>{% endif %}
+            </div>
+            {% if c.country %}
+              <div style="margin-bottom: 8px;">
+                {% with f_url=c.country|flag_url %}
+                  {% if f_url %}
+                    <span class="country-cell">
+                      <img class="country-flag" src="{{ f_url }}" alt="Drapeau {{ c.country }}" width="20" height="14" loading="lazy">
+                      <span>{{ c.country }}</span>
+                    </span>
+                  {% else %}
+                    <span class="muted"><i class="ti ti-world"></i> {{ c.country }}</span>
+                  {% endif %}
+                {% endwith %}
+              </div>
+            {% endif %}
+            {% if c.seasons.all %}
+              <div class="prev-club-stats">
+                {% for s in c.seasons.all %}
+                  {% if s.matches %}<span class="stat-pill"><strong>{{ s.matches }}</strong> Matchs</span>{% endif %}
+                  {% if s.goals %}<span class="stat-pill"><strong>{{ s.goals }}</strong> Buts</span>{% endif %}
+                  {% if s.assists %}<span class="stat-pill"><strong>{{ s.assists }}</strong> Passes D.</span>{% endif %}
+                  {% if s.minutes %}<span class="stat-pill"><strong>{{ s.minutes }}</strong> Min.</span>{% endif %}
+                  {% if s.clean_sheets %}<span class="stat-pill"><strong>{{ s.clean_sheets }}</strong> Clean sheets</span>{% endif %}
+                  {% if s.saves %}<span class="stat-pill"><strong>{{ s.saves }}</strong> Arrêts</span>{% endif %}
+                  {% if s.tackles %}<span class="stat-pill"><strong>{{ s.tackles }}</strong> Tacles</span>{% endif %}
+                  {% if s.interceptions %}<span class="stat-pill"><strong>{{ s.interceptions }}</strong> Interceptions</span>{% endif %}
+                  {% if s.key_passes %}<span class="stat-pill"><strong>{{ s.key_passes }}</strong> Passes clés</span>{% endif %}
+                  {% if s.dribbles %}<span class="stat-pill"><strong>{{ s.dribbles }}</strong> Dribbles</span>{% endif %}
+                  {% if s.shots %}<span class="stat-pill"><strong>{{ s.shots }}</strong> Tirs</span>{% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+    {% endif %}
+
+    {% if uploaded_files %}
+    <article class="panel detail-card">
+      <div class="panel-title">
+        <div>
+          <h2><i class="ti ti-files"></i> Fichiers & Documents joints</h2>
+          <p>CV, vidéos et pièces justificatives enregistrées</p>
+        </div>
+      </div>
+      <div class="files-list">
+        {% for f in uploaded_files %}
+          <div class="file-item">
+            <div class="file-info">
+              <span class="file-type-badge">{{ f.get_file_type_display|default:f.file_type }}</span>
+              <span>{{ f.title|default:f.file.name }}</span>
+            </div>
+            {% if f.file %}
+              <a class="doc-download-pill" href="{{ f.file.url }}" target="_blank" rel="noopener noreferrer">
+                <i class="ti ti-external-link"></i> Consulter
+              </a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+    {% endif %}
+  </div>
+
+  <aside class="profile-sidebar">
+    <div class="panel account-card">
+      <div class="panel-title"><div><h2>Compte</h2><p>Informations techniques</p></div></div>
+      <div class="account-row"><span>Identifiant</span><strong>{{ profile.user.username }}</strong></div>
+      <div class="account-row"><span>E-mail</span><strong>{{ profile.user.email|default:'—' }}</strong></div>
+      {% if profile.user.phone %}<div class="account-row"><span>Téléphone</span><strong>{{ profile.user.phone }}</strong></div>{% endif %}
+      <div class="account-row"><span>Compte vérifié</span><strong>{% if profile.user.is_verified %}Oui{% else %}Non{% endif %}</strong></div>
+      <div class="account-row"><span>Statut</span><strong>{% if profile.is_active %}<span class="status-badge is-active">Actif</span>{% else %}<span class="status-badge is-pending">En attente</span>{% endif %}</strong></div>
+      <div class="account-row"><span>Inscription</span><strong>{{ profile.created_at|date:'d M Y' }}</strong></div>
+      <div class="account-row"><span>Dernière mise à jour</span><strong>{{ profile.updated_at|date:'d M Y' }}</strong></div>
+    </div>
+
+    <div class="panel actions-card">
+      <div class="panel-title"><div><h2>Actions rapides</h2><p>Gestion administrative</p></div></div>
+      <div class="sidebar-actions">
+        <a class="sidebar-action-btn edit-btn" href="{{ admin_url }}"><i class="ti ti-edit"></i> Modifier le profil</a>
+        <a class="sidebar-action-btn delete-btn" href="{{ delete_url }}"><i class="ti ti-trash"></i> Supprimer ce profil</a>
+      </div>
+    </div>
+  </aside>
+</section>
+{% endblock %}
