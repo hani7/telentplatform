@@ -1,10 +1,10 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/baitmtzi/foot3
-    - export PYTHONPATH=/home/baitmtzi/virtualenv/foot3/3.12/bin
-    - cd $DEPLOYPATH && git checkout -- . && git clean -fd
-    - $PYTHONPATH/pip install -r $DEPLOYPATH/requirements.txt --quiet
-    - $PYTHONPATH/python $DEPLOYPATH/manage.py migrate --noinput
-    - $PYTHONPATH/python $DEPLOYPATH/manage.py collectstatic --noinput
-    - mkdir -p $DEPLOYPATH/tmp && touch $DEPLOYPATH/tmp/restart.txt
+    - export DEPLOYPATH="${PWD}"
+    - export VENV_BIN="$(find "$HOME/virtualenv" -maxdepth 4 -type f -name python 2>/dev/null | head -n 1 | xargs -r dirname)"
+    - export PY_BIN="${VENV_BIN:-$(dirname "$(command -v python3)")}"
+    - "$PY_BIN/pip" install -r "$DEPLOYPATH/requirements.txt" --quiet
+    - "$PY_BIN/python" "$DEPLOYPATH/manage.py" migrate --noinput
+    - "$PY_BIN/python" "$DEPLOYPATH/manage.py" collectstatic --noinput
+    - mkdir -p "$DEPLOYPATH/tmp" && touch "$DEPLOYPATH/tmp/restart.txt"

@@ -2,14 +2,24 @@ from pathlib import Path
 import os
 import dj_database_url
 
-# Load .env if present
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load .env if present (works with or without python-dotenv)
+_env_file = BASE_DIR / ".env"
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(_env_file)
 except ImportError:
-    pass
-
-BASE_DIR = Path(__file__).resolve().parent.parent
+    if _env_file.is_file():
+        for _raw in _env_file.read_text(encoding="utf-8").splitlines():
+            _line = _raw.strip()
+            if not _line or _line.startswith("#") or "=" not in _line:
+                continue
+            if _line.startswith("export "):
+                _line = _line[7:].strip()
+            _k, _v = _line.split("=", 1)
+            if _k.strip():
+                os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
 # =========================
 # SECURITY / ENV
@@ -17,16 +27,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-me")
 DEBUG = os.getenv("DEBUG", "1") == "1"
 
-ALLOWED_HOSTS = os.getenv(
-    "ALLOWED_HOSTS",
-    "localhost,127.0.0.1,foot.baitul.tech,www.foot.baitul.tech"
-).split(",")
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.getenv(
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1,app.footop.app,footop.app,www.footop.app,foot.baitul.tech,www.foot.baitul.tech",
+    ).split(",")
+    if h.strip()
+]
 
-CSRF_TRUSTED_ORIGINS = os.getenv(
-    "CSRF_TRUSTED_ORIGINS",
-    "https://foot.baitul.tech,https://www.foot.baitul.tech"
-).split(",")
-CSRF_TRUSTED_ORIGINS = [o for o in CSRF_TRUSTED_ORIGINS if o]
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.getenv(
+        "CSRF_TRUSTED_ORIGINS",
+        "https://app.footop.app,https://footop.app,https://www.footop.app,https://foot.baitul.tech,https://www.foot.baitul.tech",
+    ).split(",")
+    if o.strip()
+]
 if DEBUG:
     CSRF_TRUSTED_ORIGINS += ["https://*.ngrok-free.app", "https://*.ngrok-free.dev", "https://*.ngrok.io", "http://localhost:8000"]
 
@@ -147,6 +164,7 @@ STATICFILES_DIRS = [
 
 # WhiteNoise storage — compression + cache headers (works in dev too for ngrok speed)
 STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
+WHITENOISE_USE_FINDERS = not STATIC_ROOT.exists()
 
 # ✅ In-process cache (no Redis needed — works on cPanel shared hosting)
 CACHES = {
