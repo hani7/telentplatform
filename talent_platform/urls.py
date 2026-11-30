@@ -67,23 +67,14 @@ def download_apk_page(request):
     return HttpResponse(html)
 
 def run_migrations_temp(request):
-    """Temporary endpoint to run migrations on cPanel."""
+    """Temporary endpoint to run migrations on cPanel without terminal access."""
     try:
-        # Get the path to manage.py
-        base_dir = settings.BASE_DIR
-        manage_py = os.path.join(base_dir, 'manage.py')
-        
-        # Run the command and capture output
-        result = subprocess.run(
-            [sys.executable, manage_py, 'migrate', '--noinput'],
-            capture_output=True,
-            text=True
-        )
-        
-        output = f"STDOUT:\n{result.stdout}\n\nSTDERR:\n{result.stderr}"
-        return HttpResponse(f"<pre>Migrations ran!\n\n{output}</pre>")
+        out = io.StringIO()
+        call_command("migrate", interactive=False, stdout=out, stderr=out)
+        call_command("collectstatic", interactive=False, clear=False, stdout=out, stderr=out)
+        return HttpResponse(f"<pre>Migrations &amp; collectstatic complete!\n\n{out.getvalue()}</pre>")
     except Exception as e:
-        return HttpResponse(f"<pre>Error: {str(e)}</pre>")
+        return HttpResponse(f"<pre>Error: {e}</pre>", status=500)
 
 def serve_apk(request):
     """Serve the APK file as a download."""
