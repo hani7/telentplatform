@@ -2,14 +2,14 @@ from django.contrib import admin
 from django.urls import path, include, re_path
 from django.conf import settings
 from django.conf.urls.static import static
+from django.core.management import call_command
 from django.views.generic import TemplateView
 from django.views.static import serve
 from django.shortcuts import redirect as _redirect
 from django.http import FileResponse, HttpResponse
 from rest_framework_simplejwt.views import TokenRefreshView
+import io
 import os
-import subprocess
-import sys
 # API Views
 from accounts.api_views import APILoginView, APIRegisterView, APIMeView, APIOTPVerifyView, APIOTPResendView
 from players.api_views import APIPlayerProfileView, APIPlayerPublicView, APIPlayersListView
