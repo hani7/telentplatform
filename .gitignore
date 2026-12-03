@@ -23,8 +23,9 @@ media/
 # Static collected
 staticfiles/
 
-# Passenger tmp
+# Passenger / cPanel
 tmp/
+.htaccess
 
 # Environment
 .env

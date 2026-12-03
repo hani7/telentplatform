@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميتافو للخدمات البحرية | Metafo Marine Services</title>
+  <meta
+    name="description"
+    content="Metafo Marine Services (METAFU MULTI ACTIVITIES CO.LTD) — استقبال السفن، خدمات الكشف الصحي، تسوية رسوم المرسى، تموين السفن Catering، الإنزال والتحميل، وكافة خدمات رسو السفن في الميناء."
+  />
+  <meta name="theme-color" content="#071633" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l22 8v18c0 15-9.5 26.5-22 30C19.5 56.5 10 45 10 30V12l22-8z' fill='%23071633' stroke='%230d9b4d' stroke-width='4'/%3E%3Cpath d='M32 18v24M24 25h16M21 35c0 6 4.9 10 11 10s11-4 11-10' fill='none' stroke='%2338bdf8' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Animated Ocean & Radar Ambient Background -->
+  <div class="ocean-backdrop" aria-hidden="true">
+    <div class="ocean-glow g1"></div>
+    <div class="ocean-glow g2"></div>
+    <div class="sonar-ring s1"></div>
+    <div class="sonar-ring s2"></div>
+    <div class="compass-float">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="50" cy="50" r="44" stroke-dasharray="4 4" />
+        <circle cx="50" cy="50" r="28" />
+        <path d="M50 6v14M50 80v14M6 50h14M80 50h14" />
+        <polygon points="50,20 57,50 50,80 43,50" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Metafo Marine Services">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M32 5l21 8v17c0 14.5-9 25.5-21 29-12-3.5-21-14.5-21-29V13l21-8z" fill="#071633" stroke="#0d9b4d" stroke-width="3.5" />
+            <path d="M32 18v23M24 25h16M21.5 34.5c0 5.8 4.7 9.5 10.5 9.5s10.5-3.7 10.5-9.5" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+            <path d="M18 46c4.5-2.5 9.5-2.5 14 0s9.5 2.5 14 0" stroke="#0d9b4d" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong data-i18n="brand_name">ميتافو للخدمات البحرية</strong>
+          <small>METAFO MARINE SERVICES • METAFU CO.</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#services" data-i18n="nav_services">الخدمات البحرية</a>
+        <a href="#portcall" data-i18n="nav_portcall">مراحل رسو السفن</a>
+        <a href="#why" data-i18n="nav_why">لماذا ميتافو</a>
+        <a href="#contact" data-i18n="nav_contact">طلب خدمة</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-green btn-sm" href="#contact" data-i18n="btn_quote">اطلب عرض رسو</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Animated Port Call Desk Mockup -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">وكالة بحرية وخدمات موانئ متكاملة 24/7</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero_title_1">Metafo Marine Services</span>
+            <strong class="ocean-gradient" data-i18n="hero_title_2">عمليات رسو وخدمة السفن باحترافية</strong>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_desc">
+            ذراع ميتافو المتخصص في استقبال السفن، تقديم خدمات الكشف الصحي البحري، تسوية رسوم المرسى، التموين الغذائي والـ Catering، وأعمال الإنزال والتحميل داخل الميناء بأعلى معايير الدقة والسرعة.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-green btn-lg" href="#contact">
+              <span data-i18n="hero_cta_primary">إخطار وصول سفينة / طلب خدمة</span>
+              <span class="arrow-glyph" aria-hidden="true">←</span>
+            </a>
+            <a class="btn btn-glass btn-lg" href="#services" data-i18n="hero_cta_secondary">استعرض كافة الخدمات</a>
+          </div>
+
+          <div class="hero-badges">
+            <div class="hb-item">
+              <strong>6</strong>
+              <span data-i18n="hb_1">منظومات خدمة بحرية</span>
+            </div>
+            <div class="hb-item">
+              <strong>24/7</strong>
+              <span data-i18n="hb_2">غرفة عمليات الميناء</span>
+            </div>
+            <div class="hb-item">
+              <strong>100%</strong>
+              <span data-i18n="hb_3">امتثال صحي ومينائي</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Port Control Console Mockup -->
+        <div class="port-console-wrap">
+          <div class="console-tabs" role="tablist" aria-label="Operations Preview">
+            <button type="button" class="c-tab is-active" data-tab="arrival" role="tab" aria-selected="true" data-i18n="tab_arrival">استقبال والرسو</button>
+            <button type="button" class="c-tab" data-tab="clearance" role="tab" aria-selected="false" data-i18n="tab_clearance">الكشف والرسوم</button>
+            <button type="button" class="c-tab" data-tab="cargo" role="tab" aria-selected="false" data-i18n="tab_cargo">Catering والإنزال</button>
+          </div>
+
+          <div class="port-console" id="consoleParallax">
+            <div class="pc-topbar">
+              <div class="pc-dots"><i></i><i></i><i></i></div>
+              <span class="pc-title" data-i18n="pc_header">غرفة عمليات ميتافو — الميناء</span>
+              <span class="pc-live" data-i18n="pc_live">متصل الآن</span>
+            </div>
+
+            <!-- Panel 1: Vessel Reception & Berthing -->
+            <div class="pc-panel is-active" data-panel="arrival">
+              <div class="vessel-route-box">
+                <svg viewBox="0 0 360 110" class="berth-svg" aria-hidden="true">
+                  <path d="M12 86 Q 90 74, 180 86 T 348 86" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="2" />
+                  <path d="M18 96 Q 110 86, 200 96 T 342 96" fill="none" stroke="rgba(13,155,77,0.35)" stroke-width="1.6" />
+                  <rect x="260" y="24" width="84" height="44" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" />
+                  <text x="302" y="50" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">BERTH #04</text>
+                  <!-- Animated Vessel Group -->
+                  <g class="ship-sail">
+                    <path d="M40 62 L135 62 L152 46 L52 46 Z" fill="#0d9b4d" />
+                    <rect x="64" y="32" width="38" height="14" rx="3" fill="#ffffff" />
+                    <rect x="108" y="37" width="18" height="9" rx="2" fill="#38bdf8" />
+                    <circle cx="146" cy="40" r="4" fill="#fbbf24" class="beacon-blink" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="pc-info-grid">
+                <div class="pc-stat">
+                  <small data-i18n="pc_s1_lbl">حالة الاستقبال</small>
+                  <strong data-i18n="pc_s1_val">المرشد والقاطرات في الموقع</strong>
+                </div>
+                <div class="pc-stat">
+                  <small data-i18n="pc_s2_lbl">تصريح الرسو</small>
+                  <strong class="ok" data-i18n="pc_s2_val">معتمد — رصيف 04</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Health Inspection & Port Dues -->
+            <div class="pc-panel" data-panel="clearance">
+              <div class="check-list-sim">
+                <div class="cl-row">
+                  <span class="cl-icon">🩺</span>
+                  <div>
+                    <strong data-i18n="cl_1_t">لجنة الكشف الصحي البحري</strong>
+                    <small data-i18n="cl_1_s">إصدار شهادة Free Pratique وفحص الطاقم</small>
+                  </div>
+                  <span class="cl-tag done" data-i18n="tag_done">مكتمل ✓</span>
+                </div>
+                <div class="cl-row">
+                  <span class="cl-icon">🧾</span>
+                  <div>
+                    <strong data-i18n="cl_2_t">تسوية رسوم المرسى والميناء</strong>
+                    <small data-i18n="cl_2_s">رسوم الرسو، الإرشاد، القطر والأرصفة</small>
+                  </div>
+                  <span class="cl-tag done" data-i18n="tag_paid">مسدّد ✓</span>
+                </div>
+                <div class="cl-row">
+                  <span class="cl-icon">⚓</span>
+                  <div>
+                    <strong data-i18n="cl_3_t">تخليص أوراق الميناء والجمارك</strong>
+                    <small data-i18n="cl_3_s">مراجعة كاملة واعتماد فوري</small>
+                  </div>
+                  <span class="cl-tag active" data-i18n="tag_active">نشط</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Catering & Cargo Loading/Unloading -->
+            <div class="pc-panel" data-panel="cargo">
+              <div class="cargo-bars-sim">
+                <div class="cb-card">
+                  <div class="cb-head">
+                    <span data-i18n="cb_1_t">🍽️ تموين السفن (Ship Catering)</span>
+                    <b data-i18n="cb_1_s">جاهز للتسليم على الرصيف</b>
+                  </div>
+                  <div class="cb-track"><span style="width: 92%"></span></div>
+                </div>
+                <div class="cb-card">
+                  <div class="cb-head">
+                    <span data-i18n="cb_2_t">🏗️ الإنزال والتحميل (Stevedoring)</span>
+                    <b data-i18n="cb_2_s">الأوناش والعمالة قيد التشغيل</b>
+                  </div>
+                  <div class="cb-track emerald"><span style="width: 78%"></span></div>
+                </div>
+                <div class="cb-pills">
+                  <span data-i18n="cb_p1">أغذية طازجة ومجمدة</span>
+                  <span data-i18n="cb_p2">تأمين وتربيط البضائع</span>
+                  <span data-i18n="cb_p3">مياه عذبة ووقود</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Ocean Waves Divider -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path class="wave-1" d="M0,45 C240,85 480,5 720,45 C960,85 1200,15 1440,50 L1440,90 L0,90 Z" />
+          <path class="wave-2" d="M0,58 C320,18 620,88 960,48 C1180,22 1320,68 1440,54 L1440,90 L0,90 Z" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Infinite Maritime Ticker -->
+    <section class="ticker-band" aria-label="Services Marquee">
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <span data-i18n="mk_1">⚓ استقبال السفن والوكالة البحرية</span>
+          <span data-i18n="mk_2">🩺 خدمات الكشف الصحي والحجر البحري</span>
+          <span data-i18n="mk_3">🧾 سداد ومراجعة رسوم المرسى</span>
+          <span data-i18n="mk_4">🍽️ تموين السفن والـ Catering</span>
+          <span data-i18n="mk_5">🏗️ أعمال الإنزال والتحميل والمناولة</span>
+          <span data-i18n="mk_6">🚢 كافة خدمات رسو السفن في الميناء</span>
+          <span data-i18n="mk_1">⚓ استقبال السفن والوكالة البحرية</span>
+          <span data-i18n="mk_2">🩺 خدمات الكشف الصحي والحجر البحري</span>
+          <span data-i18n="mk_3">🧾 سداد ومراجعة رسوم المرسى</span>
+          <span data-i18n="mk_4">🍽️ تموين السفن والـ Catering</span>
+          <span data-i18n="mk_5">🏗️ أعمال الإنزال والتحميل والمناولة</span>
+          <span data-i18n="mk_6">🚢 كافة خدمات رسو السفن في الميناء</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Marine Services Section -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="srv_kicker">حزمة خدمات الموانئ المتكاملة</span>
+          <h2 data-i18n="srv_title">كل ما تحتاجه السفينة من لحظة الاقتراب حتى الإبحار</h2>
+          <p data-i18n="srv_sub">نقدّم حلولاً تشغيلية ولوجستية متكاملة للسفن التجارية، ناقلات البضائع، والوحدات البحرية على مدار الساعة.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- 1. Vessel Reception -->
+          <article class="service-card reveal">
+            <div class="sc-top">
+              <div class="sc-icon">⚓</div>
+              <span class="sc-num">01</span>
+            </div>
+            <h3 data-i18n="s1_t">استقبال السفن والوكالة الملاحية</h3>
+            <p data-i18n="s1_d">إدارة دخول السفن إلى الميناء منذ لحظة الإخطار المسبق وحتى تمام الرسو والمغادرة بسلاسة.</p>
+            <ul>
+              <li data-i18n="s1_l1">تنسيق الإخطار المسبق للوصول (ETA) وحجز الأرصفة</li>
+              <li data-i18n="s1_l2">ترتيب خدمات المرشد البحري وقاطرات السحب</li>
+              <li data-i18n="s1_l3">تخليص جميع مستندات الدخول والخروج الرسمية</li>
+            </ul>
+            <a class="sc-cta" href="#contact" data-select-service="استقبال السفن والوكالة الملاحية" data-i18n="srv_req">اطلب هذه الخدمة ←</a>
+          </article>
+
+          <!-- 2. Health Inspection -->
+          <article class="service-card reveal" data-delay="70">
+            <div class="sc-top">
+              <div class="sc-icon green">🩺</div>
+              <span class="sc-num">02</span>
+            </div>
+            <h3 data-i18n="s2_t">تقديم خدمات الكشف الصحي البحري</h3>
+            <p data-i18n="s2_d">تنسيق كامل مع سلطات الحجر الصحي والموانئ لإنهاء كافة الفحوصات الطبية والبيئية للسفينة والطاقم.</p>
+            <ul>
+              <li data-i18n="s2_l1">استصدار تصريح الممارسة الحرة (Free Pratique)</li>
+              <li data-i18n="s2_l2">فحص الشهادات الصحية الدولية وسجلات التطعيم</li>
+              <li data-i18n="s2_l3">خدمات التطهير والتعقيم والإسعاف الطبي للطاقم</li>
+            </ul>
+            <a class="sc-cta" href="#contact" data-select-service="خدمات الكشف الصحي البحري" data-i18n="srv_req">اطلب هذه الخدمة ←</a>
+          </article>
+
+          <!-- 3. Port & Berth Dues -->
+          <article class="service-card reveal" data-delay="140">
+            <div class="sc-top">
+              <div class="sc-icon">🧾</div>
+              <span class="sc-num">03</span>
+            </div>
+            <h3 data-i18n="s3_t">إدارة وسداد رسوم المرسى والميناء</h3>
+            <p data-i18n="s3_d">حساب دقيق، مراجعة مالية، وسداد فوري لكافة الرسوم المينائية وضمان عدم تأخير حركة السفينة.</p>
+            <ul>
+              <li data-i18n="s3_l1">إعداد كشف الحساب التقديري (PDA) قبل الوصول</li>
+              <li data-i18n="s3_l2">سداد رسوم الرسو، المخطاف، الإرشاد، والرباط</li>
+              <li data-i18n="s3_l3">تقارير مالية موثقة بالفواتير الرسمية (FDA)</li>
+            </ul>
+            <a class="sc-cta" href="#contact" data-select-service="إدارة وسداد رسوم المرسى" data-i18n="srv_req">اطلب هذه الخدمة ←</a>
+          </article>
+
+          <!-- 4. All Berthing & Port Call Services -->
+          <article class="service-card reveal" data-delay="70">
+            <div class="sc-top">
+              <div class="sc-icon green">🚢</div>
+              <span class="sc-num">04</span>
+            </div>
+            <h3 data-i18n="s4_t">كافة خدمات رسو السفن في الميناء</h3>
+            <p data-i18n="s4_d">دعم ميداني متكامل للسفينة وطاقمها طوال فترة التواجد على الرصيف أو في منطقة المخطاف.</p>
+            <ul>
+              <li data-i18n="s4_l1">أعمال الرباط والفك (Mooring) وتأمين الحبال</li>
+              <li data-i18n="s4_l2">تبديل الطواقم البحرية، التصاريح، والنقل البري</li>
+              <li data-i18n="s4_l3">توريد المياه العذبة، الوقود، وسحب المخلفات</li>
+            </ul>
+            <a class="sc-cta" href="#contact" data-select-service="خدمات رسو السفن المتكاملة" data-i18n="srv_req">اطلب هذه الخدمة ←</a>
+          </article>
+
+          <!-- 5. Catering & Chandling -->
+          <article class="service-card reveal" data-delay="140">
+            <div class="sc-top">
+              <div class="sc-icon">🍽️</div>
+              <span class="sc-num">05</span>
+            </div>
+            <h3 data-i18n="s5_t">تموين السفن وخدمات الـ Catering</h3>
+            <p data-i18n="s5_d">تجهيز وتوريد الإعاشة الغذائية والمستلزمات البحرية بأعلى معايير الجودة والسلامة الغذائية.</p>
+            <ul>
+              <li data-i18n="s5_l1">وجبات جاهزة ومواد غذائية طازجة ومجمدة وجافة</li>
+              <li data-i18n="s5_l2">مياه شرب ومشروبات ومستلزمات مطبخ ومعيشة</li>
+              <li data-i18n="s5_l3">توصيل مباشر ومبرّد إلى الرصيف أو عبر اللنشات</li>
+            </ul>
+            <a class="sc-cta" href="#contact" data-select-service="تموين السفن والـ Catering" data-i18n="srv_req">اطلب هذه الخدمة ←</a>
+          </article>
+
+          <!-- 6. Loading & Unloading / Stevedoring -->
+          <article class="service-card reveal" data-delay="210">
+            <div class="sc-top">
+              <div class="sc-icon green">🏗️</div>
+              <span class="sc-num">06</span>
+            </div>
+            <h3 data-i18n="s6_t">الإنزال والتحميل ومناولة البضائع</h3>
+            <p data-i18n="s6_d">إدارة احترافية لعمليات الشحن والتفريغ لضمان أسرع معدل دوران للسفينة داخل الميناء.</p>
+            <ul>
+              <li data-i18n="s6_l1">أعمال الإنزال والتحميل (Stevedoring) للحاويات والبضائع</li>
+              <li data-i18n="s6_l2">توفير الأوناش، المعدات، وفرق التربيط والتأمين</li>
+              <li data-i18n="s6_l3">جرد وعدّ الشحنات (Tallying) ومتابعة المخازن</li>
+            </ul>
+            <a class="sc-cta" href="#contact" data-select-service="الإنزال والتحميل ومناولة البضائع" data-i18n="srv_req">اطلب هذه الخدمة ←</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Port Call Workflow Timeline -->
+    <section class="portcall-section" id="portcall">
+      <div class="container">
+        <div class="section-head light reveal">
+          <span class="section-kicker" data-i18n="pc_kicker">رحلة السفينة في الميناء</span>
+          <h2 data-i18n="pc_title">تنسيق متسلسل يختصر زمن المكوث ويزيد الكفاءة</h2>
+          <p data-i18n="pc_sub">منظومة تشغيلية واضحة تضمن جاهزية كل جهة قبل وصول السفينة.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="tl-progress" aria-hidden="true"><span></span></div>
+
+          <div class="tl-card reveal">
+            <div class="tl-dot">01</div>
+            <h3 data-i18n="tl_1_t">قبل الوصول (Pre-Arrival)</h3>
+            <p data-i18n="tl_1_d">تقديم الإخطارات الملاحية، حجز الرصيف، وإصدار تقدير رسوم المرسى المبدئي.</p>
+          </div>
+
+          <div class="tl-card reveal" data-delay="100">
+            <div class="tl-dot">02</div>
+            <h3 data-i18n="tl_2_t">الاستقبال والكشف الصحي</h3>
+            <p data-i18n="tl_2_d">مرافقة المرشد والقاطرات، صعود لجنة الكشف الصحي، واعتماد شهادة السلامة الصحية.</p>
+          </div>
+
+          <div class="tl-card reveal" data-delay="200">
+            <div class="tl-dot">03</div>
+            <h3 data-i18n="tl_3_t">الإنزال والتحميل والتموين</h3>
+            <p data-i18n="tl_3_d">بدء الشحن والتفريغ على مدار الساعة بالتوازي مع تسليم الـ Catering والمياه والوقود.</p>
+          </div>
+
+          <div class="tl-card reveal" data-delay="300">
+            <div class="tl-dot green">04</div>
+            <h3 data-i18n="tl_4_t">التسوية والإبحار</h3>
+            <p data-i18n="tl_4_d">إتمام تصريح المغادرة وسداد رسوم المرسى وتسليم التقرير المالي الختامي الموثق.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Counters & Why Metafo Section -->
+    <section class="why-section" id="why">
+      <div class="container">
+        <div class="counter-row">
+          <div class="c-box reveal">
+            <strong class="counter-num" data-target="24" data-suffix="/7">0</strong>
+            <span data-i18n="cnt_1">غرفة عمليات ومراقبة بحرية</span>
+          </div>
+          <div class="c-box reveal" data-delay="80">
+            <strong class="counter-num" data-target="6" data-suffix="+">0</strong>
+            <span data-i18n="cnt_2">أقسام خدمة ميناء متخصصة</span>
+          </div>
+          <div class="c-box reveal" data-delay="160">
+            <strong class="counter-num" data-target="100" data-suffix="%">0</strong>
+            <span data-i18n="cnt_3">شفافية في فواتير رسوم المرسى</span>
+          </div>
+          <div class="c-box reveal" data-delay="240">
+            <strong class="counter-num" data-target="30" data-suffix="m">0</strong>
+            <span data-i18n="cnt_4">متوسط زمن الاستجابة الميدانية</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Request / Port Call Form -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="section-kicker" data-i18n="ct_kicker">تواصل مباشر مع فريق العمليات</span>
+          <h2 data-i18n="ct_title">احجز خدمات الرسو أو اطلب عرض رسوم مبدئي (PDA)</h2>
+          <p data-i18n="ct_desc">أرسل بيانات السفينة والخدمة المطلوبة (استقبال، كشف صحي، رسوم مرسى، Catering، إنزال وتحميل) ليقوم منسق الميناء بالتواصل الفوري.</p>
+
+          <div class="contact-cards">
+            <div class="cc-item">
+              <span>🏢</span>
+              <div>
+                <small data-i18n="cc_group">المجموعة الأم</small>
+                <strong>METAFU MULTI ACTIVITIES CO.LTD</strong>
+              </div>
+            </div>
+            <div class="cc-item">
+              <span>⚓</span>
+              <div>
+                <small data-i18n="cc_desk">قسم الخدمات البحرية</small>
+                <strong>Metafo Marine Services — 24/7 Port Desk</strong>
+              </div>
+            </div>
+            <div class="cc-item">
+              <span>✉️</span>
+              <div>
+                <small data-i18n="cc_email_lbl">البريد التشغيلي</small>
+                <strong dir="ltr">marine@metafu.com</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="port-form reveal" id="marineForm">
+          <div class="form-row">
+            <label>
+              <span data-i18n="f_vessel">اسم السفينة / رقم IMO</span>
+              <input type="text" name="vessel" required placeholder="MV Horizon Star / IMO 948210" data-placeholder-en="MV Horizon Star / IMO 948210" data-placeholder-ar="اسم السفينة أو رقم IMO" />
+            </label>
+            <label>
+              <span data-i18n="f_company">الشركة / المالك / الربان</span>
+              <input type="text" name="company" required placeholder="Company or Captain Name" data-placeholder-en="Company or Captain Name" data-placeholder-ar="اسم الشركة الملاحية أو الربان" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span data-i18n="f_service">الخدمة المطلوبة</span>
+              <select name="service" id="serviceSelect">
+                <option value="استقبال السفن والوكالة الملاحية" data-i18n="s1_t">استقبال السفن والوكالة الملاحية</option>
+                <option value="خدمات الكشف الصحي البحري" data-i18n="s2_t">تقديم خدمات الكشف الصحي البحري</option>
+                <option value="إدارة وسداد رسوم المرسى" data-i18n="s3_t">إدارة وسداد رسوم المرسى والميناء</option>
+                <option value="خدمات رسو السفن المتكاملة" data-i18n="s4_t">كافة خدمات رسو السفن في الميناء</option>
+                <option value="تموين السفن والـ Catering" data-i18n="s5_t">تموين السفن وخدمات الـ Catering</option>
+                <option value="الإنزال والتحميل ومناولة البضائع" data-i18n="s6_t">الإنزال والتحميل ومناولة البضائع</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="f_eta">موعد الوصول المتوقع (ETA)</span>
+              <input type="date" name="eta" />
+            </label>
+          </div>
+
+          <label>
+            <span data-i18n="f_notes">تفاصيل الحمولة / الاحتياجات والتموين</span>
+            <textarea name="notes" rows="3" placeholder="Details..." data-placeholder-en="Cargo tonnage, berth needs, catering or health inspection notes..." data-placeholder-ar="اكتب تفاصيل الحمولة، احتياجات التموين (Catering)، أو ملاحظات الرسو..."></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-green btn-lg btn-full" data-i18n="f_submit">إرسال إخطار الطلب الآن</button>
+
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="brand_name">ميتافو للخدمات البحرية</strong>
+        <p>Metafo Marine Services — METAFU MULTI ACTIVITIES CO.LTD</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services" data-i18n="nav_services">الخدمات البحرية</a>
+        <a href="#portcall" data-i18n="nav_portcall">مراحل رسو السفن</a>
+        <a href="#contact" data-i18n="nav_contact">طلب خدمة</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

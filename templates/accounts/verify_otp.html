@@ -44,16 +44,16 @@
     {% csrf_token %}
 
     <div class="otp-input-row" dir="ltr">
-      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d1" autocomplete="one-time-code" autofocus>
-      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d2">
-      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d3">
-      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d4">
-      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d5">
-      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d6">
+      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d1" autocomplete="one-time-code" value="{{ default_otp_code|slice:'0:1' }}"{% if not default_otp_code %} autofocus{% endif %}>
+      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d2" value="{{ default_otp_code|slice:'1:2' }}">
+      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d3" value="{{ default_otp_code|slice:'2:3' }}">
+      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d4" value="{{ default_otp_code|slice:'3:4' }}">
+      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d5" value="{{ default_otp_code|slice:'4:5' }}">
+      <input class="otp-digit" type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" id="d6" value="{{ default_otp_code|slice:'5:6' }}">
     </div>
 
     <!-- Hidden combined field submitted to Django -->
-    <input type="hidden" name="otp_code" id="otp_code">
+    <input type="hidden" name="otp_code" id="otp_code" value="{{ default_otp_code }}">
 
     <button class="gold-button account-submit" type="submit">
       <span data-i18n="otp_verify">Vérifier mon compte</span>
@@ -127,7 +127,12 @@
       });
     });
 
-    if (digits[0]) {
+    syncHidden();
+    const hasPrefilledCode = digits.length > 0 && digits.every(d => d.value.length === 1);
+    if (hasPrefilledCode) {
+      const submitBtn = form ? form.querySelector('.account-submit') : null;
+      if (submitBtn) setTimeout(() => submitBtn.focus(), 80);
+    } else if (digits[0]) {
       setTimeout(() => digits[0].focus(), 80);
     }
   })();

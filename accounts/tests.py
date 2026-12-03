@@ -108,3 +108,44 @@ class RegistrationTests(TestCase):
             )
             self.assertEqual(login_by_email.status_code, 302)
             self.assertEqual(int(self.client.session["_auth_user_id"]), User.objects.get(username=username).pk)
+
+    @patch("accounts.views._send_otp_email")
+    def test_default_otp_000000_for_test_email(self, send_email):
+        response = self.client.post(
+            reverse("accounts:register_player"),
+            self.payload(email="rezegahmed@hotmail.fr", username="ahmed_otp_player"),
+        )
+        self.assertRedirects(response, reverse("accounts:verify_otp"))
+        user = User.objects.get(username="ahmed_otp_player")
+        otp = OTPCode.objects.get(user=user, is_used=False)
+        self.assertEqual(otp.code, "000000")
+        send_email.assert_called_once_with(user, "000000")
+
+        # OTP page pre-fills 0 0 0 0 0 0 and hidden otp_code="000000"
+        otp_page = self.client.get(reverse("accounts:verify_otp"))
+        self.assertEqual(otp_page.status_code, 200)
+        self.assertContains(otp_page, 'value="0"', count=6)
+        self.assertContains(otp_page, 'id="otp_code" value="000000"')
+
+        # Resending also generates 000000
+        resend_resp = self.client.post(reverse("accounts:resend_otp"))
+        self.assertRedirects(resend_resp, reverse("accounts:verify_otp"))
+        self.assertEqual(
+            OTPCode.objects.filter(user=user, is_used=False).latest("created_at").code,
+            "000000",
+        )
+
+        # Submitting 000000 verifies the account and logs in
+        verify_resp = self.client.post(reverse("accounts:verify_otp"), {"otp_code": "000000"})
+        self.assertRedirects(verify_resp, reverse("players:profile_edit"))
+        user.refresh_from_db()
+        self.assertTrue(user.is_verified)
+
+        # Normal emails do NOT get pre-filled 000000 on the OTP page
+        self.client.logout()
+        self.client.post(
+            reverse("accounts:register_player"),
+            self.payload(email="normal@example.com", username="normal_otp_player"),
+        )
+        normal_otp_page = self.client.get(reverse("accounts:verify_otp"))
+        self.assertNotContains(normal_otp_page, 'id="otp_code" value="000000"')

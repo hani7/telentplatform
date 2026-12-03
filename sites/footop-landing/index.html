@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOOTOP — Football Recruitment &amp; Talent Platform</title>
+  <meta name="description" content="FOOTOP connects football players, coaches, agents, and clubs on one smart recruitment platform. Available on Web, iOS App Store, and Google Play." />
+  <meta name="theme-color" content="#0b1519" />
+  <link rel="icon" href="./assets/footop-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/footop-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Stadium Backdrop + Animated Floating Objects -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-gold"></div>
+    <div class="ambient-orb orb-emerald"></div>
+    <div class="ambient-beam"></div>
+    <div class="ambient-grid"></div>
+
+    <!-- Animated Football & Pitch Floating Objects -->
+    <div class="float-obj obj-ball-1">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="32" cy="32" r="28" />
+        <polygon points="32,18 43,26 39,39 25,39 21,26" />
+        <path d="M32 4v14M58 22l-15 4M50 54l-11-15M14 54l11-15M6 22l15 4" />
+      </svg>
+    </div>
+    <div class="float-obj obj-ring-1"></div>
+    <div class="float-obj obj-ball-2">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="32" cy="32" r="28" />
+        <polygon points="32,18 43,26 39,39 25,39 21,26" />
+      </svg>
+    </div>
+    <span class="spark-dot s1"></span>
+    <span class="spark-dot s2"></span>
+    <span class="spark-dot s3"></span>
+    <span class="spark-dot s4"></span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FOOTOP Home">
+        <img src="./assets/footop-logo-white.png" alt="FOOTOP" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#screens" data-i18n="nav_screens">App Preview</a>
+        <a href="#workflow" data-i18n="nav_workflow">How It Works</a>
+        <a href="#roles" data-i18n="nav_roles">Who It's For</a>
+        <a href="#download" data-i18n="nav_download">iOS &amp; Android</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="https://app.footop.app/accounts/login/" data-i18n="btn_signin">Sign In</a>
+        <a class="btn btn-gold btn-sm" href="https://app.footop.app/accounts/register/" data-i18n="btn_open_app">Open App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section + Interactive Animated App Mockup -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">Football Recruitment Ecosystem</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero_title_1">Elevate Your</span>
+            <strong class="gold-gradient" data-i18n="hero_title_2">Football Career</strong>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_desc">
+            Bridging the gap between talent and opportunity. A smart platform where players showcase their stats, agents scout verified talent, and clubs send direct trial offers.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-gold btn-lg" href="https://app.footop.app/accounts/register/">
+              <span data-i18n="hero_cta_start">Get Started Free</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn-glass btn-lg" href="#download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="3" />
+                <path d="M10 18h4" />
+              </svg>
+              <span data-i18n="hero_cta_stores">iOS &amp; Google Play</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-pill">
+              <strong>4</strong>
+              <span data-i18n="metric_roles">Dedicated Portals</span>
+            </div>
+            <div class="metric-pill">
+              <strong>EN / FR / AR</strong>
+              <span data-i18n="metric_langs">Trilingual RTL &amp; LTR</span>
+            </div>
+            <div class="metric-pill">
+              <strong>iOS • Play • Web</strong>
+              <span data-i18n="metric_platforms">Cross-Platform Sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Floating Mockup Stage -->
+        <div class="mockup-stage">
+          <div class="screen-tabs" role="tablist" aria-label="App Screens">
+            <button type="button" class="screen-tab is-active" data-screen="player" role="tab" aria-selected="true" data-i18n="tab_player">Player Card</button>
+            <button type="button" class="screen-tab" data-screen="scouting" role="tab" aria-selected="false" data-i18n="tab_scout">Scouting</button>
+            <button type="button" class="screen-tab" data-screen="coach" role="tab" aria-selected="false" data-i18n="tab_coach">Coach Tactics</button>
+            <button type="button" class="screen-tab" data-screen="offers" role="tab" aria-selected="false" data-i18n="tab_offers">Direct Offers</button>
+          </div>
+
+          <div class="stage-canvas" id="stageParallax">
+            <!-- Secondary floating web dashboard card behind phone -->
+            <div class="floating-web-card" aria-hidden="true">
+              <div class="fwc-bar">
+                <span></span><span></span><span></span>
+                <small>app.footop.app</small>
+              </div>
+              <div class="fwc-body">
+                <div class="fwc-title" data-i18n="web_live_radar">Live Talent Radar</div>
+                <div class="fwc-bars">
+                  <div class="fwc-row"><span>U21</span><i><b style="width:86%"></b></i><em>86%</em></div>
+                  <div class="fwc-row"><span>PRO</span><i><b style="width:72%"></b></i><em>72%</em></div>
+                  <div class="fwc-row"><span>GK</span><i><b style="width:64%"></b></i><em>64%</em></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating live notification toast -->
+            <div class="floating-toast toast-top" aria-hidden="true">
+              <span class="toast-badge">⚽</span>
+              <div>
+                <strong data-i18n="toast_offer_title">New Trial Offer</strong>
+                <small data-i18n="toast_offer_sub">FC Atlas • U23 First Team</small>
+              </div>
+            </div>
+
+            <!-- Floating verified badge -->
+            <div class="floating-toast toast-bottom" aria-hidden="true">
+              <span class="toast-badge toast-green">✓</span>
+              <div>
+                <strong data-i18n="toast_otp_title">Verified Profile</strong>
+                <small>app.footop.app</small>
+              </div>
+            </div>
+
+            <!-- Realistic Mobile Phone Frame -->
+            <div class="phone-frame">
+              <div class="phone-notch"><span></span></div>
+              <div class="phone-screen">
+                <div class="app-topbar">
+                  <div class="app-logo-mini">
+                    <img src="./assets/footop-icon.png" alt="" />
+                    <span>FOOTOP</span>
+                  </div>
+                  <span class="app-live-chip">LIVE</span>
+                </div>
+
+                <!-- SCREEN 1: Player Profile & Animated Stats -->
+                <div class="app-screen is-active" data-screen-panel="player">
+                  <div class="player-hero-card">
+                    <div class="player-avatar">YR</div>
+                    <div class="player-meta">
+                      <span class="role-badge" data-i18n="scr_player_pos">RW • Winger</span>
+                      <h3>Yassine R.</h3>
+                      <small data-i18n="scr_player_club">Free Agent • 20 yrs • 1.79m</small>
+                    </div>
+                    <div class="ovr-ring"><span>88</span><small>OVR</small></div>
+                  </div>
+
+                  <div class="stat-bars">
+                    <div class="stat-item">
+                      <div class="stat-label"><span data-i18n="stat_pace">Pace</span><b>91</b></div>
+                      <div class="stat-track"><span style="--val: 91%"></span></div>
+                    </div>
+                    <div class="stat-item">
+                      <div class="stat-label"><span data-i18n="stat_dribble">Dribbling</span><b>89</b></div>
+                      <div class="stat-track"><span style="--val: 89%"></span></div>
+                    </div>
+                    <div class="stat-item">
+                      <div class="stat-label"><span data-i18n="stat_shoot">Shooting</span><b>84</b></div>
+                      <div class="stat-track"><span style="--val: 84%"></span></div>
+                    </div>
+                    <div class="stat-item">
+                      <div class="stat-label"><span data-i18n="stat_vision">Passing &amp; Vision</span><b>86</b></div>
+                      <div class="stat-track"><span style="--val: 86%"></span></div>
+                    </div>
+                  </div>
+
+                  <div class="mini-cards-row">
+                    <div class="mini-stat-box">
+                      <strong>14</strong>
+                      <small data-i18n="scr_goals">Goals</small>
+                    </div>
+                    <div class="mini-stat-box">
+                      <strong>9</strong>
+                      <small data-i18n="scr_assists">Assists</small>
+                    </div>
+                    <div class="mini-stat-box highlight">
+                      <strong>3</strong>
+                      <small data-i18n="scr_offers_count">Offers</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCREEN 2: Agent Scouting Search -->
+                <div class="app-screen" data-screen-panel="scouting">
+                  <div class="search-sim">
+                    <span class="search-icon">🔍</span>
+                    <span class="search-typing" data-i18n="scr_search_query">Midfielder • U21 • Right Foot</span>
+                  </div>
+                  <div class="chip-row">
+                    <span class="chip active">U21</span>
+                    <span class="chip active" data-i18n="chip_free">Free Agent</span>
+                    <span class="chip">CAF / UEFA</span>
+                  </div>
+                  <div class="scout-list">
+                    <div class="scout-card">
+                      <div class="scout-av">AK</div>
+                      <div class="scout-info">
+                        <strong>Adam K.</strong>
+                        <small data-i18n="scr_scout_1">CM • 19 yrs • 96% Match</small>
+                      </div>
+                      <span class="match-pill">96%</span>
+                    </div>
+                    <div class="scout-card">
+                      <div class="scout-av gold">MS</div>
+                      <div class="scout-info">
+                        <strong>Mehdi S.</strong>
+                        <small data-i18n="scr_scout_2">CAM • 20 yrs • 92% Match</small>
+                      </div>
+                      <span class="match-pill">92%</span>
+                    </div>
+                    <div class="scout-card">
+                      <div class="scout-av emerald">OB</div>
+                      <div class="scout-info">
+                        <strong>Omar B.</strong>
+                        <small data-i18n="scr_scout_3">CB • 21 yrs • 89% Match</small>
+                      </div>
+                      <span class="match-pill">89%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCREEN 3: Coach Tactics Pitch -->
+                <div class="app-screen" data-screen-panel="coach">
+                  <div class="coach-head">
+                    <div>
+                      <strong data-i18n="scr_coach_title">Coach Dashboard</strong>
+                      <small data-i18n="scr_coach_sub">Formation 4-3-3 • CAF A License</small>
+                    </div>
+                    <span class="pitch-badge">4-3-3</span>
+                  </div>
+                  <div class="pitch-svg-wrap">
+                    <svg viewBox="0 0 220 140" class="tactics-pitch" aria-hidden="true">
+                      <rect x="4" y="4" width="212" height="132" rx="10" fill="rgba(16,66,44,0.6)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                      <line x1="4" y1="70" x2="216" y2="70" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+                      <circle cx="110" cy="70" r="18" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+                      <rect x="68" y="4" width="84" height="22" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+                      <rect x="68" y="114" width="84" height="22" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+                      <circle class="t-node n1" cx="110" cy="124" r="5.5" />
+                      <circle class="t-node n2" cx="42" cy="98" r="5.5" />
+                      <circle class="t-node n3" cx="86" cy="102" r="5.5" />
+                      <circle class="t-node n4" cx="134" cy="102" r="5.5" />
+                      <circle class="t-node n5" cx="178" cy="98" r="5.5" />
+                      <circle class="t-node n6" cx="62" cy="68" r="5.5" />
+                      <circle class="t-node n7" cx="110" cy="76" r="5.5" />
+                      <circle class="t-node n8" cx="158" cy="68" r="5.5" />
+                      <circle class="t-node n9 gold" cx="48" cy="34" r="6" />
+                      <circle class="t-node n10 gold" cx="110" cy="28" r="6" />
+                      <circle class="t-node n11 gold" cx="172" cy="34" r="6" />
+                    </svg>
+                  </div>
+                  <div class="coach-footer-pill" data-i18n="scr_coach_note">Shortlist: 12 Active Targets</div>
+                </div>
+
+                <!-- SCREEN 4: Direct Offers & Responses -->
+                <div class="app-screen" data-screen-panel="offers">
+                  <div class="offer-card is-new">
+                    <div class="offer-top">
+                      <span class="offer-type" data-i18n="offer_trial">Trial Invitation</span>
+                      <span class="offer-status pending" data-i18n="status_new">New</span>
+                    </div>
+                    <strong>Olympique Zenith FC</strong>
+                    <small data-i18n="offer_desc_1">7-day official camp • Expense covered</small>
+                    <div class="offer-actions">
+                      <span class="oa-accept" data-i18n="btn_accept">Accept</span>
+                      <span class="oa-decline" data-i18n="btn_details">Details</span>
+                    </div>
+                  </div>
+                  <div class="offer-card">
+                    <div class="offer-top">
+                      <span class="offer-type" data-i18n="offer_agent">Agent Representation</span>
+                      <span class="offer-status accepted" data-i18n="status_accepted">Accepted</span>
+                    </div>
+                    <strong>ProScout Sports Agency</strong>
+                    <small data-i18n="offer_desc_2">Verified FIFA Licensed Agent</small>
+                  </div>
+                </div>
+
+                <div class="app-bottom-bar" aria-hidden="true">
+                  <span class="bbar-dot active"></span>
+                  <span class="bbar-dot"></span>
+                  <span class="bbar-dot"></span>
+                  <span class="bbar-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Animated Ticker & Live Metrics Band -->
+    <section class="ticker-section" aria-label="Platform Highlights">
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <span data-i18n="tick_1">⚽ Player Career Profiles</span>
+          <span data-i18n="tick_2">🎯 Direct Club Trials</span>
+          <span data-i18n="tick_3">🤝 Verified Football Agents</span>
+          <span data-i18n="tick_4">📋 Tactical Coach Portals</span>
+          <span data-i18n="tick_5">🔒 Instant OTP Security</span>
+          <span data-i18n="tick_6">🌍 English • Français • العربية</span>
+          <span data-i18n="tick_7">📱 iOS App Store &amp; Google Play</span>
+          <!-- Duplicated seamlessly for infinite marquee -->
+          <span data-i18n="tick_1">⚽ Player Career Profiles</span>
+          <span data-i18n="tick_2">🎯 Direct Club Trials</span>
+          <span data-i18n="tick_3">🤝 Verified Football Agents</span>
+          <span data-i18n="tick_4">📋 Tactical Coach Portals</span>
+          <span data-i18n="tick_5">🔒 Instant OTP Security</span>
+          <span data-i18n="tick_6">🌍 English • Français • العربية</span>
+          <span data-i18n="tick_7">📱 iOS App Store &amp; Google Play</span>
+        </div>
+      </div>
+
+      <div class="container counter-grid">
+        <div class="counter-card reveal">
+          <strong class="counter-num" data-target="4" data-suffix="+">0</strong>
+          <span data-i18n="cnt_roles">Dedicated Role Portals</span>
+        </div>
+        <div class="counter-card reveal" data-delay="80">
+          <strong class="counter-num" data-target="190" data-suffix="+">0</strong>
+          <span data-i18n="cnt_countries">Countries &amp; Nationalities</span>
+        </div>
+        <div class="counter-card reveal" data-delay="160">
+          <strong class="counter-num" data-target="100" data-suffix="%">0</strong>
+          <span data-i18n="cnt_otp">OTP Verified Profiles</span>
+        </div>
+        <div class="counter-card reveal" data-delay="240">
+          <strong class="counter-num" data-target="3" data-suffix="">0</strong>
+          <span data-i18n="cnt_langs">Live Languages (EN/FR/AR)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Device Screenshot Mockup Showcase -->
+    <section class="screens-section" id="screens">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="screens_kicker">Inside FOOTOP</span>
+          <h2 data-i18n="screens_title">Designed for Fast Scouting &amp; Real Decisions</h2>
+          <p data-i18n="screens_sub">Explore animated previews of the web portal, iOS app, and Google Play app across every stage of recruitment.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Wide Browser Mockup Card -->
+          <article class="device-showcase-card wide reveal">
+            <div class="dsc-text">
+              <span class="dsc-tag" data-i18n="card_web_tag">Desktop &amp; Tablet Web Portal</span>
+              <h3 data-i18n="card_web_title">Smart Search &amp; Instant Shortlisting</h3>
+              <p data-i18n="card_web_desc">Filter players and coaches by position, nationality, preferred foot, age bracket, and availability in seconds—then send official trial or contract offers directly.</p>
+              <a class="inline-link" href="https://app.footop.app/accounts/register/" data-i18n="card_web_cta">Explore Web App →</a>
+            </div>
+            <div class="browser-mockup">
+              <div class="bm-header">
+                <div class="bm-dots"><i></i><i></i><i></i></div>
+                <div class="bm-url">https://app.footop.app/search/</div>
+              </div>
+              <div class="bm-canvas">
+                <div class="bm-sidebar">
+                  <div class="bm-filter active"></div>
+                  <div class="bm-filter"></div>
+                  <div class="bm-filter short"></div>
+                  <div class="bm-filter"></div>
+                </div>
+                <div class="bm-cards">
+                  <div class="bm-player-tile anim-float-1">
+                    <div class="tile-top"><span class="tile-pos">ST</span><span class="tile-ovr">89</span></div>
+                    <div class="tile-line"></div>
+                    <div class="tile-line short"></div>
+                  </div>
+                  <div class="bm-player-tile anim-float-2">
+                    <div class="tile-top"><span class="tile-pos">CM</span><span class="tile-ovr">86</span></div>
+                    <div class="tile-line"></div>
+                    <div class="tile-line short"></div>
+                  </div>
+                  <div class="bm-player-tile anim-float-3">
+                    <div class="tile-top"><span class="tile-pos">GK</span><span class="tile-ovr">87</span></div>
+                    <div class="tile-line"></div>
+                    <div class="tile-line short"></div>
+                  </div>
+                  <div class="bm-player-tile anim-float-1">
+                    <div class="tile-top"><span class="tile-pos">LB</span><span class="tile-ovr">84</span></div>
+                    <div class="tile-line"></div>
+                    <div class="tile-line short"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 1: OTP & Multi-Role Access -->
+          <article class="device-showcase-card reveal" data-delay="90">
+            <div class="mini-phone-frame">
+              <div class="mp-screen">
+                <div class="mp-badge" data-i18n="otp_badge">OTP Verified</div>
+                <div class="mp-title" data-i18n="otp_title">Multi-Role Account</div>
+                <div class="otp-boxes" aria-hidden="true">
+                  <span class="otp-digit d1">4</span>
+                  <span class="otp-digit d2">8</span>
+                  <span class="otp-digit d3">2</span>
+                  <span class="otp-digit d4">9</span>
+                </div>
+                <div class="mp-role-pills">
+                  <span>⚽ Player</span>
+                  <span>📋 Coach</span>
+                  <span>🤝 Agent</span>
+                  <span>🏟️ Club</span>
+                </div>
+              </div>
+            </div>
+            <h3 data-i18n="card_otp_title">Secure Role Onboarding</h3>
+            <p data-i18n="card_otp_desc">One unified account email works across Player, Coach, Agent, or Club roles with instant email OTP verification.</p>
+          </article>
+
+          <!-- Card 2: Live Offers & Notifications -->
+          <article class="device-showcase-card reveal" data-delay="170">
+            <div class="mini-phone-frame emerald">
+              <div class="mp-screen">
+                <div class="mp-badge gold" data-i18n="notif_badge">Real-Time Offers</div>
+                <div class="notif-stack">
+                  <div class="notif-item n-anim-1">
+                    <i>⚡</i>
+                    <div>
+                      <strong data-i18n="notif_1_t">Club Trial Received</strong>
+                      <small data-i18n="notif_1_s">Tap to review terms</small>
+                    </div>
+                  </div>
+                  <div class="notif-item n-anim-2">
+                    <i>✅</i>
+                    <div>
+                      <strong data-i18n="notif_2_t">Offer Accepted</strong>
+                      <small data-i18n="notif_2_s">Medical scheduled</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 data-i18n="card_offer_title">Direct Offer Pipeline</h3>
+            <p data-i18n="card_offer_desc">Track every trial invitation, club suggestion, and agent proposal in one transparent timeline with one-tap responses.</p>
+          </article>
+
+          <!-- Card 3: Video Highlights & Match Reels (Wide) -->
+          <article class="device-showcase-card wide reveal" data-delay="120">
+            <div class="video-mockup" aria-hidden="true">
+              <div class="vm-stage">
+                <div class="vm-pitch-lines"></div>
+                <div class="vm-play-pulse">
+                  <span>▶</span>
+                </div>
+                <div class="vm-tag-float t1">⚽ 90' Match Highlights</div>
+                <div class="vm-tag-float t2">⚡ 33.4 km/h Top Speed</div>
+                <div class="vm-timeline">
+                  <div class="vm-progress"><span></span></div>
+                  <small>01:42 / 03:15</small>
+                </div>
+              </div>
+            </div>
+            <div class="dsc-text">
+              <span class="dsc-tag" data-i18n="card_vid_tag">Media &amp; Performance Showcase</span>
+              <h3 data-i18n="card_vid_title">Match Reels &amp; Scout-Ready Highlights</h3>
+              <p data-i18n="card_vid_desc">Attach highlight reels, biometric stats, preferred positions, and career history so clubs and agents evaluate your real level on the pitch immediately.</p>
+              <a class="inline-link" href="https://app.footop.app/accounts/register/player/" data-i18n="card_vid_cta">Build Player Profile →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW Animated Section: 3-Step Workflow + Live Radar -->
+    <section class="workflow-section" id="workflow">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="wf_kicker">Fast &amp; Transparent Process</span>
+          <h2 data-i18n="wf_title">From Sign-Up to Official Trial in 3 Steps</h2>
+          <p data-i18n="wf_sub">Every step is streamlined so talent gets noticed quickly without endless intermediaries.</p>
+        </div>
+
+        <div class="workflow-track">
+          <div class="wf-line" aria-hidden="true"><span></span></div>
+
+          <div class="wf-step reveal">
+            <div class="wf-orb">
+              <span>01</span>
+              <div class="wf-ring"></div>
+            </div>
+            <h3 data-i18n="wf_1_t">Create &amp; Verify Profile</h3>
+            <p data-i18n="wf_1_d">Choose Player, Coach, Agent, or Club, verify via instant email OTP, and publish your complete sports CV.</p>
+          </div>
+
+          <div class="wf-step reveal" data-delay="120">
+            <div class="wf-orb radar">
+              <div class="radar-sweep"></div>
+              <span>02</span>
+            </div>
+            <h3 data-i18n="wf_2_t">Smart Radar Discovery</h3>
+            <p data-i18n="wf_2_d">Scouts, agents, and clubs filter talent by exact attributes, position, age, and match readiness.</p>
+          </div>
+
+          <div class="wf-step reveal" data-delay="240">
+            <div class="wf-orb success">
+              <span>03</span>
+              <div class="wf-ring"></div>
+            </div>
+            <h3 data-i18n="wf_3_t">Send &amp; Accept Offers</h3>
+            <p data-i18n="wf_3_d">Receive trial invitations or representation proposals directly in your portal and respond in one tap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Roles Section -->
+    <section class="roles-section" id="roles">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="roles_kicker">Built for Everyone on the Pitch</span>
+          <h2 data-i18n="roles_title">Four Specialized Portals in One App</h2>
+        </div>
+
+        <div class="roles-grid">
+          <a class="role-card reveal" href="https://app.footop.app/accounts/register/player/">
+            <div class="rc-icon">⚽</div>
+            <h3 data-i18n="role_player_t">Players</h3>
+            <p data-i18n="role_player_d">Build a pro CV with stats, position, videos, and receive direct club &amp; agent offers.</p>
+            <span class="rc-link" data-i18n="role_join">Join as Player →</span>
+          </a>
+
+          <a class="role-card reveal" data-delay="80" href="https://app.footop.app/accounts/register/coach/">
+            <div class="rc-icon">📋</div>
+            <h3 data-i18n="role_coach_t">Coaches</h3>
+            <p data-i18n="role_coach_d">Showcase coaching licenses, tactical philosophy, and connect with ambitious clubs.</p>
+            <span class="rc-link" data-i18n="role_join_coach">Join as Coach →</span>
+          </a>
+
+          <a class="role-card reveal" data-delay="160" href="https://app.footop.app/accounts/register/agent/">
+            <div class="rc-icon">🤝</div>
+            <h3 data-i18n="role_agent_t">Agents</h3>
+            <p data-i18n="role_agent_d">Search verified talent pools, shortlist prospects, and manage player suggestions effortlessly.</p>
+            <span class="rc-link" data-i18n="role_join_agent">Join as Agent →</span>
+          </a>
+
+          <a class="role-card reveal" data-delay="240" href="https://app.footop.app/accounts/register/club/">
+            <div class="rc-icon">🏟️</div>
+            <h3 data-i18n="role_club_t">Clubs</h3>
+            <p data-i18n="role_club_d">Recruit targeted profiles, invite players for trials, and manage squad recruitment online.</p>
+            <span class="rc-link" data-i18n="role_join_club">Join as Club →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- iOS App Store + Google Play + Web App Section -->
+    <section class="download-section" id="download">
+      <div class="container">
+        <div class="download-banner reveal">
+          <div class="db-content">
+            <div class="db-app-badge">
+              <img src="./assets/footop-icon.png" alt="FOOTOP App Icon" />
+              <div>
+                <strong>FOOTOP Mobile &amp; Web</strong>
+                <small data-i18n="dl_sub">App Store (iOS) • Google Play • Web App</small>
+              </div>
+            </div>
+
+            <h2 data-i18n="dl_title">FOOTOP in Your Pocket — iOS &amp; Android</h2>
+            <p data-i18n="dl_desc">Launch the web app instantly from any browser, or get FOOTOP on the Apple App Store and Google Play Store.</p>
+
+            <!-- Store Badges + Web CTA -->
+            <div class="store-buttons">
+              <a class="store-btn" href="https://apps.apple.com/" target="_blank" rel="noopener" aria-label="Download on the App Store">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+                </svg>
+                <div>
+                  <small data-i18n="store_ios_top">Download on the</small>
+                  <strong>App Store (iOS)</strong>
+                </div>
+              </a>
+
+              <a class="store-btn" href="https://play.google.com/store" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.609 1.814 13.792 12 3.61 22.186a1.76 1.76 0 0 1-.61-1.344V3.158c0-.52.228-.996.609-1.344zm11.27 11.273 2.712 2.712-9.656 5.49 6.944-8.202zm3.743-2.129 2.685 1.527c.894.508.894 1.522 0 2.03l-2.685 1.527-2.992-2.992 2.992-2.092zM7.935 2.711l9.656 5.49-2.712 2.712-6.944-8.202z" />
+                </svg>
+                <div>
+                  <small data-i18n="store_gp_top">GET IT ON</small>
+                  <strong>Google Play</strong>
+                </div>
+              </a>
+
+              <a class="btn btn-gold btn-lg" href="https://app.footop.app/accounts/register/" data-i18n="dl_btn_web">Launch Web App</a>
+            </div>
+          </div>
+
+          <!-- Animated Store & Device Preview Emblem -->
+          <div class="db-visual-card" aria-hidden="true">
+            <div class="orbit-ring r1"></div>
+            <div class="orbit-ring r2"></div>
+            <div class="scan-frame">
+              <img src="./assets/footop-icon.png" alt="" />
+              <div class="scan-laser"></div>
+            </div>
+            <div class="platform-pills">
+              <span>iOS</span>
+              <span>Google Play</span>
+              <span>Web</span>
+            </div>
+            <small>app.footop.app</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/footop-logo-white.png" alt="FOOTOP" />
+        <p data-i18n="footer_tag">Football Talent &amp; Recruitment Platform</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.footop.app/" data-i18n="footer_app">Web App</a>
+        <a href="https://app.footop.app/accounts/login/" data-i18n="btn_signin">Sign In</a>
+        <a href="https://app.footop.app/accounts/register/" data-i18n="hero_cta_start">Get Started</a>
+        <a href="#download" data-i18n="hero_cta_stores">iOS &amp; Google Play</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -8,7 +8,6 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 if APP_DIR not in sys.path:
     sys.path.insert(0, APP_DIR)
 
-
 def _load_env_file(env_path):
     """Load key=value pairs from .env without overriding existing env vars."""
     if not os.path.isfile(env_path):

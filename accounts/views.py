@@ -5,7 +5,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from django.contrib.auth.views import LoginView
 
 from .forms import LoginForm, BaseRegisterForm
-from .models import User, OTPCode
+from .models import User, OTPCode, DEFAULT_OTP_TEST_CODE
 from .utils import send_otp_email as _send_otp_email
 from players.models import PlayerProfile
 from coaches.models import CoachProfile
@@ -165,12 +165,14 @@ def verify_otp(request):
 
     role = getattr(user, "role", None) or request.session.get("otp_role", User.Role.PLAYER)
     role_label = dict(User.Role.choices).get(role, "Joueur")
+    default_otp_code = DEFAULT_OTP_TEST_CODE if OTPCode.uses_default_code(user) else ""
 
     return render(request, "accounts/verify_otp.html", {
         "email": user.email,
         "error": error,
         "role": role,
         "role_label": role_label,
+        "default_otp_code": default_otp_code,
     })
 
 
