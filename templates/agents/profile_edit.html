@@ -96,6 +96,7 @@
       margin-bottom: 6px;
       display: block;
     }
+    .form-label-custom .req { color:#f87171; }
 
     .form-control-custom {
       background: rgba(255,255,255,0.09);
@@ -235,12 +236,12 @@
 
           <div class="row g-3">
             <div class="col-6">
-              <span class="form-label-custom">Prénom</span>
-              <input class="form-control-custom" name="first_name" value="{{ form.first_name.value|default:'' }}" placeholder="Prénom">
+              <span class="form-label-custom">Prénom <span class="req">*</span></span>
+              <input required class="form-control-custom" name="first_name" value="{{ form.first_name.value|default:'' }}" placeholder="Prénom">
             </div>
             <div class="col-6">
-              <span class="form-label-custom">Nom</span>
-              <input class="form-control-custom" name="last_name" value="{{ form.last_name.value|default:'' }}" placeholder="Nom">
+              <span class="form-label-custom">Nom <span class="req">*</span></span>
+              <input required class="form-control-custom" name="last_name" value="{{ form.last_name.value|default:'' }}" placeholder="Nom">
             </div>
             <div class="col-6">
               <span class="form-label-custom">Date de naissance</span>
@@ -259,9 +260,9 @@
               </select>
             </div>
             <div class="col-6" style="position:relative;">
-              <span class="form-label-custom">Nationalité</span>
-              <input type="hidden" name="nationality" id="nationalityValue" value="{{ form.nationality.value|default:'' }}">
-              <input type="text" class="form-control-custom" id="nationalitySearch"
+              <span class="form-label-custom">Nationalité <span class="req">*</span></span>
+              <input type="hidden" required name="nationality" id="nationalityValue" value="{{ form.nationality.value|default:'' }}">
+              <input type="text" required class="form-control-custom" id="nationalitySearch"
                      placeholder="Rechercher..."
                      autocomplete="off"
                      value="{% for n in nationalities %}{% if n.pk|stringformat:'d' == form.nationality.value|stringformat:'d' %}{{ n.name }}{% endif %}{% endfor %}">
@@ -292,8 +293,8 @@
               </div>
             </div>
             <div class="col-6">
-              <span class="form-label-custom">N° Licence</span>
-              <input class="form-control-custom" name="license_number" value="{{ form.license_number.value|default:'' }}" placeholder="FIFA / fédérale">
+              <span class="form-label-custom">N° Licence <span class="req">*</span></span>
+              <input required class="form-control-custom" name="license_number" value="{{ form.license_number.value|default:'' }}" placeholder="FIFA / fédérale">
             </div>
             <div class="col-6">
               <span class="form-label-custom">Nom d'agence</span>
@@ -309,7 +310,7 @@
               </select>
             </div>
             <div class="col-12" id="specialization-other-wrap" style="display:none;">
-              <span class="form-label-custom">Précisez la spécialisation</span>
+              <span class="form-label-custom">Précisez la spécialisation <span class="req">*</span></span>
               <input class="form-control-custom" name="specialization_other" value="{{ form.specialization_other.value|default:'' }}" placeholder="Ex: Scouting, recrutement...">
             </div>
             <div class="col-6">
