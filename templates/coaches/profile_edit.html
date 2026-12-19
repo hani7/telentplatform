@@ -192,7 +192,7 @@
 
         <hr>
 
-        <div id="current-club-wrap" style="display:none;">
+        <div id="current-club-wrap" style="{% if profile.availability == 'IN_CLUB' %}display:block{% else %}display:none{% endif %};">
           <div class="row g-2">
             <div class="col-6">
               {{ form.current_club_name.errors }}
@@ -1087,7 +1087,7 @@
     updateValidationUI();
   })();
 </script>
-<script src="{% static 'js/searchable-dropdown.js' %}"></script>
+<script src="{% static 'js/searchable-dropdown.js' %}?v=3"></script>
 <script>
   initSearchableDropdowns();
   const availabilitySelect = document.querySelector('select[name="availability"]');

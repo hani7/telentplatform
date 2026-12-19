@@ -17,6 +17,7 @@ class CoachProfileTransfermarktTests(TestCase):
         self.assertIn('id="current-club-wrap"', template)
         self.assertIn("syncCurrentClub", template)
         self.assertIn("['IN_CLUB','in_club','en poste']", template)
+        self.assertIn("profile.availability == 'IN_CLUB'", template)
 
     def test_availability_uses_searchable_dropdown_like_status(self):
         from .forms import CoachProfileForm

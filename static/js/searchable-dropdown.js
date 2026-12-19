@@ -49,7 +49,7 @@
 
     /* ── Popup overlay ── */
     .sd-overlay {
-      position:fixed; inset:0; z-index:9000;
+      position:fixed; inset:0; z-index:10000;
       background:rgba(0,0,0,.6); backdrop-filter:blur(4px);
       display:flex; align-items:flex-end; justify-content:center;
       opacity:0; pointer-events:none; transition:opacity .22s ease;
@@ -104,6 +104,8 @@
     .sd-opt.selected { color:#f1b10f; font-weight:700; }
     .sd-opt.selected::after { content:'✓'; font-size:.9rem; }
     .sd-none { padding:14px 1rem; color:rgba(255,255,255,.35); font-size:.85rem; text-align:center; }
+
+    body.sd-dropdown-open .footer-outer { display:none !important; }
   `;
 
   let styleInjected = false;
@@ -153,11 +155,13 @@
     searchInput.value = '';
     renderList('');
     overlay.classList.add('open');
+    document.body.classList.add('sd-dropdown-open');
     setTimeout(() => searchInput.focus(), 250);
   }
 
   function closeOverlay() {
     overlay.classList.remove('open');
+    document.body.classList.remove('sd-dropdown-open');
     currentSelect = null;
   }
 
