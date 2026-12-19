@@ -384,15 +384,23 @@
 
     <!-- ═══ Section 2: Stats ═══ -->
     <div class="psec" data-s="2">
+      {% if profile.availability == 'IN_CLUB' %}
+      <div class="ic">
+        <h5><i class="ti ti-building"></i> Club actuel</h5>
+        <div class="ir"><span class="il">Club</span><span class="iv {% if not profile.current_club_name %}empty{% endif %}">{{ profile.current_club_name|default:"—" }}</span></div>
+        <div class="ir"><span class="il">Pays</span><span class="iv {% if not profile.current_club_country %}empty{% endif %}">{{ profile.current_club_country|default:"—" }}</span></div>
+        <div class="ir"><span class="il">Division</span><span class="iv {% if not profile.current_club_division %}empty{% endif %}">{{ profile.current_club_division|default:"—" }}</span></div>
+      </div>
+      {% endif %}
       <div class="ic">
         <h5><i class="ti ti-chart-bar"></i> Statistiques par saison</h5>
         {% if stats %}
           <div style="overflow-x:auto">
             <table class="ptable">
-              <thead><tr><th>Saison</th><th>Matchs</th><th>Buts</th><th>Passes décisives</th><th>Minutes</th></tr></thead>
+              <thead><tr><th>Club</th><th>Saison</th><th>Matchs</th><th>Buts</th><th>Passes décisives</th><th>Minutes</th></tr></thead>
               <tbody>
                 {% for s in stats %}
-                <tr><td>{{ s.season|default:"—" }}</td><td>{{ s.matches }}</td><td>{{ s.goals }}</td><td>{{ s.assists }}</td><td>{{ s.minutes }}</td></tr>
+                <tr><td>{% if s.club %}{{ s.club.club_name }}{% else %}{{ profile.current_club_name|default:"—" }}{% endif %}</td><td>{{ s.season|default:"—" }}</td><td>{{ s.matches }}</td><td>{{ s.goals }}</td><td>{{ s.assists }}</td><td>{{ s.minutes }}</td></tr>
                 {% endfor %}
               </tbody>
             </table>
