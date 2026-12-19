@@ -814,15 +814,7 @@
     }
     if(cur<tot){
       const targetStep = cur + 1;
-      if(stepInput) stepInput.value = targetStep;
-      if(saveActionInput) saveActionInput.value = 'next';
-      sessionStorage.setItem(STEP_KEY, targetStep);
-      next.disabled = true;
-      next.classList.add('is-saving');
-      next.innerHTML = '<span>Sauvegarde...</span> <i class="ti ti-loader-2"></i>';
-      const form = document.getElementById('pForm');
-      form.noValidate = true;
-      form.requestSubmit();
+      goStep(targetStep);
     }
   });
 
