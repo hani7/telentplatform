@@ -759,18 +759,6 @@
     document.querySelectorAll('.fc input:not([type=hidden]):not([type=file]), .fc select, .fc textarea').forEach(el => {
       if (el.type === 'checkbox') {
         el.required = el.id === 'consent_checkbox' && cur === 4;
-      } else if (el.name.startsWith('previous_clubs-') || el.name.startsWith('seasons_form_')) {
-        const clubEntry = el.closest('.club-entry');
-        if (clubEntry) {
-          const clubNameInput = clubEntry.querySelector('input[name$="-club_name"]');
-          if (clubNameInput && clubNameInput.value.trim() !== '') {
-            el.required = (el.offsetParent !== null);
-          } else {
-            el.required = false;
-          }
-        } else {
-          el.required = false;
-        }
       } else {
         el.required = (el.offsetParent !== null);
       }
