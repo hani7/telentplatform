@@ -211,6 +211,14 @@ def profile_complete(request):
     return render(request, 'players/profile_complete.html', context)
 
 @login_required
+def profile_account(request):
+    profile, _ = PlayerProfile.objects.get_or_create(
+        user=request.user,
+        defaults={"first_name": request.user.first_name or "", "last_name": request.user.last_name or ""}
+    )
+    return render(request, "players/profile_account.html", {"profile": profile})
+
+@login_required
 def profile_success(request):
     profile = get_object_or_404(PlayerProfile, user=request.user)
     return render(request, 'players/profile_success.html', {'profile': profile})

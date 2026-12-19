@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compte joueur - FOOTOP</title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+  <style>
+    html,body{margin:0;min-height:100vh;background:#031d12;font-family:Arial,sans-serif;color:#fff}
+    .account-page{min-height:100vh;padding:20px 12px 92px;background:linear-gradient(180deg,rgba(1,18,12,.15),rgba(2,31,18,.82) 320px,#031d12),url('{% static "img/bg-img/bg-home.jpg" %}') center top/cover fixed no-repeat}
+    .account-topbar{max-width:520px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between}.account-logo{width:122px;height:48px;object-fit:contain}.account-topbar h1{font-size:1.05rem;margin:0;color:#fff}
+    .account-card{max-width:520px;margin:0 auto;border:1.5px solid rgba(241,177,15,.18);border-radius:16px;background:rgba(4,39,23,.82);padding:16px}
+    .account-avatar-wrap{text-align:center;margin-bottom:14px}.account-avatar{width:92px;height:92px;margin:0 auto 8px;border-radius:50%;border:3px solid #ffc928;background:rgba(255,255,255,.06);display:grid;place-items:center;overflow:hidden;color:#ffc928;font-size:2.5rem}.account-avatar img{width:100%;height:100%;object-fit:cover}.account-name{text-align:center;font-size:1.25rem;font-weight:800;margin:0}
+    .account-info{display:grid;grid-template-columns:1fr 1fr;gap:8px}.account-field{min-width:0;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px}.account-field.full{grid-column:1/-1}.account-field span{display:block;color:rgba(255,255,255,.52);font-size:.72rem;margin-bottom:3px}.account-field strong{display:block;color:#fff;font-size:.84rem;overflow-wrap:anywhere}
+    .account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.account-action{height:44px;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;font-size:.78rem;font-weight:700}.account-action.password{border-color:rgba(241,177,15,.32);color:#ffc928}.account-action.logout{border-color:rgba(248,113,113,.28);color:#ff9292}
+    .footer-outer{position:fixed;bottom:0;left:0;right:0;padding:4px 14px calc(4px + env(safe-area-inset-bottom));z-index:999;display:flex;justify-content:center}.footer-pill{background:#1db95b;border-radius:999px;display:flex;align-items:center;justify-content:space-around;padding:6px 8px;width:100%;max-width:480px}.footer-pill-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(255,255,255,.85);text-decoration:none;font-size:.65rem;font-weight:650;flex:1;min-width:0}.footer-pill-item svg,.footer-pill-item i{font-size:20px;width:24px;height:24px}.footer-pill-item.is-active{color:#ffc928}
+  </style>
+</head>
+<body>
+  <main class="account-page">
+    <header class="account-topbar">
+      <img class="account-logo" src="{% static 'img/core-img/footop-logo-coach-v2.png' %}" alt="FOOTOP">
+      <h1>Compte joueur</h1>
+    </header>
+    <section class="account-card">
+      <div class="account-avatar-wrap">
+        <div class="account-avatar">
+          {% if profile.profile_photo %}<img src="{{ profile.profile_photo.url }}" alt="Photo de profil">{% else %}<i class="ti ti-user"></i>{% endif %}
+        </div>
+        <h2 class="account-name">{{ profile.first_name|default:"Prénom" }} {{ profile.last_name|default:"Nom" }}</h2>
+      </div>
+      <div class="account-info">
+        <div class="account-field"><span>Prénom</span><strong>{{ profile.first_name|default:"—" }}</strong></div>
+        <div class="account-field"><span>Nom</span><strong>{{ profile.last_name|default:"—" }}</strong></div>
+        <div class="account-field"><span>Date de naissance</span><strong>{{ profile.birth_date|default:"—" }}</strong></div>
+        <div class="account-field"><span>Pays / Nationalité</span><strong>{{ profile.nationality|default:"—" }}</strong></div>
+        <div class="account-field full"><span>Nom d'utilisateur</span><strong>{{ profile.user.username|default:"—" }}</strong></div>
+      </div>
+      <div class="account-actions">
+        <a class="account-action password" href="{% url 'accounts:password_change' %}"><i class="ti ti-key"></i> Modifier mot de passe</a>
+        <a class="account-action logout" href="{% url 'accounts:logout' %}"><i class="ti ti-logout"></i> Déconnexion</a>
+      </div>
+    </section>
+  </main>
+  <div class="footer-outer">
+    <nav class="footer-pill">
+      <a href="{% url 'players:profile_account' %}" class="footer-pill-item is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7.5" r="3"></circle><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"></path></svg><span>Compte</span></a>
+      <a href="{% url 'players:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
+      <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-pencil"></i><span>Éditer</span></a>
+      <a href="{% url 'offers:my_offers' %}" class="footer-pill-item"><i class="ti ti-calendar"></i><span>Mes offres</span></a>
+    </nav>
+  </div>
+</body>
+</html>
