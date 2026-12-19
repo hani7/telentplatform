@@ -1,4 +1,4 @@
-const CACHE_NAME = 'footop-v4';
+const CACHE_NAME = 'footop-v5';
 const OFFLINE_URL = '/offline/';
 
 const PRECACHE_ASSETS = [
@@ -7,7 +7,7 @@ const PRECACHE_ASSETS = [
   '/static/css/style.css',
   '/static/js/bootstrap.bundle.min.js',
   '/static/js/active.js',
-  '/static/img/core-img/footop-logo-coach-final.png',
+  '/static/img/core-img/footop-logo-coach-v2.png',
 ];
 
 self.addEventListener('install', (event) => {
