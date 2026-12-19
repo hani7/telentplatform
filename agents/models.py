@@ -38,12 +38,14 @@ class AgentProfile(models.Model):
         PLAYERS = "PLAYERS", "Joueurs"
         COACHES = "COACHES", "Entraîneurs"
         BOTH = "BOTH", "Joueurs & Entraîneurs"
+        OTHER = "OTHER", "Autres"
 
     specialization = models.CharField(
         max_length=10,
         choices=Specialization.choices,
         default=Specialization.BOTH,
     )
+    specialization_other = models.CharField(max_length=120, blank=True)
 
     years_experience = models.PositiveIntegerField(null=True, blank=True)
     bio = models.TextField(blank=True)

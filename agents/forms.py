@@ -15,6 +15,7 @@ class AgentProfileForm(forms.ModelForm):
             "license_number",
             "agency_name",
             "specialization",
+            "specialization_other",
             "years_experience",
             "bio",
         ]

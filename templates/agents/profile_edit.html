@@ -305,7 +305,12 @@
                 <option value="BOTH" {% if form.specialization.value == 'BOTH' %}selected{% endif %}>Joueurs & Entraîneurs</option>
                 <option value="PLAYERS" {% if form.specialization.value == 'PLAYERS' %}selected{% endif %}>Joueurs</option>
                 <option value="COACHES" {% if form.specialization.value == 'COACHES' %}selected{% endif %}>Entraîneurs</option>
+                <option value="OTHER" {% if form.specialization.value == 'OTHER' %}selected{% endif %}>Autres</option>
               </select>
+            </div>
+            <div class="col-12" id="specialization-other-wrap" style="display:none;">
+              <span class="form-label-custom">Précisez la spécialisation</span>
+              <input class="form-control-custom" name="specialization_other" value="{{ form.specialization_other.value|default:'' }}" placeholder="Ex: Scouting, recrutement...">
             </div>
             <div class="col-6">
               <span class="form-label-custom">Années d'expérience</span>
@@ -355,6 +360,19 @@
   <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
   <script>
     (function() {
+      const specialization = document.querySelector('select[name="specialization"]');
+      const otherWrap = document.getElementById('specialization-other-wrap');
+      const otherInput = document.querySelector('input[name="specialization_other"]');
+      function toggleOther() {
+        const visible = specialization && specialization.value === 'OTHER';
+        if (otherWrap) otherWrap.style.display = visible ? 'block' : 'none';
+        if (otherInput) otherInput.required = visible;
+      }
+      if (specialization) {
+        specialization.addEventListener('change', toggleOther);
+        toggleOther();
+      }
+
       const search = document.getElementById('nationalitySearch');
       const dropdown = document.getElementById('nationalityDropdown');
       const hidden = document.getElementById('nationalityValue');
