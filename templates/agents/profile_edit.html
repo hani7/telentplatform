@@ -184,12 +184,31 @@
     .footer-pill-item i { font-size: 1.45rem; line-height: 1; }
     .footer-pill-item.is-active { font-weight: 700; color: #fff; }
     .footer-pill-item:hover { color: #fff; background: rgba(0,0,0,0.12); }
+
+    /* FOOTOP profile theme */
+    html,body { background:#031d12; color:#fff; }
+    .profile-wrapper { background-image:url("{% static 'img/bg-img/register-stadium.png' %}"); background-position:center top; background-attachment:fixed; }
+    .profile-overlay { background:linear-gradient(180deg,rgba(1,18,12,.22),rgba(2,31,18,.88) 70%,#031d12); }
+    .profile-content { max-width:560px; padding:1.25rem 1rem 6.5rem; }
+    .back-btn { top:1rem; left:1rem; width:42px; height:42px; background:rgba(4,39,23,.8); border-color:rgba(255,255,255,.28); }
+    .page-header { margin:0 0 1rem; padding-top:.1rem; }
+    .page-header .logo-wrap { margin-bottom:8px; }
+    .page-header .logo-wrap img { height:38px; }
+    .page-header h1 { font-size:1.2rem; margin:0 0 .25rem; }
+    .page-header p { color:rgba(255,255,255,.62); }
+    .form-card { background:rgba(4,39,23,.86); border:1.5px solid rgba(73,219,111,.28); border-radius:20px; padding:1.1rem; box-shadow:0 16px 40px rgba(0,8,3,.28); }
+    .form-label-custom { color:rgba(255,255,255,.76); font-size:.75rem; }
+    .form-control-custom,.form-card select { background:rgba(255,255,255,.08); border-color:rgba(123,242,104,.25); border-radius:22px; color:#fff; }
+    .form-control-custom:focus,.form-card select:focus { border-color:#ffc928; background:rgba(255,255,255,.12); }
+    .btn-save { background:#ffc928; color:#06150b; box-shadow:0 8px 20px rgba(241,177,15,.18); }
+    .footer-pill { background:rgba(4,43,24,.96); border:1px solid rgba(73,219,111,.35); box-shadow:0 10px 25px rgba(0,8,3,.35); }
   </style>
 </head>
 
 <body>
   <div class="profile-wrapper">
     <div class="profile-overlay"></div>
+    <a class="back-btn" href="{% url 'agents:dashboard' %}" aria-label="Retour"><i class="ti ti-arrow-left"></i></a>
 
     <div class="profile-content">
 
