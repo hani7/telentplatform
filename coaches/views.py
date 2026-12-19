@@ -97,6 +97,7 @@ def _coach_profile_context(profile, is_public=False):
     return {
         'profile': profile,
         'previous_clubs': profile.previous_clubs.all(),
+        'stats': profile.stats.select_related('club').all(),
         'files': profile.files.all(),
         'completion_percentage': completion_percentage,
         'personal_progress': personal_progress,

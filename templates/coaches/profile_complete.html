@@ -83,7 +83,7 @@
     .topbar h1{font-size:1rem;text-align:center}
     .content{max-width:520px;padding:1rem 12px}
     .comp-card,.ic{border-radius:16px;background:rgba(4,39,23,.78);border-color:rgba(241,177,15,.16)}
-    .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;gap:5px}
+    .ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;gap:5px}
     .ptab{flex:1;min-width:0;padding:8px 5px;overflow:hidden;text-overflow:ellipsis}
     .ir{gap:10px}.il{flex:0 0 44%;}.iv{overflow-wrap:anywhere}
     .profile-page-title{margin:0 0 10px;color:#fff;font-size:1.18rem;font-weight:800;display:flex;align-items:center;gap:8px}.profile-page-title i{color:#f1b10f}
@@ -137,7 +137,8 @@
     <div class="ptabs">
       <button class="ptab active" onclick="showTab(0)"><i class="ti ti-user"></i> Infos</button>
       <button class="ptab" onclick="showTab(1)"><i class="ti ti-building"></i> Clubs</button>
-      <button class="ptab" onclick="showTab(2)"><i class="ti ti-folder"></i> Archives</button>
+      <button class="ptab" onclick="showTab(2)"><i class="ti ti-chart-bar"></i> Stats</button>
+      <button class="ptab" onclick="showTab(3)"><i class="ti ti-folder"></i> Fichiers</button>
     </div>
 
     <!-- ═══ Section 0: Infos ═══ -->
@@ -218,14 +219,44 @@
       </div>
       <div class="snav">
         <button class="sb sb-prev" onclick="showTab(0)"><i class="ti ti-arrow-left"></i> Infos</button>
-        <button class="sb sb-next" onclick="showTab(2)">Archives <i class="ti ti-arrow-right"></i></button>
+        <button class="sb sb-next" onclick="showTab(2)">Stats <i class="ti ti-arrow-right"></i></button>
       </div>
     </div>
 
-    <!-- ═══ Section 2: Files ═══ -->
+    <!-- ═══ Section 2: Stats ═══ -->
     <div class="psec" data-s="2">
       <div class="ic">
-        <h5><i class="ti ti-folder"></i> Archives</h5>
+        <h5><i class="ti ti-chart-bar"></i> Statistiques par saison</h5>
+        {% if stats %}
+          <div style="overflow-x:auto">
+            <table class="ptable">
+              <thead><tr><th>Club</th><th>Saison</th><th>Compétitions</th><th>Résultats</th></tr></thead>
+              <tbody>
+                {% for stat in stats %}
+                <tr>
+                  <td>{{ stat.club.club_name|default:"—" }}</td>
+                  <td>{{ stat.season|default:"—" }}</td>
+                  <td>{{ stat.competitions|join:", "|default:"—" }}</td>
+                  <td>{{ stat.collective_results|join:", "|default:"—" }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-state"><i class="ti ti-chart-off"></i>Aucune statistique renseignée</div>
+        {% endif %}
+      </div>
+      <div class="snav">
+        <button class="sb sb-prev" onclick="showTab(1)"><i class="ti ti-arrow-left"></i> Clubs</button>
+        <button class="sb sb-next" onclick="showTab(3)">Fichiers <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- ═══ Section 3: Files ═══ -->
+    <div class="psec" data-s="3">
+      <div class="ic">
+        <h5><i class="ti ti-folder"></i> Fichiers</h5>
         {% if files %}
           {% for f in files %}
           <div class="fi-item">
@@ -247,7 +278,7 @@
         {% endif %}
       </div>
       <div class="snav">
-        <button class="sb sb-prev" onclick="showTab(1)"><i class="ti ti-arrow-left"></i> Clubs</button>
+        <button class="sb sb-prev" onclick="showTab(2)"><i class="ti ti-arrow-left"></i> Stats</button>
       </div>
     </div>
 
