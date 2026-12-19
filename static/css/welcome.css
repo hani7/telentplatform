@@ -36,7 +36,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   gap: 32px;
 }
 .welcome-header { display: flex; justify-content: flex-start; align-items: center; gap: 8px; direction: ltr; }
-.brand { display: block; width: clamp(96px, 24vw, 240px); max-width: 240px; flex-shrink: 1; }
+.brand { display: block; width: clamp(84px, 18vw, 180px); max-width: 180px; flex-shrink: 1; }
 .brand img { display: block; width: 100%; height: auto; object-fit: contain; }
 .language-selector {
   display: flex; align-items: center; justify-content: space-between;
@@ -96,7 +96,7 @@ h1 > strong { color: var(--gold); font-weight: inherit; }
 @media (max-width: 600px) {
   .welcome-inner { gap: 25px; min-height: max(100svh, 780px); }
   .welcome-header { gap: 5px; }
-    .brand { width: clamp(72px, 22vw, 96px); }
+  .brand { width: clamp(72px, 22vw, 96px); }
   .language-selector { width: clamp(132px, 40vw, 170px); }
   .welcome-content { padding-top: 4svh; }
   .language-selector { padding: 4px 6px; }
