@@ -79,7 +79,7 @@
 
     .pw{background:linear-gradient(180deg,rgba(1,18,12,.18),rgba(2,31,18,.76) 420px,#031d12),url('{% static "img/bg-img/bg-home.jpg" %}') center top / cover fixed no-repeat;padding:0 0 6rem}
     .topbar{min-height:58px;padding:.7rem 12px;background:rgba(2,31,18,.78);border-bottom:1px solid rgba(241,177,15,.22)}
-    .topbar-logo{width:92px;height:36px;object-fit:contain}
+    .topbar-logo{width:122px;height:48px;object-fit:contain;display:block}
     .topbar h1{font-size:1rem;text-align:center}
     .content{max-width:520px;padding:1rem 12px}
     .comp-card,.ic{border-radius:16px;background:rgba(4,39,23,.78);border-color:rgba(241,177,15,.16)}
@@ -99,7 +99,7 @@
 <div class="pw">
 
   <div class="topbar">
-    <img class="topbar-logo" src="{% static 'img/core-img/footop-logo-home-current.png' %}" alt="FOOTOP">
+    <img class="topbar-logo" src="{% static 'img/core-img/footop-logo-coach-final.png' %}?v=1" alt="FOOTOP">
     <h1><i class="ti ti-user-circle" style="color:#f1b10f"></i> {% if is_public %}Profil Entraîneur{% else %}Profil{% endif %}</h1>
     {% if not is_public %}<a href="{% url 'coaches:profile_edit' %}" class="btn-edit"><i class="ti ti-edit"></i> Modifier</a>{% endif %}
   </div>
