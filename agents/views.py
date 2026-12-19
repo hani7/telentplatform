@@ -64,6 +64,14 @@ def profile_success(request):
     )
     return render(request, "agents/profile_success.html", {"profile": profile})
 
+@login_required
+def profile_complete(request):
+    profile, _ = AgentProfile.objects.select_related("nationality").get_or_create(
+        user=request.user,
+        defaults={"first_name": request.user.first_name or "", "last_name": request.user.last_name or ""},
+    )
+    return render(request, "agents/profile_complete.html", {"profile": profile})
+
 
 @login_required
 @vary_on_cookie                     # ✅ cache per-user (different agents see same data)
