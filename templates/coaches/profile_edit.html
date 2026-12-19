@@ -911,7 +911,6 @@
       syncCurrentClub();
     }
     
-    const skipRequired = ['target_club_notes', 'has_transfermarkt', 'has_agent_contract', 'looking_for_agent', 'salary_min', 'salary_max', 'current_club_end', 'is_minor', 'parents_notes'];
     let clubSearchTimeout;
     document.addEventListener('input', function(e) {
       if (e.target && e.target.name && (e.target.name.includes('-club_name') || e.target.name === 'current_club_name')) {
@@ -1018,11 +1017,7 @@
 
     function updateValidationUI() {
       document.querySelectorAll('.fc input:not([type=hidden]):not([type=checkbox]):not([type=file]), .fc select, .fc textarea').forEach(el => {
-        if (skipRequired.includes(el.name)) {
-          el.required = false;
-        } else {
-          el.required = (el.offsetParent !== null);
-        }
+        el.required = (el.offsetParent !== null);
         
         const label = el.previousElementSibling;
         if (label && label.classList.contains('fl')) {
