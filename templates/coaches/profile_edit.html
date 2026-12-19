@@ -300,7 +300,7 @@
           <span class="fl">{{ form.has_transfermarkt.label }}</span>
           {{ form.has_transfermarkt }}
         </div>
-        <div id="transfermarkt-wrap" class="col-12" style="display:none; margin-top: 5px; margin-bottom: 10px;">
+        <div id="transfermarkt-wrap" class="col-12" style="{% if profile.has_transfermarkt %}display:block{% else %}display:none{% endif %}; margin-top: 5px; margin-bottom: 10px;">
           {{ form.transfermarkt_username.errors }}
           <span class="fl">{{ form.transfermarkt_username.label }}</span>
           {{ form.transfermarkt_username }}
@@ -1090,6 +1090,24 @@
 <script src="{% static 'js/searchable-dropdown.js' %}?v=3"></script>
 <script>
   initSearchableDropdowns();
+  const transfermarktSelect = document.querySelector('select[name="has_transfermarkt"]');
+  const transfermarktBlock = document.getElementById('transfermarkt-wrap');
+  if (transfermarktSelect && transfermarktBlock) {
+    const syncTransfermarktField = () => {
+      const yesValues = ['true', '1', 'oui', 'yes', 'on'];
+      const isYes = yesValues.includes(String(transfermarktSelect.value).trim().toLowerCase());
+      transfermarktBlock.style.display = isYes ? 'block' : 'none';
+      const usernameField = transfermarktBlock.querySelector('input, textarea');
+      if (usernameField) {
+        usernameField.required = isYes;
+        if (!isYes) usernameField.value = '';
+      }
+    };
+    transfermarktSelect.addEventListener('change', syncTransfermarktField);
+    transfermarktSelect.addEventListener('input', syncTransfermarktField);
+    syncTransfermarktField();
+  }
+
   const availabilitySelect = document.querySelector('select[name="availability"]');
   const coachClubBlock = document.getElementById('current-club-wrap');
   if (availabilitySelect && coachClubBlock) {

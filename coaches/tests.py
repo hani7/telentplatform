@@ -11,6 +11,8 @@ class CoachProfileTransfermarktTests(TestCase):
         self.assertIn("syncTransfermarkt", template)
         self.assertIn("['True','true','1','oui','yes']", template)
         self.assertIn("username.required=isYes", template)
+        self.assertIn("profile.has_transfermarkt", template)
+        self.assertIn("syncTransfermarktField", template)
 
     def test_availability_displays_current_club_when_in_post(self):
         template = (Path(settings.BASE_DIR) / "templates/coaches/profile_edit.html").read_text(encoding="utf-8")
