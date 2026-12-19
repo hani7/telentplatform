@@ -1,10 +1,29 @@
 from unittest.mock import patch
 
 from django.test import TestCase, override_settings
+from django.template.loader import render_to_string
 from django.urls import reverse
 
 from .forms import BaseRegisterForm
 from .models import OTPCode, User
+from .utils import EmailDeliveryError, send_otp_email
+
+
+class LanguagePersistenceTests(TestCase):
+    def test_first_page_and_auth_pages_use_the_same_persistent_key(self):
+        for url_name, script_name in (
+            ("home", "js/welcome.js"),
+            ("accounts:login", "js/registration.js"),
+            ("accounts:register_role", "js/registration.js"),
+        ):
+            with self.subTest(url_name=url_name):
+                response = self.client.get(reverse(url_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, script_name)
+
+    def test_global_layout_loads_persistent_language_runtime(self):
+        rendered = render_to_string("base.html")
+        self.assertIn("js/i18n.js", rendered)
 
 
 @override_settings(SECURE_SSL_REDIRECT=False)
@@ -48,6 +67,31 @@ class RegistrationTests(TestCase):
         self.assertContains(response, 'value="newtalent"')
         self.assertContains(response, 'id="id_password2_error"')
         self.assertFalse(User.objects.exists())
+
+    @patch("accounts.utils.send_mail", return_value=1)
+    def test_otp_mail_waits_for_confirmed_delivery(self, send_mail):
+        user = User.objects.create_user(
+            username="mail-test", email="mail@example.com", password="strong-password-2026"
+        )
+        self.assertTrue(send_otp_email(user, "123456"))
+        send_mail.assert_called_once()
+
+    @patch("accounts.views._send_otp_email", side_effect=EmailDeliveryError("SMTP unavailable"))
+    def test_resend_reports_delivery_failure_instead_of_false_success(self, send_email):
+        user = User.objects.create_user(
+            username="retry-test", email="retry@example.com", password="strong-password-2026"
+        )
+        session = self.client.session
+        session["otp_user_id"] = user.pk
+        session["otp_role"] = User.Role.PLAYER
+        session.save()
+
+        response = self.client.post(reverse("accounts:resend_otp"), follow=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Impossible d")
+        self.assertContains(response, 'class="error-summary"')
+        self.assertTrue(self.client.session["otp_delivery_failed"])
 
     @patch("accounts.views._send_otp_email")
     def test_valid_registration_creates_profile_and_continues_to_otp(self, send_email):

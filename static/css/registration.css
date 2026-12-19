@@ -1,12 +1,12 @@
-:root { color-scheme: dark; --gold: #ffca43; --green: #7bf268; --muted: #c0c4cc; font-family: 'Segoe UI', Arial, sans-serif; color: #f9fafb; background: #031b12; }
+:root { color-scheme: dark; --gold: #ffb90f; --green: #7bf268; --muted: #d0d4d1; --panel: rgba(31, 50, 35, .88); font-family: 'Segoe UI', Arial, sans-serif; color: #f9fafb; background: #031b12; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100svh; background: linear-gradient(180deg, rgba(1,20,13,.3), rgba(1,20,13,.48) 200px, rgba(3,27,18,.9) 340px, #031b12 480px), url('../img/bg-img/register-stadium.png') center top / auto 520px no-repeat; }
+body { margin: 0; min-height: 100svh; background: linear-gradient(180deg, rgba(3,16,12,.28), rgba(2,25,14,.48) 45%, rgba(1,24,13,.82)), url('../img/bg-img/register-stadium.png') center / cover fixed no-repeat; }
 a { color: inherit; }
 button, input { font: inherit; }
 button, a, label { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .gold { color: var(--gold); }
-.registration-shell { max-width: 800px; margin: auto; padding: 24px 26px 42px; }
+.registration-shell { max-width: 800px; min-height: 100svh; margin: auto; padding: 24px 20px 42px; }
 .registration-header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 62px; gap: 12px; direction: ltr; }
 .back-button { position: absolute; left: 0; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #75877f; border-radius: 50%; background: #c5d5c316; text-decoration: none; font-size: 27px; backdrop-filter: blur(10px); }
 .registration-brand { display: flex; align-items: center; text-decoration: none; font-size: 32px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
@@ -50,6 +50,9 @@ input:checked + .role-card .role-icon { background: #b0ec7b30; border-color: #b9
 .role-continue { margin-top: 24px; }
 .login-link { text-align: center; color: var(--muted); font-size: 15px; margin: 28px 0 0; line-height: 1.6; }
 .login-link a { color: var(--gold); font-weight: 700; text-underline-offset: 5px; }
+.auth-card { padding: 22px 18px; border: 1px solid rgba(187, 204, 187, .35); border-radius: 22px; background: var(--panel); box-shadow: 0 18px 45px rgba(0, 9, 4, .28), inset 0 1px 0 rgba(255,255,255,.06); -webkit-backdrop-filter: blur(13px); backdrop-filter: blur(13px); }
+.account-form.auth-card { margin-top: 16px; }
+.role-form.auth-card { padding: 16px; }
 .account-progress { margin: 22px 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .account-progress-left { display: flex; flex-direction: column; gap: 10px; }
 .account-progress p { color: #bbc2cd; font-size: 10px; letter-spacing: .2em; font-weight: 700; margin: 0; }
@@ -110,7 +113,7 @@ input:checked + .role-card .role-icon { background: #b0ec7b30; border-color: #b9
   .role-icon { width: 65px; height: 65px; }
 }
 @media (min-width: 600px) {
-  body { background-size: auto, max(100vw, 1050px) auto; }
+  body { background-size: cover; }
   .registration-shell { padding: 35px 40px 55px; }
   .registration-header { min-height: 80px; }
   .registration-brand { font-size: 46px; }
@@ -145,5 +148,6 @@ input:checked + .role-card .role-icon { background: #b0ec7b30; border-color: #b9
   .terms-label input { width: 26px; height: 26px; flex-basis: 26px; }
   .terms-label input:checked::after { line-height: 23px; font-size: 22px; }
   .account-page .login-link { font-size: 18px; margin-top: 26px; }
+  .auth-card { padding: 30px; border-radius: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

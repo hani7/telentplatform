@@ -31,12 +31,21 @@ document.addEventListener("DOMContentLoaded", function () {
     { on: "dark", off: "light" }
   );
 
-  // RTL mode
-  applyThemeSettings(
-    "rtl",
-    "dir",
-    rtlSwitch,
-    { on: "rtl", off: "ltr" }
-  );
+  // Respect active FOOTOP language direction if user selected a language
+  const activeLang = localStorage.getItem("footop_lang");
+  if (activeLang === "ar") {
+    document.documentElement.setAttribute("dir", "rtl");
+    if (rtlSwitch) rtlSwitch.checked = true;
+  } else if (activeLang === "fr" || activeLang === "en") {
+    document.documentElement.setAttribute("dir", "ltr");
+    if (rtlSwitch) rtlSwitch.checked = false;
+  } else {
+    applyThemeSettings(
+      "rtl",
+      "dir",
+      rtlSwitch,
+      { on: "rtl", off: "ltr" }
+    );
+  }
 
 });

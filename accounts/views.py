@@ -6,7 +6,7 @@ from django.contrib.auth.views import LoginView
 
 from .forms import LoginForm, BaseRegisterForm
 from .models import User, OTPCode, DEFAULT_OTP_TEST_CODE
-from .utils import send_otp_email as _send_otp_email
+from .utils import EmailDeliveryError, send_otp_email as _send_otp_email
 from players.models import PlayerProfile
 from coaches.models import CoachProfile
 from agents.models import AgentProfile
@@ -83,7 +83,12 @@ def _register_generic(request, role, template_name):
 
             # Generate OTP and send email
             otp = OTPCode.generate_for(user)
-            _send_otp_email(user, otp.code)
+            try:
+                _send_otp_email(user, otp.code)
+                request.session["otp_delivery_failed"] = False
+            except EmailDeliveryError:
+                request.session["otp_delivery_failed"] = True
+                messages.error(request, "Le code a ete cree, mais l'e-mail n'a pas pu etre envoye. Veuillez reessayer.")
 
             # Store user id in session for the verify step
             request.session["otp_user_id"] = user.pk
@@ -173,6 +178,7 @@ def verify_otp(request):
         "role": role,
         "role_label": role_label,
         "default_otp_code": default_otp_code,
+        "delivery_failed": request.session.get("otp_delivery_failed", False),
     })
 
 
@@ -184,8 +190,14 @@ def resend_otp(request):
 
     user = get_object_or_404(User, pk=user_id)
     otp = OTPCode.generate_for(user)
-    _send_otp_email(user, otp.code)
-    messages.info(request, "Un nouveau code a été envoyé à votre adresse email.")
+    try:
+        _send_otp_email(user, otp.code)
+    except EmailDeliveryError:
+        request.session["otp_delivery_failed"] = True
+        messages.error(request, "Impossible d'envoyer le code pour le moment. Verifiez l'adresse ou reessayez plus tard.")
+    else:
+        request.session["otp_delivery_failed"] = False
+        messages.success(request, "Un nouveau code a ete envoye a votre adresse email.")
     return redirect("accounts:verify_otp")
 
 

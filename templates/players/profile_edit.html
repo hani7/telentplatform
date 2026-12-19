@@ -1470,20 +1470,9 @@
     });
   })();
 </script>
-<script src="{% static 'js/i18n.js' %}"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    // Synchronize language buttons
-    const curLang = localStorage.getItem('footop_lang') || 'fr';
-    document.querySelectorAll('.top-lang-pill .lang-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.lang === curLang);
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.top-lang-pill .lang-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
-
-    // Provide friendly placeholders matching mockup
+    // Provide friendly canonical placeholders before i18n translates them
     const placeholders = {
       'id_first_name': 'Votre prénom',
       'id_last_name': 'Votre nom',
@@ -1512,7 +1501,11 @@
         el.placeholder = ph;
       }
     }
+    if (window.FOOTOP_I18N) {
+      window.FOOTOP_I18N.setLang(window.FOOTOP_I18N.getLang());
+    }
   });
 </script>
+<script src="{% static 'js/i18n.js' %}?v=3"></script>
 </body>
 </html>

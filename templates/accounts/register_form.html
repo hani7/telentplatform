@@ -4,7 +4,7 @@
   <div class="account-progress"><p data-i18n="creation">CRÉATION DU COMPTE</p><div class="progress-bars" aria-hidden="true"><span class="current"></span><span></span><span></span><span></span></div><div class="role-badge"><i class="ti {% if role == 'COACH' %}ti-chalkboard{% elif role == 'AGENT' %}ti-briefcase{% elif role == 'CLUB' %}ti-shield-star{% else %}ti-ball-football{% endif %}" aria-hidden="true"></i><span data-i18n="{{ role }}">{{ role_label }}</span></div></div>
   <div class="account-heading"><h1 data-i18n="account_title">Votre avenir commence ici.</h1><p data-i18n="account_subtitle">Créez votre compte et révélez votre talent.</p></div>
 
-  <form method="post" class="account-form">
+  <form method="post" class="account-form auth-card">
     {% csrf_token %}
     {% if form.errors %}<div class="error-summary" role="alert"><p data-i18n="errors">Veuillez corriger les champs indiqués ci-dessous.</p>{{ form.non_field_errors }}</div>{% endif %}
     {% for field in form %}

@@ -33,11 +33,25 @@
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
     try { localStorage.setItem('footop_lang', lang); } catch { /* Storage may be disabled. */ }
+    try { document.cookie = `footop_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`; } catch { /* Cookies may be disabled. */ }
   }
   document.querySelectorAll('[data-lang]').forEach(button => {
     button.addEventListener('click', () => setLanguage(button.dataset.lang));
   });
   let language = 'en';
-  try { language = localStorage.getItem('footop_lang') || language; } catch { /* Use English by default. */ }
+  let hasStoredLanguage = false;
+  try {
+    const storedLanguage = localStorage.getItem('footop_lang');
+    hasStoredLanguage = Boolean(storedLanguage);
+    language = storedLanguage || language;
+  } catch { /* Use the cookie/default below. */ }
+  if (!Object.hasOwn(translations, language)) language = 'en';
+  if (!hasStoredLanguage) {
+    const match = document.cookie.match(/(?:^|;\s*)footop_lang=(fr|en|ar)(?:;|$)/);
+    if (match) language = match[1];
+  }
   setLanguage(language);
+  window.addEventListener('storage', event => {
+    if (event.key === 'footop_lang' && Object.hasOwn(translations, event.newValue)) setLanguage(event.newValue);
+  });
 })();

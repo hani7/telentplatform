@@ -40,6 +40,10 @@
   };
   let language = document.documentElement.lang;
   try { language = localStorage.getItem('footop_lang') || language; } catch {}
+  if (!Object.hasOwn(dictionaries, language)) {
+    const match = document.cookie.match(/(?:^|;\s*)footop_lang=(fr|en|ar)(?:;|$)/);
+    language = match ? match[1] : 'fr';
+  }
   const role = document.body.dataset.role;
   function updateContinue() {
     const label = document.getElementById('continue-label');
@@ -67,6 +71,7 @@
     document.querySelectorAll('[data-password]').forEach(button => button.setAttribute('aria-label', copy[button.getAttribute('aria-pressed') === 'true' ? 'hide' : 'show']));
     updateContinue();
     try { localStorage.setItem('footop_lang', language); } catch {}
+    try { document.cookie = `footop_lang=${language}; path=/; max-age=31536000; SameSite=Lax`; } catch {}
   }
   document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
   document.querySelectorAll('input[name="role"]').forEach(input => input.addEventListener('change', updateContinue));
@@ -79,4 +84,7 @@
     button.querySelector('i').className = visible ? 'ti ti-eye-off' : 'ti ti-eye';
   }));
   setLanguage(language);
+  window.addEventListener('storage', event => {
+    if (event.key === 'footop_lang' && Object.hasOwn(dictionaries, event.newValue)) setLanguage(event.newValue);
+  });
 })();

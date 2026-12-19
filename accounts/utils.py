@@ -1,6 +1,12 @@
-from django.core.mail import send_mail
+import logging
+
 from django.conf import settings
-import threading
+from django.core.mail import send_mail
+
+logger = logging.getLogger(__name__)
+
+class EmailDeliveryError(RuntimeError):
+    """Raised when the mail server does not accept an OTP message."""
 
 
 def send_otp_email(user, otp_code):
@@ -18,20 +24,15 @@ def send_otp_email(user, otp_code):
         f"— L'équipe FOOTOP"
     )
     try:
-        def send_email_task():
-            try:
-                send_mail(
-                    subject,
-                    message,
-                    settings.DEFAULT_FROM_EMAIL,
-                    [user.email],
-                    fail_silently=False,
-                )
-            except Exception as e:
-                print(f"[OTP EMAIL ERROR] Failed to send to {user.email}: {e}")
-        
-        # Run email sending in a background thread to prevent blocking
-        threading.Thread(target=send_email_task).start()
-    except Exception as e:
-        # Log but don't crash the registration flow
-        print(f"[OTP EMAIL ERROR] Failed to send to {user.email}: {e}")
+        delivered = send_mail(
+            subject, message, settings.DEFAULT_FROM_EMAIL, [user.email],
+            fail_silently=False,
+        )
+    except Exception as exc:
+        logger.exception("OTP email delivery failed for user_id=%s", user.pk)
+        raise EmailDeliveryError("The verification email could not be delivered.") from exc
+
+    if delivered != 1:
+        logger.error("OTP mail backend accepted no message for user_id=%s", user.pk)
+        raise EmailDeliveryError("The verification email was not accepted by the mail server.")
+    return True

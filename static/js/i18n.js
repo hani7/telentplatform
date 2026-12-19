@@ -1,376 +1,573 @@
 /**
- * FOOTOP i18n — Système de traduction frontend
- * Détecte automatiquement la langue du système (navigator.language)
- * et persiste le choix dans localStorage pour toute la navigation.
- *
- * Langues supportées : fr (défaut), en, ar (RTL auto)
- * Usage dans le HTML : <span data-i18n="nav.home">Accueil</span>
+ * FOOTOP i18n — Unified Global Frontend Translation & Persistence
+ * Preserves the language chosen on the landing/auth screens (localStorage "footop_lang")
+ * across every page, dashboard, search view, offer screen, and profile form (FR / EN / AR).
  */
 
 "use strict";
 
 (function () {
-
-  // ─── Dictionnaire de traductions ────────────────────────────────────────────
-  const TRANSLATIONS = {
-
-    fr: {
-      // Navigation latérale
-      "nav.home":         "Accueil",
-      "nav.my_profile":   "Mon Profil",
-      "nav.search":       "Rechercher Joueurs",
-      "nav.search_short": "Rechercher",
-      "nav.dashboard":    "Tableau de bord",
-      "nav.logout":       "Déconnexion",
-      "nav.login":        "Connexion",
-      "nav.register":     "Inscription",
-
-      // Footer pill
-      "footer.offers":    "Offres",
-      "footer.profile":   "Profil",
-      "footer.edit":      "Modifier",
-      "footer.logout":    "Déconnexion",
-      "footer.dashboard": "Dashboard",
-
-      // Sidebar infos
-      "sidebar.welcome":  "Bienvenue sur FOOTOP",
-      "sidebar.guest":    "Invité",
-      "sidebar.copyright":"Tous droits réservés.",
-
-      // Préloader
-      "preloader.loading":"Chargement...",
-
-      // Sélecteur de langue
-      "lang.selector":    "Langue",
-      "lang.fr":          "Français",
-      "lang.en":          "English",
-      "lang.ar":          "العربية",
-
-      "home_title": "Élevez Votre ",
-      "home_title_bold": "Carrière",
-      "home_subtitle": "Combler le fossé entre talent et opportunité. La plateforme ultime pour que les joueurs se fassent repérer, que les agents trouvent des talents et que les entraîneurs construisent des équipes gagnantes.",
-      "home_start": "Commencer",
-      "home_login": "Se Connecter",
-      
-      "login_title": "Bienvenue",
-      "login_subtitle": "Connectez-vous à votre compte FOOTOP",
-      "login_identifier_placeholder": "Nom d'utilisateur, email ou téléphone",
-      "login_password_placeholder": "Mot de passe",
-      "login_forgot": "Mot de passe oublié ?",
-      "login_btn": "Se connecter",
-      "login_no_account": "Pas encore de compte ?",
-      "login_register_link": "S'inscrire",
-      
-      "reg_title": "Choisissez votre Rôle",
-      "reg_subtitle": "Sélectionnez le type de compte qui correspond à votre profil",
-      "reg_badge_popular": "Populaire",
-      "reg_badge_premium": "Premium",
-      "reg_player": "Joueur",
-      "reg_player_desc": "Créez votre profil et soyez découvert par des clubs",
-      "reg_coach": "Entraîneur",
-      "reg_coach_desc": "Présentez votre expérience et découvrez des talents",
-      "reg_club": "Club",
-      "reg_club_desc": "Recherchez les meilleurs talents pour votre équipe",
-      "reg_agent": "Agent",
-      "reg_agent_desc": "Gérez votre portefeuille de talents professionnels",
-      "reg_continue": "Continuer",
-      "reg_already": "Déjà inscrit ?",
-      "reg_login_link": "Se connecter",
-
-      // ── Profile Edit Page ──────────────────────────────────────────────
-      "edit.title":          "Profil Joueur",
-      "edit.subtitle":       "Complétez les informations de votre profil pour accéder à toutes les fonctionnalités.",
-      "edit.tab_infos":      "Infos",
-      "edit.tab_clubs":      "Clubs",
-      "edit.tab_files":      "Archives",
-      "edit.tab_consent":    "Commentaires",
-      "edit.step1_title":    "Informations du joueur",
-      "edit.step2_title":    "Clubs précédents",
-      "edit.step2_sub":      "Ajoute tes expériences dans des clubs",
-      "edit.step3_title":    "Archives & Médias",
-      "edit.step3_sub":      "Ajoute tes vidéos, CV ou documents",
-      "edit.prev":           "Précédent",
-      "edit.next":           "Suivant",
-      "edit.submit":         "Valider",
-      "edit.add_club":       "Ajouter un club",
-      "edit.add_file":       "Ajouter un fichier",
-      "edit.remove":         "Supprimer",
-      "dock.home":           "Accueil",
-      "dock.explore":        "Explorer",
-      "dock.edit":           "Éditer",
-      "dock.offers":         "Mes offres",
-      "dock.claims":         "Réclamations",
-      "complete.tab_infos":  "Infos",
-      "complete.tab_clubs":  "Clubs",
-      "complete.tab_stats":  "Stats",
-      "complete.tab_files":  "Fichiers",
-      "complete.modify":     "Modifier",
-    },
-
-    en: {
-      "nav.home":         "Home",
-      "nav.my_profile":   "My Profile",
-      "nav.search":       "Search Players",
-      "nav.search_short": "Search",
-      "nav.dashboard":    "Dashboard",
-      "nav.logout":       "Logout",
-      "nav.login":        "Login",
-      "nav.register":     "Register",
-
-      "footer.offers":    "Offers",
-      "footer.profile":   "Profile",
-      "footer.edit":      "Edit",
-      "footer.logout":    "Logout",
-      "footer.dashboard": "Dashboard",
-
-      "sidebar.welcome":  "Welcome to FOOTOP",
-      "sidebar.guest":    "Guest",
-      "sidebar.copyright":"All rights reserved.",
-
-      "preloader.loading":"Loading...",
-
-      "lang.selector":    "Language",
-      "lang.fr":          "Français",
-      "lang.en":          "English",
-      "lang.ar":          "العربية",
-
-      "home_title": "Elevate Your ",
-      "home_title_bold": "Career",
-      "home_subtitle": "Bridging the gap between talent and opportunity. The ultimate platform for players to get scouted, agents to find talent, and coaches to build winning teams.",
-      "home_start": "Get Started",
-      "home_login": "Sign In",
-      
-      "login_title": "Welcome Back",
-      "login_subtitle": "Sign in to your FOOTOP account",
-      "login_identifier_placeholder": "Username, email or phone",
-      "login_password_placeholder": "Password",
-      "login_forgot": "Forgot password?",
-      "login_btn": "Sign In",
-      "login_no_account": "No account yet?",
-      "login_register_link": "Register",
-      
-      "reg_title": "Choose Your Role",
-      "reg_subtitle": "Select the account type that fits your profile",
-      "reg_badge_popular": "Popular",
-      "reg_badge_premium": "Premium",
-      "reg_player": "Player",
-      "reg_player_desc": "Create your profile and get discovered by clubs",
-      "reg_coach": "Coach",
-      "reg_coach_desc": "Showcase your experience and discover talents",
-      "reg_club": "Club",
-      "reg_club_desc": "Search for the best talents for your team",
-      "reg_agent": "Agent",
-      "reg_agent_desc": "Manage your professional talent portfolio",
-      "reg_continue": "Continue",
-      "reg_already": "Already registered?",
-      "reg_login_link": "Sign In",
-
-      // ── Profile Edit Page ──────────────────────────────────────────────
-      "edit.title":          "Player Profile",
-      "edit.subtitle":       "Complete your profile information to access all features.",
-      "edit.tab_infos":      "Infos",
-      "edit.tab_clubs":      "Clubs",
-      "edit.tab_files":      "Archives",
-      "edit.tab_consent":    "Comments",
-      "edit.step1_title":    "Player Information",
-      "edit.step2_title":    "Previous Clubs",
-      "edit.step2_sub":      "Add your club experiences",
-      "edit.step3_title":    "Archives & Media",
-      "edit.step3_sub":      "Add your videos, CV or documents",
-      "edit.prev":           "Previous",
-      "edit.next":           "Next",
-      "edit.submit":         "Submit",
-      "edit.add_club":       "Add a club",
-      "edit.add_file":       "Add a file",
-      "edit.remove":         "Remove",
-      "dock.home":           "Home",
-      "dock.explore":        "Explore",
-      "dock.edit":           "Edit",
-      "dock.offers":         "My offers",
-      "dock.claims":         "Claims",
-      "complete.tab_infos":  "Info",
-      "complete.tab_clubs":  "Clubs",
-      "complete.tab_stats":  "Stats",
-      "complete.tab_files":  "Files",
-      "complete.modify":     "Edit",
-    },
-
-    ar: {
-      "nav.home":         "الرئيسية",
-      "nav.my_profile":   "ملفي الشخصي",
-      "nav.search":       "البحث عن لاعبين",
-      "nav.search_short": "بحث",
-      "nav.dashboard":    "لوحة التحكم",
-      "nav.logout":       "تسجيل الخروج",
-      "nav.login":        "تسجيل الدخول",
-      "nav.register":     "إنشاء حساب",
-
-      "footer.offers":    "العروض",
-      "footer.profile":   "الملف",
-      "footer.edit":      "تعديل",
-      "footer.logout":    "خروج",
-      "footer.dashboard": "لوحة التحكم",
-
-      "sidebar.welcome":  "مرحباً بك في FOOTOP",
-      "sidebar.guest":    "زائر",
-      "sidebar.copyright":"جميع الحقوق محفوظة.",
-
-      "preloader.loading":"جارٍ التحميل...",
-
-      "lang.selector":    "اللغة",
-      "lang.fr":          "Français",
-      "lang.en":          "English",
-      "lang.ar":          "العربية",
-
-      "home_title": "ارتقِ بمسيرتك ",
-      "home_title_bold": "المهنية",
-      "home_subtitle": "جسر الهوة بين الموهبة والفرصة. المنصّة المثلى لكي يُكتشف اللاعبون ويجد الوكلاء المواهب ويبني المدرّبون فرقاً متميزة.",
-      "home_start": "ابدأ الآن",
-      "home_login": "تسجيل الدخول",
-      
-      "login_title": "مرحباً بك",
-      "login_subtitle": "سجّل الدخول إلى حساب FOOTOP",
-      "login_identifier_placeholder": "اسم المستخدم أو البريد أو الهاتف",
-      "login_password_placeholder": "كلمة المرور",
-      "login_forgot": "نسيت كلمة المرور؟",
-      "login_btn": "تسجيل الدخول",
-      "login_no_account": "ليس لديك حساب؟",
-      "login_register_link": "إنشاء حساب",
-      
-      "reg_title": "اختر دورك",
-      "reg_subtitle": "حدد نوع الحساب المناسب لك",
-      "reg_badge_popular": "شائع",
-      "reg_badge_premium": "مميز",
-      "reg_player": "لاعب",
-      "reg_player_desc": "أنشئ ملفك واجعل الأندية تكتشفك",
-      "reg_coach": "مدرب",
-      "reg_coach_desc": "اعرض خبرتك واكتشف المواهب",
-      "reg_club": "نادي",
-      "reg_club_desc": "ابحث عن أفضل المواهب لفريقك",
-      "reg_agent": "وكيل",
-      "reg_agent_desc": "أدر محفظتك من المواهب الاحترافية",
-      "reg_continue": "متابعة",
-      "reg_already": "مسجّل مسبقاً؟",
-      "reg_login_link": "تسجيل الدخول",
-
-      // ── Profile Edit Page ──────────────────────────────────────────────
-      "edit.title":          "ملف اللاعب",
-      "edit.subtitle":       "أكمل معلومات ملفك الشخصي للوصول إلى جميع الميزات.",
-      "edit.tab_infos":      "معلومات",
-      "edit.tab_clubs":      "الأندية",
-      "edit.tab_files":      "الأرشيف",
-      "edit.tab_consent":    "تعليقات",
-      "edit.step1_title":    "معلومات اللاعب",
-      "edit.step2_title":    "الأندية السابقة",
-      "edit.step2_sub":      "أضف تجاربك في الأندية",
-      "edit.step3_title":    "الأرشيف والوسائط",
-      "edit.step3_sub":      "أضف مقاطع الفيديو أو السيرة الذاتية",
-      "edit.prev":           "السابق",
-      "edit.next":           "التالي",
-      "edit.submit":         "إرسال",
-      "edit.add_club":       "إضافة نادٍ",
-      "edit.add_file":       "إضافة ملف",
-      "edit.remove":         "حذف",
-      "dock.home":           "الرئيسية",
-      "dock.explore":        "استكشف",
-      "dock.edit":           "تعديل",
-      "dock.offers":         "عروضي",
-      "dock.claims":         "شكاوى",
-      "complete.tab_infos":  "معلومات",
-      "complete.tab_clubs":  "الأندية",
-      "complete.tab_stats":  "إحصاءات",
-      "complete.tab_files":  "الملفات",
-      "complete.modify":     "تعديل",
-    },
-  };
-
-  // ─── Langues RTL ────────────────────────────────────────────────────────────
+  const STORAGE_KEY = "footop_lang";
   const RTL_LANGS = ["ar"];
 
-  // ─── Clé localStorage ───────────────────────────────────────────────────────
-  const STORAGE_KEY = "footop_lang";
+  // ─── Keyed translations (data-i18n="key") ─────────────────────────────────
+  const TRANSLATIONS = {
+    fr: {
+      "nav.home": "Accueil",
+      "nav.my_profile": "Mon Profil",
+      "nav.search": "Rechercher Joueurs",
+      "nav.search_short": "Rechercher",
+      "nav.dashboard": "Tableau de bord",
+      "nav.logout": "Déconnexion",
+      "nav.login": "Connexion",
+      "nav.register": "Inscription",
+      "footer.offers": "Offres",
+      "footer.profile": "Profil",
+      "footer.edit": "Modifier",
+      "footer.logout": "Déconnexion",
+      "footer.dashboard": "Dashboard",
+      "sidebar.welcome": "Bienvenue sur FOOTOP",
+      "sidebar.guest": "Invité",
+      "sidebar.copyright": "Tous droits réservés.",
+      "preloader.loading": "Chargement...",
+      "lang.selector": "Langue",
+      "lang.fr": "Français",
+      "lang.en": "English",
+      "lang.ar": "العربية",
+      "edit.title": "Profil Joueur",
+      "edit.subtitle": "Complétez les informations de votre profil pour accéder à toutes les fonctionnalités.",
+      "edit.tab_infos": "Infos",
+      "edit.tab_clubs": "Clubs",
+      "edit.tab_files": "Archives",
+      "edit.tab_consent": "Commentaires",
+      "edit.step1_title": "Informations du joueur",
+      "edit.step2_title": "Clubs précédents",
+      "edit.step2_sub": "Ajoute tes expériences dans des clubs",
+      "edit.step3_title": "Archives & Médias",
+      "edit.step3_sub": "Ajoute tes vidéos, CV ou documents",
+      "edit.prev": "Précédent",
+      "edit.next": "Suivant",
+      "edit.submit": "Valider",
+      "edit.add_club": "Ajouter un club",
+      "edit.add_file": "Ajouter un fichier",
+      "edit.remove": "Supprimer",
+      "dock.home": "Accueil",
+      "dock.explore": "Explorer",
+      "dock.edit": "Éditer",
+      "dock.offers": "Mes offres",
+      "dock.claims": "Réclamations",
+      "complete.tab_infos": "Infos",
+      "complete.tab_clubs": "Clubs",
+      "complete.tab_stats": "Stats",
+      "complete.tab_files": "Fichiers",
+      "complete.modify": "Modifier"
+    },
+    en: {
+      "nav.home": "Home",
+      "nav.my_profile": "My Profile",
+      "nav.search": "Search Players",
+      "nav.search_short": "Search",
+      "nav.dashboard": "Dashboard",
+      "nav.logout": "Logout",
+      "nav.login": "Login",
+      "nav.register": "Register",
+      "footer.offers": "Offers",
+      "footer.profile": "Profile",
+      "footer.edit": "Edit",
+      "footer.logout": "Logout",
+      "footer.dashboard": "Dashboard",
+      "sidebar.welcome": "Welcome to FOOTOP",
+      "sidebar.guest": "Guest",
+      "sidebar.copyright": "All rights reserved.",
+      "preloader.loading": "Loading...",
+      "lang.selector": "Language",
+      "lang.fr": "Français",
+      "lang.en": "English",
+      "lang.ar": "العربية",
+      "edit.title": "Player Profile",
+      "edit.subtitle": "Complete your profile information to access all features.",
+      "edit.tab_infos": "Infos",
+      "edit.tab_clubs": "Clubs",
+      "edit.tab_files": "Archives",
+      "edit.tab_consent": "Comments",
+      "edit.step1_title": "Player Information",
+      "edit.step2_title": "Previous Clubs",
+      "edit.step2_sub": "Add your club experiences",
+      "edit.step3_title": "Archives & Media",
+      "edit.step3_sub": "Add your videos, CV or documents",
+      "edit.prev": "Previous",
+      "edit.next": "Next",
+      "edit.submit": "Submit",
+      "edit.add_club": "Add a club",
+      "edit.add_file": "Add a file",
+      "edit.remove": "Remove",
+      "dock.home": "Home",
+      "dock.explore": "Explore",
+      "dock.edit": "Edit",
+      "dock.offers": "My offers",
+      "dock.claims": "Claims",
+      "complete.tab_infos": "Info",
+      "complete.tab_clubs": "Clubs",
+      "complete.tab_stats": "Stats",
+      "complete.tab_files": "Files",
+      "complete.modify": "Edit"
+    },
+    ar: {
+      "nav.home": "الرئيسية",
+      "nav.my_profile": "ملفي الشخصي",
+      "nav.search": "البحث عن لاعبين",
+      "nav.search_short": "بحث",
+      "nav.dashboard": "لوحة التحكم",
+      "nav.logout": "تسجيل الخروج",
+      "nav.login": "تسجيل الدخول",
+      "nav.register": "إنشاء حساب",
+      "footer.offers": "العروض",
+      "footer.profile": "الملف",
+      "footer.edit": "تعديل",
+      "footer.logout": "خروج",
+      "footer.dashboard": "لوحة التحكم",
+      "sidebar.welcome": "مرحباً بك في FOOTOP",
+      "sidebar.guest": "زائر",
+      "sidebar.copyright": "جميع الحقوق محفوظة.",
+      "preloader.loading": "جارٍ التحميل...",
+      "lang.selector": "اللغة",
+      "lang.fr": "Français",
+      "lang.en": "English",
+      "lang.ar": "العربية",
+      "edit.title": "ملف اللاعب",
+      "edit.subtitle": "أكمل معلومات ملفك الشخصي للوصول إلى جميع الميزات.",
+      "edit.tab_infos": "معلومات",
+      "edit.tab_clubs": "الأندية",
+      "edit.tab_files": "الأرشيف",
+      "edit.tab_consent": "تعليقات",
+      "edit.step1_title": "معلومات اللاعب",
+      "edit.step2_title": "الأندية السابقة",
+      "edit.step2_sub": "أضف تجاربك في الأندية",
+      "edit.step3_title": "الأرشيف والوسائط",
+      "edit.step3_sub": "أضف مقاطع الفيديو أو السيرة الذاتية",
+      "edit.prev": "السابق",
+      "edit.next": "التالي",
+      "edit.submit": "إرسال",
+      "edit.add_club": "إضافة نادٍ",
+      "edit.add_file": "إضافة ملف",
+      "edit.remove": "حذف",
+      "dock.home": "الرئيسية",
+      "dock.explore": "استكشف",
+      "dock.edit": "تعديل",
+      "dock.offers": "عروضي",
+      "dock.claims": "شكاوى",
+      "complete.tab_infos": "معلومات",
+      "complete.tab_clubs": "الأندية",
+      "complete.tab_stats": "إحصاءات",
+      "complete.tab_files": "الملفات",
+      "complete.modify": "تعديل"
+    }
+  };
 
-  // ─── Détecter la langue préférée ────────────────────────────────────────────
+  // ─── Canonical French -> EN / AR Phrase Dictionary for all Profiles & Pages ─
+  const PHRASES = {
+    // Headings & Titles
+    "Profil": { en: "Profile", ar: "الملف" },
+    "Joueur": { en: "Player", ar: "اللاعب" },
+    "Profil Joueur": { en: "Player Profile", ar: "ملف اللاعب" },
+    "Profil Entraîneur": { en: "Coach Profile", ar: "ملف المدرب" },
+    "Profil Agent": { en: "Agent Profile", ar: "ملف الوكيل" },
+    "Profil Club": { en: "Club Profile", ar: "ملف النادي" },
+    "Mon Profil": { en: "My Profile", ar: "ملفي الشخصي" },
+    "Aperçu Profil": { en: "Profile Overview", ar: "معاينة الملف" },
+    "Aperçu": { en: "Overview", ar: "معاينة" },
+    "Editer": { en: "Edit", ar: "تعديل" },
+    "Éditer": { en: "Edit", ar: "تعديل" },
+    "Modifier": { en: "Edit", ar: "تعديل" },
+    "Tableau de bord": { en: "Dashboard", ar: "لوحة التحكم" },
+    "Tableau de bord Agent": { en: "Agent Dashboard", ar: "لوحة تحكم الوكيل" },
+    "Tableau de bord Club": { en: "Club Dashboard", ar: "لوحة تحكم النادي" },
+    "Dashboard": { en: "Dashboard", ar: "لوحة التحكم" },
+    "Mes Offres": { en: "My Offers", ar: "عروضي" },
+    "Mes offres": { en: "My Offers", ar: "عروضي" },
+    "Mes Suggestions": { en: "My Suggestions", ar: "ترشيحاتي" },
+    "Nouvelle Offre": { en: "New Offer", ar: "عرض جديد" },
+    "Nouvelle": { en: "New", ar: "جديد" },
+    "Offres": { en: "Offers", ar: "العروض" },
+    "Déconnexion": { en: "Logout", ar: "خروج" },
+    "Complétez votre profil pour commencer": { en: "Complete your profile to get started", ar: "أكمل ملفك الشخصي للبدء" },
+    "Complète ton profil pour le rendre visible aux clubs et agents": { en: "Complete your profile to become visible to clubs and agents", ar: "أكمل ملفك ليصبح مرئياً للأندية والوكلاء" },
+    "Complétez les informations de votre profil pour accéder à toutes les fonctionnalités.": { en: "Complete your profile information to access all features.", ar: "أكمل معلومات ملفك الشخصي للوصول إلى جميع الميزات." },
+    "Informations du joueur": { en: "Player Information", ar: "معلومات اللاعب" },
+    "Informations de l'entraîneur": { en: "Coach Information", ar: "معلومات المدرب" },
+    "Informations personnelles": { en: "Personal Information", ar: "المعلومات الشخصية" },
+    "Informations football": { en: "Football Information", ar: "معلومات كرة القدم" },
+    "Informations coaching": { en: "Coaching Information", ar: "معلومات التدريب" },
+    "Clubs précédents": { en: "Previous Clubs", ar: "الأندية السابقة" },
+    "Statistiques par saison": { en: "Season Statistics", ar: "إحصائيات المواسم" },
+    "Finances & Objectifs": { en: "Finances & Objectives", ar: "المالية والأهداف" },
+    "Archives & Médias": { en: "Archives & Media", ar: "الأرشيف والوسائط" },
+    "Représentant légal": { en: "Legal Representative", ar: "الممثل القانوني" },
+    "Compte créé avec succès !": { en: "Account created successfully!", ar: "تم إنشاء الحساب بنجاح!" },
+    "Voir mon profil": { en: "View my profile", ar: "عرض ملفي الشخصي" },
+
+    // Form Field Labels (Player / Coach / Agent / Club)
+    "Prénom": { en: "First Name", ar: "الاسم الأول" },
+    "Nom": { en: "Last Name", ar: "اسم العائلة" },
+    "Date de naissance": { en: "Date of Birth", ar: "تاريخ الميلاد" },
+    "Âge": { en: "Age", ar: "العمر" },
+    "Lieu de naissance": { en: "Place of Birth", ar: "مكان الميلاد" },
+    "Nationalité": { en: "Nationality", ar: "الجنسية" },
+    "Sexe": { en: "Gender", ar: "الجنس" },
+    "Genre": { en: "Gender", ar: "الجنس" },
+    "Photo de profil": { en: "Profile Photo", ar: "الصورة الشخصية" },
+    "Statut": { en: "Status", ar: "الحالة" },
+    "Poste": { en: "Position", ar: "المركز" },
+    "Pied": { en: "Preferred Foot", ar: "القدم المفضلة" },
+    "Pied fort": { en: "Preferred Foot", ar: "القدم المفضلة" },
+    "Taille (cm)": { en: "Height (cm)", ar: "الطول (سم)" },
+    "Taille": { en: "Height", ar: "الطول" },
+    "Taille min": { en: "Min Height", ar: "أقل طول" },
+    "Taille max": { en: "Max Height", ar: "أقصى طول" },
+    "Poids (kg)": { en: "Weight (kg)", ar: "الوزن (كغ)" },
+    "Poids": { en: "Weight", ar: "الوزن" },
+    "Disponibilité actuelle": { en: "Current Availability", ar: "التوفر الحالي" },
+    "Disponibilité": { en: "Availability", ar: "التوفر" },
+    "Club actuel": { en: "Current Club", ar: "النادي الحالي" },
+    "Nom du club": { en: "Club Name", ar: "اسم النادي" },
+    "Pays": { en: "Country", ar: "البلد" },
+    "Division": { en: "Division", ar: "الدرجة / القسم" },
+    "Date début": { en: "Start Date", ar: "تاريخ البداية" },
+    "Date fin": { en: "End Date", ar: "تاريخ النهاية" },
+    "Début contrat": { en: "Contract Start", ar: "بداية العقد" },
+    "Fin contrat": { en: "Contract End", ar: "نهاية العقد" },
+    "Salaire souhaité": { en: "Desired Salary", ar: "الراتب المطلوب" },
+    "Salaire minimum": { en: "Minimum Salary", ar: "الحد الأدنى للراتب" },
+    "Salaire maximum": { en: "Maximum Salary", ar: "الحد الأقصى للراتب" },
+    "Salaire min": { en: "Min Salary", ar: "أقل راتب" },
+    "Salaire max": { en: "Max Salary", ar: "أقصى راتب" },
+    "Valeur du joueur": { en: "Market Value", ar: "القيمة السوقية" },
+    "Valeur joueur": { en: "Player Value", ar: "قيمة اللاعب" },
+    "Devise": { en: "Currency", ar: "العملة" },
+    "Je cherche...": { en: "Looking for...", ar: "أبحث عن..." },
+    "Objectif": { en: "Objective", ar: "الهدف" },
+    "Contrat avec un Agent ?": { en: "Agent Contract?", ar: "عقد مع وكيل؟" },
+    "Contrat agent": { en: "Agent Contract", ar: "عقد وكيل" },
+    "Nom complet": { en: "Full Name", ar: "الاسم الكامل" },
+    "Nom de l'agent": { en: "Agent Name", ar: "اسم الوكيل" },
+    "Cherchez-vous un agent ?": { en: "Looking for an agent?", ar: "هل تبحث عن وكيل؟" },
+    "Avez-vous un profil sur Transfermarkt ?": { en: "Transfermarkt Profile?", ar: "هل لديك حساب Transfermarkt؟" },
+    "Username ou lien": { en: "Username or Link", ar: "اسم المستخدم أو الرابط" },
+    "Vous visez quel club ? (notes)": { en: "Target Clubs (notes)", ar: "الأندية المستهدفة (ملاحظات)" },
+    "Clubs visés (notes)": { en: "Target Clubs (notes)", ar: "الأندية المستهدفة (ملاحظات)" },
+    "Clubs visés": { en: "Target Clubs", ar: "الأندية المستهدفة" },
+    "Diplômes & Certificats": { en: "Diplomas & Certificates", ar: "الشهادات والرخص التدريبية" },
+    "Diplôme": { en: "Diploma", ar: "الشهادة" },
+    "Réalisations & Palmarès": { en: "Achievements & Honors", ar: "الإنجازات والألقاب" },
+    "Joueur mineur ?": { en: "Minor player?", ar: "لاعب قاصر؟" },
+    "Joueur mineur": { en: "Minor Player", ar: "لاعب قاصر" },
+    "Je suis mineur": { en: "I am a minor", ar: "أنا قاصر" },
+    "Nom et prénom du parent ou tuteur légal": { en: "Parent / Legal Guardian Full Name", ar: "اسم الولي أو الوصي القانوني" },
+    "Nom complet du représentant légal": { en: "Legal Representative Full Name", ar: "الاسم الكامل للممثل القانوني" },
+    "Lien avec le joueur": { en: "Relationship", ar: "صلة القرابة" },
+    "Lien de parenté": { en: "Relationship", ar: "صلة القرابة" },
+    "Autre (Précisez)": { en: "Other (Specify)", ar: "أخرى (يرجى التحديد)" },
+    "Précisez (Autre)": { en: "Specify (Other)", ar: "حدد (أخرى)" },
+    "Adresse": { en: "Address", ar: "العنوان" },
+    "Adresse complète du représentant": { en: "Representative Full Address", ar: "عنوان الممثل القانوني" },
+    "Téléphone": { en: "Phone", ar: "الهاتف" },
+    "Téléphone du représentant": { en: "Representative Phone", ar: "هاتف الممثل القانوني" },
+    "Email": { en: "Email", ar: "البريد الإلكتروني" },
+    "Email du représentant": { en: "Representative Email", ar: "بريد الممثل القانوني" },
+    "Renseignements / Notes des parents": { en: "Parent Notes", ar: "ملاحظات الأولياء" },
+    "Remarques (optionnel)": { en: "Notes (optional)", ar: "ملاحظات (اختياري)" },
+    "Numéro de licence (FIFA / fédérale)": { en: "License Number (FIFA / National)", ar: "رقم الرخصة (FIFA / اتحادية)" },
+    "N° Licence": { en: "License No.", ar: "رقم الرخصة" },
+    "Nom de l'agence": { en: "Agency Name", ar: "اسم الوكالة" },
+    "Nom d'agence": { en: "Agency Name", ar: "اسم الوكالة" },
+    "Spécialisation": { en: "Specialization", ar: "التخصص" },
+    "Années d'expérience": { en: "Years of Experience", ar: "سنوات الخبرة" },
+    "Biographie": { en: "Biography", ar: "السيرة الذاتية" },
+    "Fonction": { en: "Role / Function", ar: "الصفة / الوظيفة" },
+
+    // Actions, Buttons, Tabs, Filters, Offers & Search
+    "Enregistrer": { en: "Save", ar: "حفظ" },
+    "Précédent": { en: "Previous", ar: "السابق" },
+    "Suivant": { en: "Next", ar: "التالي" },
+    "Valider": { en: "Submit", ar: "تأكيد" },
+    "Filtrer": { en: "Filter", ar: "تصفية" },
+    "Filtres": { en: "Filters", ar: "الفلاتر" },
+    "Réinitialiser": { en: "Reset", ar: "إعادة تعيين" },
+    "Résultats": { en: "Results", ar: "النتائج" },
+    "Annuler": { en: "Cancel", ar: "إلغاء" },
+    "Envoyer": { en: "Send", ar: "إرسال" },
+    "Vider": { en: "Clear", ar: "مسح" },
+    "Supprimer": { en: "Remove", ar: "حذف" },
+    "Ajouter un club": { en: "Add a club", ar: "إضافة نادٍ" },
+    "Ajouter une saison": { en: "Add a season", ar: "إضافة موسم" },
+    "Ajouter un fichier": { en: "Add a file", ar: "إضافة ملف" },
+    "Aller au Tableau de bord →": { en: "Go to Dashboard →", ar: "الانتقال إلى لوحة التحكم ←" },
+    "Tous": { en: "All", ar: "الكل" },
+    "Toutes": { en: "All", ar: "الكل" },
+    "Joueurs": { en: "Players", ar: "اللاعبون" },
+    "Entraîneurs": { en: "Coaches", ar: "المدربون" },
+    "Joueurs & Entraîneurs": { en: "Players & Coaches", ar: "اللاعبون والمدربون" },
+    "En attente": { en: "Pending", ar: "قيد الانتظار" },
+    "Acceptées": { en: "Accepted", ar: "المقبولة" },
+    "Refusées": { en: "Declined", ar: "المرفوضة" },
+    "Accepter": { en: "Accept", ar: "قبول" },
+    "Refuser": { en: "Decline", ar: "رفض" },
+    "Envoyer une offre": { en: "Send an Offer", ar: "إرسال عرض" },
+    "Envoyer l'offre": { en: "Send Offer", ar: "إرسال العرض" },
+    "Envoyez une offre à un joueur ou entraîneur": { en: "Send an offer to a player or coach", ar: "أرسل عرضاً إلى لاعب أو مدرب" },
+    "Type de destinataire": { en: "Recipient Type", ar: "نوع المستلم" },
+    "Joueur": { en: "Player", ar: "اللاعب" },
+    "Entraîneur": { en: "Coach", ar: "المدرب" },
+    "Titre de l'offre": { en: "Offer Title", ar: "عنوان العرض" },
+    "Saison": { en: "Season", ar: "الموسم" },
+    "Message": { en: "Message", ar: "الرسالة" },
+    "Destinataire :": { en: "Recipient:", ar: "المستلم :" },
+    "Envoyées": { en: "Sent", ar: "المرسلة" },
+    "Total": { en: "Total", ar: "الإجمالي" },
+    "Aucun profil trouvé": { en: "No profiles found", ar: "لم يتم العثور على أي ملف" },
+    "Envoyer ma première suggestion": { en: "Send my first suggestion", ar: "إرسال أول ترشيح لي" },
+    "Recherche Joueurs": { en: "Search Players", ar: "البحث عن لاعبين" },
+    "Recherche Entraîneurs": { en: "Search Coaches", ar: "البحث عن مدربين" },
+    "Infos": { en: "Info", ar: "معلومات" },
+    "Clubs": { en: "Clubs", ar: "الأندية" },
+    "Stats": { en: "Stats", ar: "إحصائيات" },
+    "Fichiers": { en: "Files", ar: "الملفات" },
+    "Archives": { en: "Archives", ar: "الأرشيف" },
+    "Commentaires": { en: "Comments", ar: "تعليقات" },
+    "Oui": { en: "Yes", ar: "نعم" },
+    "Non": { en: "No", ar: "لا" },
+
+    // Select Options & Football Choices
+    "-- Sélectionner une nationalité --": { en: "-- Select nationality --", ar: "-- اختر الجنسية --" },
+    "-- Sélectionner un pays --": { en: "-- Select country --", ar: "-- اختر البلد --" },
+    "-- Nationalité du parent --": { en: "-- Parent nationality --", ar: "-- جنسية الولي --" },
+    "-- Sélectionner un poste --": { en: "-- Select position --", ar: "-- اختر المركز --" },
+    "-- Sélectionner --": { en: "-- Select --", ar: "-- اختر --" },
+    "-- Sélectionner un joueur --": { en: "-- Select player --", ar: "-- اختر لاعباً --" },
+    "-- Sélectionner un entraîneur --": { en: "-- Select coach --", ar: "-- اختر مدرباً --" },
+    "Aucun joueur disponible": { en: "No players available", ar: "لا يوجد لاعبون متاحون" },
+    "Aucun entraîneur disponible": { en: "No coaches available", ar: "لا يوجد مدربون متاحون" },
+    "Gardien de but": { en: "Goalkeeper", ar: "حارس مرمى" },
+    "Défenseur central": { en: "Center Back", ar: "مدافع مركزي" },
+    "Arrière droit": { en: "Right Back", ar: "ظهير أيمن" },
+    "Arrière gauche": { en: "Left Back", ar: "ظهير أيسر" },
+    "Piston droit": { en: "Right Wing-Back", ar: "جناح دفاعي أيمن" },
+    "Piston gauche": { en: "Left Wing-Back", ar: "جناح دفاعي أيسر" },
+    "Milieu défensif": { en: "Defensive Midfielder", ar: "وسط دفاعي" },
+    "Milieu central": { en: "Central Midfielder", ar: "وسط ميدان" },
+    "Milieu droit": { en: "Right Midfielder", ar: "وسط أيمن" },
+    "Milieu gauche": { en: "Left Midfielder", ar: "وسط أيسر" },
+    "Milieu offensif": { en: "Attacking Midfielder", ar: "وسط هجومي" },
+    "Ailier droit": { en: "Right Winger", ar: "جناح أيمن" },
+    "Ailier gauche": { en: "Left Winger", ar: "جناح أيسر" },
+    "Deuxième attaquant": { en: "Second Striker", ar: "مهاجم ثانٍ" },
+    "Avant-centre / Attaquant": { en: "Striker / Forward", ar: "مهاجم صريح" },
+    "Masculin": { en: "Male", ar: "ذكر" },
+    "Féminin": { en: "Female", ar: "أنثى" },
+    "Gauche": { en: "Left", ar: "يسار" },
+    "Droit": { en: "Right", ar: "يمين" },
+    "Les 2": { en: "Both", ar: "كلتاهما" },
+    "Opportunités sportives": { en: "Sports Opportunities", ar: "فرص رياضية" },
+    "Contrats": { en: "Contracts", ar: "عقود" },
+    "Développement": { en: "Development", ar: "تطوير" },
+    "Visibilité": { en: "Visibility", ar: "ظهور إعلامي" },
+    "Relance de carrière": { en: "Career Relaunch", ar: "إعادة إطلاق المسيرة" },
+    "Accompagnement": { en: "Mentoring / Support", ar: "مرافقة" },
+
+    // Placeholders
+    "Votre prénom": { en: "Your first name", ar: "اسمك الأول" },
+    "Votre nom": { en: "Your last name", ar: "اسم عائلتك" },
+    "Votre lieu de naissance": { en: "Your place of birth", ar: "مكان ميلادك" },
+    "Nom de votre club": { en: "Your club name", ar: "اسم ناديك" },
+    "Nom de l'agent": { en: "Agent name", ar: "اسم الوكيل" },
+    "Identifiant agent": { en: "Agent ID", ar: "معرف الوكيل" },
+    "Lien ou profil Transfermarkt": { en: "Transfermarkt profile or link", ar: "رابط أو حساب Transfermarkt" },
+    "Notes et préférences...": { en: "Notes and preferences...", ar: "ملاحظات وتفضيلات..." },
+    "Nom complet du parent": { en: "Parent full name", ar: "الاسم الكامل للولي" },
+    "Adresse complète": { en: "Full address", ar: "العنوان الكامل" },
+    "Téléphone du parent": { en: "Parent phone", ar: "هاتف الولي" },
+    "Email du parent": { en: "Parent email", ar: "بريد الولي" },
+    "Rechercher...": { en: "Search...", ar: "بحث..." },
+    "Ville": { en: "City", ar: "المدينة" },
+    "Parlez de vous...": { en: "Tell us about yourself...", ar: "تحدث عن نفسك..." },
+    "Parlez de vous, votre expérience, vos spécialités...": { en: "Tell us about yourself, experience, specialties...", ar: "تحدث عن خبرتك وتخصصاتك..." },
+    "Ex: Offre de transfert": { en: "e.g. Transfer offer", ar: "مثال: عرض انتقال" },
+    "Décrivez votre offre...": { en: "Describe your offer...", ar: "اشرح تفاصيل عرضك..." },
+    "Décrivez votre offre en détail...": { en: "Describe your offer in detail...", ar: "اشرح تفاصيل عرضك بدقة..." },
+    "Ex: Attaquant": { en: "e.g. Striker", ar: "مثال: مهاجم" },
+    "Ex: Algérie": { en: "e.g. Algeria", ar: "مثال: الجزائر" },
+    "Tapez le nom du club...": { en: "Type club name...", ar: "اكتب اسم النادي..." },
+
+    // Password reset
+    "Mot de passe oublié": { en: "Forgot Password", ar: "نسيت كلمة المرور" },
+    "Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.": { en: "Enter your email address to receive a reset link.", ar: "أدخل بريدك الإلكتروني لتلقي رابط إعادة التعيين." },
+    "Adresse e-mail": { en: "Email address", ar: "البريد الإلكتروني" },
+    "Envoyer le lien": { en: "Send reset link", ar: "إرسال الرابط" },
+    "E-mail envoyé": { en: "Email Sent", ar: "تم إرسال البريد" },
+    "Vérifiez votre boîte de réception.": { en: "Check your inbox.", ar: "تحقق من صندوق الوارد." },
+    "Nouveau mot de passe": { en: "New Password", ar: "كلمة مرور جديدة" },
+    "Veuillez entrer votre nouveau mot de passe deux fois.": { en: "Please enter your new password twice.", ar: "يرجى إدخال كلمة المرور الجديدة مرتين." },
+    "Changer le mot de passe": { en: "Change Password", ar: "تغيير كلمة المرور" },
+    "Mot de passe réinitialisé": { en: "Password Reset", ar: "تمت إعادة تعيين كلمة المرور" },
+    "Votre mot de passe a été défini. Vous pouvez maintenant vous connecter.": { en: "Your password has been set. You may now sign in.", ar: "تم تعيين كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول." },
+    "Se connecter": { en: "Sign In", ar: "تسجيل الدخول" }
+  };
+
+  const origTextMap = new WeakMap();
+  const origAttrMap = new WeakMap();
+  let isApplying = false;
+
   function detectLanguage() {
-    // 1. Priorité : choix sauvegardé par l'utilisateur
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && TRANSLATIONS[saved]) return saved;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && TRANSLATIONS[saved]) return saved;
+    } catch (_) {}
 
-    // 2. Langue du navigateur/système
+    const cookieMatch = document.cookie.match(/(?:^|;\s*)footop_lang=(fr|en|ar)(?:;|$)/);
+    if (cookieMatch && TRANSLATIONS[cookieMatch[1]]) return cookieMatch[1];
+
     const navLang = (navigator.language || navigator.userLanguage || "fr")
       .toLowerCase()
-      .split("-")[0]; // "fr-FR" → "fr", "ar-DZ" → "ar"
-
+      .split("-")[0];
     if (TRANSLATIONS[navLang]) return navLang;
-
-    // 3. Fallback français
     return "fr";
   }
 
-  // ─── Appliquer la langue au DOM ─────────────────────────────────────────────
+  function translateTextNodes(root, lang) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        const parent = node.parentNode;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        const tag = parent.nodeName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (parent.closest && parent.closest("[data-i18n], .lang-switcher, .footop-lang-switcher, .top-lang-pill")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) nodes.push(current);
+
+    nodes.forEach(function (textNode) {
+      let orig = origTextMap.get(textNode);
+      if (orig === undefined) {
+        orig = textNode.nodeValue;
+        origTextMap.set(textNode, orig);
+      }
+      const trimmed = orig.trim();
+      const entry = PHRASES[trimmed];
+      if (!entry) return;
+
+      const translated = lang === "fr" ? trimmed : (entry[lang] || trimmed);
+      const leading = orig.match(/^\s*/)[0];
+      const trailing = orig.match(/\s*$/)[0];
+      if (textNode.nodeValue !== leading + translated + trailing) {
+        textNode.nodeValue = leading + translated + trailing;
+      }
+    });
+  }
+
+  function translateAttributes(root, lang) {
+    root.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (el) {
+      if (el.hasAttribute("data-i18n-placeholder")) return;
+      let store = origAttrMap.get(el);
+      if (!store) { store = {}; origAttrMap.set(el, store); }
+      if (store.placeholder === undefined) store.placeholder = el.placeholder;
+
+      const entry = PHRASES[store.placeholder.trim()];
+      if (entry) {
+        el.placeholder = lang === "fr" ? store.placeholder : (entry[lang] || store.placeholder);
+      }
+    });
+  }
+
+  function translateDocumentTitle(lang) {
+    if (!origAttrMap.has(document.documentElement)) {
+      origAttrMap.set(document.documentElement, { title: document.title });
+    }
+    const baseTitle = origAttrMap.get(document.documentElement).title;
+    const parts = baseTitle.split(" - ");
+    if (parts.length === 2 && PHRASES[parts[0].trim()]) {
+      const tr = lang === "fr" ? parts[0].trim() : (PHRASES[parts[0].trim()][lang] || parts[0].trim());
+      document.title = tr + " - " + parts[1];
+    }
+  }
+
   function applyLanguage(lang) {
-    const dict = TRANSLATIONS[lang] || TRANSLATIONS["fr"];
+    const chosen = TRANSLATIONS[lang] ? lang : "fr";
+    const dict = TRANSLATIONS[chosen];
+    isApplying = true;
 
-    // Attribut lang sur <html>
-    document.documentElement.lang = lang;
+    try {
+      document.documentElement.lang = chosen;
+      const dir = RTL_LANGS.includes(chosen) ? "rtl" : "ltr";
+      document.documentElement.setAttribute("dir", dir);
+      const rtlSwitch = document.getElementById("rtlSwitch");
+      if (rtlSwitch) rtlSwitch.checked = dir === "rtl";
 
-    // Direction RTL/LTR (sync avec dark-rtl.js : on écrit data-dir)
-    const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
-    document.documentElement.setAttribute("dir", dir);
-    // Compatibilité avec le switch RTL existant
-    const rtlSwitch = document.getElementById("rtlSwitch");
-    if (rtlSwitch) rtlSwitch.checked = (dir === "rtl");
-
-    // Traduire tous les éléments marqués avec data-i18n
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key] !== undefined) {
-        // Si l'élément contient des enfants (icônes), ne pas écraser le HTML
-        const hasChildren = el.children.length > 0;
-        if (hasChildren) {
-          // Mettre à jour uniquement le nœud texte final
-          const textNodes = Array.from(el.childNodes).filter(n => n.nodeType === Node.TEXT_NODE);
-          if (textNodes.length > 0) {
-            textNodes[textNodes.length - 1].textContent = " " + dict[key];
+      // 1. Explicit [data-i18n] elements
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] === undefined) return;
+        const directTexts = Array.from(el.childNodes).filter((n) => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
+        if (el.children.length > 0) {
+          if (directTexts.length > 0) {
+            directTexts[0].nodeValue = " " + dict[key] + (el.children.length > 1 ? " " : "");
           } else {
             el.insertAdjacentText("beforeend", " " + dict[key]);
           }
         } else {
           el.textContent = dict[key];
         }
+      });
+
+      // 2. Explicit placeholders & aria labels
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] !== undefined) el.placeholder = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n-aria");
+        if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+      });
+
+      // 3. Phrase-level translation for all standalone profile & dashboard pages
+      if (document.body) {
+        translateTextNodes(document.body, chosen);
+        translateAttributes(document.body, chosen);
       }
-    });
+      translateDocumentTitle(chosen);
 
-    // Traduire les placeholders
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
-      const key = el.getAttribute("data-i18n-placeholder");
-      if (dict[key] !== undefined) el.placeholder = dict[key];
-    });
+      // 4. Sync switcher buttons across the page
+      document.querySelectorAll(".lang-switcher-btn, .lang-btn, [data-lang]").forEach(function (btn) {
+        const isMatch = btn.dataset.lang === chosen;
+        btn.classList.toggle("active", isMatch);
+        if (btn.hasAttribute("aria-pressed")) {
+          btn.setAttribute("aria-pressed", String(isMatch));
+        }
+      });
 
-    // Traduire les aria-labels
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      const key = el.getAttribute("data-i18n-aria");
-      if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
-    });
-
-    // Mettre à jour le sélecteur de langue (boutons actifs)
-    document.querySelectorAll(".lang-switcher-btn, .lang-btn").forEach(function (btn) {
-      btn.classList.toggle("active", btn.dataset.lang === lang);
-    });
-
-    // Sauvegarder le choix
-    localStorage.setItem(STORAGE_KEY, lang);
+      try {
+        localStorage.setItem(STORAGE_KEY, chosen);
+      } catch (_) {}
+      try {
+        document.cookie = STORAGE_KEY + "=" + chosen + "; path=/; max-age=31536000; SameSite=Lax";
+      } catch (_) {}
+    } finally {
+      isApplying = false;
+    }
   }
 
-  // ─── Créer le widget sélecteur de langue ─────────────────────────────────
   function createLangSwitcher() {
-    // Si un widget ".lang-switcher" existe déjà, on l'utilise
-    const existingSwitcher = document.querySelector(".lang-switcher");
+    const existingSwitcher = document.querySelector(".lang-switcher, .top-lang-pill");
     if (existingSwitcher) {
-      existingSwitcher.querySelectorAll('.lang-btn').forEach(function(btn) {
-        // Enlever onclick s'il existe pour éviter le doublon
-        btn.removeAttribute('onclick');
-        // Cloner le bouton pour nettoyer les anciens event listeners
+      existingSwitcher.querySelectorAll(".lang-btn, [data-lang]").forEach(function (btn) {
+        btn.removeAttribute("onclick");
         const newBtn = btn.cloneNode(true);
         btn.parentNode.replaceChild(newBtn, btn);
         newBtn.addEventListener("click", function () {
@@ -380,8 +577,9 @@
       return;
     }
 
-    // Vérifier si le widget généré existe déjà dans le HTML
-    if (document.getElementById("footopLangSwitcher")) return;
+    // Inject switcher inside sidebar if present (base.html layout)
+    const target = document.querySelector(".copyright-info") || document.querySelector(".sidenav-nav");
+    if (!target || document.getElementById("footopLangSwitcher")) return;
 
     const container = document.createElement("div");
     container.id = "footopLangSwitcher";
@@ -389,18 +587,16 @@
     container.setAttribute("role", "group");
     container.setAttribute("aria-label", "Language selector");
 
-    const langs = [
+    [
       { code: "fr", label: "FR", flag: "🇫🇷" },
       { code: "en", label: "EN", flag: "🇬🇧" },
-      { code: "ar", label: "AR", flag: "🇩🇿" },
-    ];
-
-    langs.forEach(function (l) {
+      { code: "ar", label: "AR", flag: "🇩🇿" }
+    ].forEach(function (l) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "lang-switcher-btn";
       btn.dataset.lang = l.code;
-      btn.innerHTML = l.flag + " " + l.label;
+      btn.textContent = l.flag + " " + l.label;
       btn.title = TRANSLATIONS[l.code]["lang." + l.code] || l.label;
       btn.addEventListener("click", function () {
         applyLanguage(l.code);
@@ -408,19 +604,9 @@
       container.appendChild(btn);
     });
 
-    // Injecter dans le sidenav (avant copyright info), ou en bas de page
-    const target = document.querySelector(".copyright-info") ||
-                   document.querySelector(".sidenav-nav") ||
-                   document.body;
-
-    if (target && target.parentNode) {
-      target.parentNode.insertBefore(container, target);
-    } else {
-      document.body.appendChild(container);
-    }
+    target.parentNode.insertBefore(container, target);
   }
 
-  // ─── Style inline du widget (léger) ─────────────────────────────────────
   function injectStyles() {
     if (document.getElementById("footop-i18n-styles")) return;
     const style = document.createElement("style");
@@ -444,50 +630,62 @@
         font-weight: 600;
         cursor: pointer;
         transition: all 0.18s ease;
-        letter-spacing: 0.02em;
       }
       .lang-switcher-btn:hover {
         background: rgba(255,255,255,0.18);
         color: #fff;
-        border-color: rgba(255,255,255,0.4);
       }
       .lang-switcher-btn.active {
         background: #1db95b;
         border-color: #1db95b;
         color: #fff;
-        box-shadow: 0 2px 8px rgba(29,185,91,0.35);
       }
-
     `;
     document.head.appendChild(style);
   }
 
-  // ─── Initialisation ──────────────────────────────────────────────────────
+  function observeDynamicContent() {
+    if (!("MutationObserver" in window) || !document.body) return;
+    let scheduled = false;
+    const obs = new MutationObserver(function () {
+      if (isApplying || scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(function () {
+        scheduled = false;
+        applyLanguage(detectLanguage());
+      });
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
   function init() {
     injectStyles();
     const lang = detectLanguage();
     createLangSwitcher();
     applyLanguage(lang);
+    observeDynamicContent();
   }
 
-  // Lancer après le DOM
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
     init();
   }
 
-  // Exposer globalement pour usage depuis d'autres scripts
+  // Keep already-open pages synchronized with a language change in another tab.
+  window.addEventListener("storage", function (event) {
+    if (event.key === STORAGE_KEY && event.newValue && TRANSLATIONS[event.newValue]) {
+      applyLanguage(event.newValue);
+    }
+  });
+
   window.FOOTOP_I18N = {
     t: function (key) {
-      const lang = localStorage.getItem(STORAGE_KEY) || "fr";
+      const lang = detectLanguage();
       const dict = TRANSLATIONS[lang] || TRANSLATIONS["fr"];
-      return dict[key] || key;
+      return dict[key] || (PHRASES[key] && PHRASES[key][lang]) || key;
     },
     setLang: applyLanguage,
-    getLang: function () {
-      return localStorage.getItem(STORAGE_KEY) || detectLanguage();
-    },
+    getLang: detectLanguage
   };
-
 })();

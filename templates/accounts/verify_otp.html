@@ -23,13 +23,17 @@
 
   <div class="account-heading">
     <h1 data-i18n="otp_title">Vérifiez votre adresse email.</h1>
-    <p><span data-i18n="otp_subtitle_pre">Un code de confirmation à 6 chiffres a été envoyé à</span> <strong class="gold">{{ email }}</strong>.</p>
+    {% if delivery_failed %}
+      <p>Nous n'avons pas pu envoyer le code à <strong class="gold">{{ email }}</strong>. Utilisez le bouton ci-dessous pour réessayer.</p>
+    {% else %}
+      <p><span data-i18n="otp_subtitle_pre">Un code de confirmation à 6 chiffres a été envoyé à</span> <strong class="gold">{{ email }}</strong>.</p>
+    {% endif %}
   </div>
 
   {% if messages %}
     {% for msg in messages %}
-      <div class="info-summary" role="status" style="margin-bottom: 14px;">
-        <p><i class="ti ti-mail" aria-hidden="true"></i> {{ msg }}</p>
+      <div class="{% if msg.tags == 'error' %}error-summary{% else %}info-summary{% endif %}" role="{% if msg.tags == 'error' %}alert{% else %}status{% endif %}" style="margin-bottom: 14px;">
+        <p><i class="ti {% if msg.tags == 'error' %}ti-alert-circle{% else %}ti-mail{% endif %}" aria-hidden="true"></i> {{ msg }}</p>
       </div>
     {% endfor %}
   {% endif %}

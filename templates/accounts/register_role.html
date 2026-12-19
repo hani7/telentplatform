@@ -15,7 +15,7 @@
 <main>
   <div class="role-heading"><h1><span data-i18n="role_title">Your next chapter</span><strong data-i18n="role_accent">starts here.</strong></h1><p data-i18n="role_subtitle">Choose your role to get started.</p></div>
   {% for message in messages %}<p class="error-summary" role="alert">{{ message }}</p>{% endfor %}
-  <form method="post" id="role-form">
+  <form method="post" id="role-form" class="role-form auth-card">
     {% csrf_token %}
     <fieldset class="role-grid"><legend class="sr-only" data-i18n="role_subtitle">Choose your role to get started.</legend>
       <label class="role-option"><input type="radio" name="role" value="PLAYER" checked required><span class="role-card"><span class="popular" data-i18n="popular">POPULAR</span><span class="selection-check" aria-hidden="true"><i class="ti ti-check"></i></span><span class="role-icon"><i class="ti ti-ball-football" aria-hidden="true"></i></span><strong data-i18n="PLAYER">Player</strong><span class="role-description" data-i18n="player_description">Show your talent.<br>Get discovered.</span></span></label>

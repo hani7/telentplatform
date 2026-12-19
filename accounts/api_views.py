@@ -4,10 +4,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
+from django.conf import settings
 
 from .models import User, OTPCode
 from .serializers import UserSerializer, RegisterSerializer
-from .utils import send_otp_email as _send_otp_email
+from .utils import EmailDeliveryError, send_otp_email as _send_otp_email
 
 
 # ─── Auth ───────────────────────────────────────────────────────────
@@ -45,13 +46,19 @@ class APIRegisterView(generics.CreateAPIView):
         # Generate OTP and send via email
         otp = OTPCode.generate_for(user)
         if user.email:
-            _send_otp_email(user, otp.code)
+            try:
+                _send_otp_email(user, otp.code)
+            except EmailDeliveryError:
+                return Response(
+                    {'detail': "Compte cree, mais l'e-mail de verification n'a pas pu etre envoye."},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE,
+                )
         refresh = RefreshToken.for_user(user)
         return Response({
             'access': str(refresh.access_token),
             'refresh': str(refresh),
             'user': UserSerializer(user).data,
-            'otp_hint': otp.code,  # keep for dev/debug; remove in production
+            **({'otp_hint': otp.code} if settings.DEBUG else {}),
         }, status=status.HTTP_201_CREATED)
 
 
@@ -89,5 +96,14 @@ class APIOTPResendView(APIView):
     def post(self, request):
         otp = OTPCode.generate_for(request.user)
         if request.user.email:
-            _send_otp_email(request.user, otp.code)
-        return Response({'detail': 'OTP renvoyé.', 'otp_hint': otp.code})
+            try:
+                _send_otp_email(request.user, otp.code)
+            except EmailDeliveryError:
+                return Response(
+                    {'detail': "L'e-mail de verification n'a pas pu etre envoye."},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE,
+                )
+        payload = {'detail': 'OTP renvoye.'}
+        if settings.DEBUG:
+            payload['otp_hint'] = otp.code
+        return Response(payload)
