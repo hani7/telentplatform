@@ -38,8 +38,7 @@ def coach_profile_edit(request):
                         obj.delete()
 
             files_fs.save()
-            messages.success(request, "Profil entraîneur mis à jour ✅")
-            return redirect("coaches:profile_edit")
+            return redirect("coaches:profile_success")
     else:
         form = CoachProfileForm(instance=profile)
         clubs_fs = PreviousClubFormSet(instance=profile)
@@ -121,3 +120,11 @@ def profile_complete(request):
 
     context = _coach_profile_context(profile)
     return render(request, 'coaches/profile_complete.html', context)
+
+@login_required
+def profile_success(request):
+    profile, _ = CoachProfile.objects.get_or_create(
+        user=request.user,
+        defaults={"first_name": request.user.first_name or "", "last_name": request.user.last_name or ""}
+    )
+    return render(request, "coaches/profile_success.html", {"profile": profile})
