@@ -242,6 +242,7 @@
     "Salaire min": { en: "Min Salary", ar: "أقل راتب" },
     "Salaire max": { en: "Max Salary", ar: "أقصى راتب" },
     "Valeur du joueur": { en: "Market Value", ar: "القيمة السوقية" },
+    "Valeur joueur": { en: "Market Value", ar: "القيمة السوقية" },
     "Valeur joueur": { en: "Player Value", ar: "قيمة اللاعب" },
     "Devise": { en: "Currency", ar: "العملة" },
     "Je cherche...": { en: "Looking for...", ar: "أبحث عن..." },

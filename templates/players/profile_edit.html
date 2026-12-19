@@ -69,6 +69,7 @@
     <form method="post" enctype="multipart/form-data" id="pForm">
       {% csrf_token %}
       <input type="hidden" name="_current_step" id="_current_step" value="1">
+      <input type="hidden" name="_save_action" id="_save_action" value="final">
 
       <!-- ═══ STEP 1 ═══ -->
       <div class="fc active" data-step="1">
@@ -193,7 +194,7 @@
           <h6 style="color:#ffca43; font-size:0.9rem; font-weight:700; margin-bottom:12px; width: 100%; display:flex; align-items:center; gap:6px;">
             <i class="ti ti-shield"></i> Informations du club actuel
           </h6>
-          <div class="col-6 club-name-container" style="position:relative;">
+          <div class="col-12 club-name-container" style="position:relative;">
             {{ form.current_club_name.errors }}
             <span class="fl">{{ form.current_club_name.label }}</span>
             <div class="input-wrap">
@@ -202,7 +203,7 @@
             </div>
             <div class="club-autocomplete-results" style="display:none; position:absolute; z-index:100; background:#082014; border:1px solid rgba(123,242,104,0.3); border-radius:10px; width:100%; max-height:200px; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.6); margin-top:4px;"></div>
           </div>
-          <div class="col-6">
+          <div class="col-12 pays-col">
             {{ form.current_club_country.errors }}
             <span class="fl">{{ form.current_club_country.label }}</span>
             <div class="input-wrap">
@@ -211,7 +212,7 @@
               <i class="ti ti-chevron-down select-arrow" aria-hidden="true"></i>
             </div>
           </div>
-          <div class="col-4">
+          <div class="col-12 div-col">
             {{ form.current_club_division.errors }}
             <span class="fl">{{ form.current_club_division.label }}</span>
             <div class="input-wrap">
@@ -219,7 +220,7 @@
               {{ form.current_club_division }}
             </div>
           </div>
-          <div class="col-4">
+          <div class="col-6">
             {{ form.current_club_start.errors }}
             <span class="fl">{{ form.current_club_start.label }}</span>
             <div class="input-wrap">
@@ -227,7 +228,7 @@
               {{ form.current_club_start }}
             </div>
           </div>
-          <div class="col-4">
+          <div class="col-6">
             {{ form.current_club_end.errors }}
             <span class="fl">{{ form.current_club_end.label }}</span>
             <div class="input-wrap">
@@ -392,15 +393,18 @@
                 {{ club_form.club_name }}
                 <div class="club-autocomplete-results" style="display:none; position:absolute; z-index:100; background:#1c1c1e; border:1px solid rgba(255,255,255,.1); border-radius:8px; width:100%; max-height:200px; overflow-y:auto; box-shadow:0 10px 15px -3px rgba(0,0,0,0.5); margin-top:4px;"></div>
               </div>
-              <div class="col-6 pays-col">
+              <div class="col-12 pays-col">
                 {{ club_form.country.errors }}
                 <span class="fl">{{ club_form.country.label }}</span>
                 {{ club_form.country }}
               </div>
-              <div class="col-6 div-col">
+              <div class="col-12 div-col">
                 {{ club_form.division.errors }}
                 <span class="fl">{{ club_form.division.label }}</span>
-                {{ club_form.division }}
+                <div class="input-wrap">
+                  <i class="ti ti-trophy field-ico" aria-hidden="true"></i>
+                  {{ club_form.division }}
+                </div>
               </div>
             </div>
             <style>
@@ -682,10 +686,6 @@
 <!-- Footer Dock -->
 <div class="footer-outer">
   <nav class="footer-dock">
-    <a href="{% url 'home' %}" class="dock-item">
-      <i class="ti ti-home"></i>
-      <span data-i18n="dock.home">Accueil</span>
-    </a>
     <a href="{% url 'players:profile_complete' %}" class="dock-item">
       <i class="ti ti-eye"></i>
       <span data-i18n="dock.explore">Explorer</span>
@@ -698,10 +698,6 @@
     <a href="/offers/my/" class="dock-item">
       <i class="ti ti-calendar"></i>
       <span data-i18n="dock.offers">Mes offres</span>
-    </a>
-    <a href="/accounts/logout/" class="dock-item">
-      <i class="ti ti-file-text"></i>
-      <span data-i18n="dock.claims">Réclamations</span>
     </a>
   </nav>
 </div>
@@ -731,6 +727,7 @@
   const next=document.getElementById('nextBtn');
   const sub=document.getElementById('subBtn');
   const stepInput=document.getElementById('_current_step');
+  const saveActionInput=document.getElementById('_save_action');
   const STEP_KEY='player_profile_step';
 
   function goStep(s){
@@ -752,7 +749,7 @@
     if(typeof updateValidationUI === 'function') updateValidationUI();
   }
 
-  const skipRequired = ['target_club_notes', 'has_transfermarkt', 'transfermarkt_username', 'has_agent_contract', 'looking_for_agent', 'desired_salary', 'player_value', 'is_minor', 'parents_notes'];
+  const skipRequired = ['target_club_notes', 'has_transfermarkt', 'transfermarkt_username', 'has_agent_contract', 'looking_for_agent', 'desired_salary', 'player_value', 'currency', 'is_minor', 'parents_notes'];
   function updateValidationUI() {
     document.querySelectorAll('.fc input:not([type=hidden]):not([type=file]), .fc select, .fc textarea').forEach(el => {
       if (el.type === 'checkbox') {
@@ -809,7 +806,16 @@
         return;
       }
     }
-    if(cur<tot){cur++;goStep(cur)}
+    if(cur<tot){
+      const targetStep = cur + 1;
+      if(stepInput) stepInput.value = targetStep;
+      if(saveActionInput) saveActionInput.value = 'next';
+      sessionStorage.setItem(STEP_KEY, targetStep);
+      next.disabled = true;
+      next.classList.add('is-saving');
+      next.innerHTML = '<span>Sauvegarde...</span> <i class="ti ti-loader-2"></i>';
+      document.getElementById('pForm').requestSubmit();
+    }
   });
 
   // Précédent: ne pas soumettre, juste reculer
@@ -1416,12 +1422,17 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    restoreDraft();
+    const serverSaveConfirmed = new URLSearchParams(window.location.search).has('step');
+    if (serverSaveConfirmed) {
+      sessionStorage.removeItem(DRAFT_KEY);
+    } else {
+      restoreDraft();
+    }
     document.addEventListener('input', saveDraft);
     document.addEventListener('change', saveDraft);
   });
 
-  const formEl = document.querySelector('form');
+  const formEl = document.getElementById('pForm');
   if (formEl) {
     formEl.addEventListener('submit', () => {
       sessionStorage.removeItem(DRAFT_KEY);

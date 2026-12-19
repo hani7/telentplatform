@@ -211,13 +211,14 @@ LOGOUT_REDIRECT_URL = "home"
 # EMAIL — cPanel SMTP
 # =========================
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = os.getenv("EMAIL_HOST", "baitul.tech")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "mail.footop.app")
 EMAIL_PORT = int(os.getenv("EMAIL_PORT", 465))
-EMAIL_USE_SSL = True
-EMAIL_USE_TLS = False
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "noreply@baitul.tech")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "Admin2020++")
-DEFAULT_FROM_EMAIL = "FOOTOP <noreply@baitul.tech>"
+EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL", "1") == "1"
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "0") == "1"
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "noreply@footop.app")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_TIMEOUT = int(os.getenv("EMAIL_TIMEOUT", 15))
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "FOOTOP <noreply@footop.app>")
 
 
 # =========================

@@ -451,6 +451,35 @@ html, body {
   color: rgba(255, 255, 255, 0.45) !important;
 }
 
+/* Country names may be long; give them the full mobile row and keep the flag visible. */
+.pays-col .sd-trigger .sd-val {
+  text-overflow: clip !important;
+  white-space: normal !important;
+  line-height: 1.2 !important;
+}
+
+.pays-col .sd-trigger,
+.pays-col .sd-trigger.in-input-wrap {
+  min-height: 42px !important;
+  height: auto !important;
+}
+
+.pays-col,
+.div-col {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.div-col .input-wrap {
+  width: 100% !important;
+}
+
+.div-col .input-wrap input {
+  width: 100% !important;
+  padding-left: 42px !important;
+}
+
 .input-wrap .sd-trigger .sd-arrow,
 .sd-trigger.in-input-wrap .sd-arrow {
   display: none !important;

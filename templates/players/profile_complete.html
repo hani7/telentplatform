@@ -98,6 +98,56 @@
     /* Hide Global Header for Profile */
   .header-area { display: none !important; }
   .back-btn-fixed { display: none !important; background: #ffffff !important; color: #1a1a1a !important; border: 1px solid #e9ecef !important; box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important; }
+
+  /* New FOOTOP stadium / glass profile design */
+  html,body { background:#031d12; color:#fff; }
+  body { background:linear-gradient(180deg,rgba(1,18,12,.24),rgba(2,30,17,.82) 390px,#031d12 720px),url('{% static "img/bg-img/register-stadium.png" %}') center top/auto 560px fixed no-repeat; }
+  .pw { background:transparent; padding-bottom:7rem; }
+  .topbar { width:min(calc(100% - 28px),572px); min-height:62px; margin:0 auto; padding:12px 4px; display:flex; align-items:center; gap:10px; background:transparent; }
+  .topback { width:42px; height:42px; display:grid; place-items:center; flex:0 0 42px; border:1px solid rgba(255,255,255,.3); border-radius:50%; background:rgba(255,255,255,.09); color:#fff; font-size:23px; text-decoration:none; backdrop-filter:blur(10px); }
+  .topbar h1 { font-size:1.15rem; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .btn-edit { flex-shrink:0; border-color:rgba(255,201,40,.55); background:rgba(255,201,40,.1); color:#ffc928; }
+  .content { max-width:600px; padding:12px 14px 1.5rem; }
+
+  .p-header { margin-bottom:14px !important; padding:28px 18px 22px; border:1px solid rgba(100,196,123,.28); border-radius:26px; background:linear-gradient(145deg,rgba(20,58,36,.9),rgba(6,35,22,.88)); box-shadow:0 20px 45px rgba(0,8,3,.3),inset 0 1px rgba(255,255,255,.05); backdrop-filter:blur(15px); }
+  .p-avatar-wrap { width:104px; height:104px; }
+  .p-avatar { border:3px solid #ffc11c; background:rgba(255,255,255,.06); color:#9aaca1; box-shadow:0 0 28px rgba(255,193,28,.17); }
+  .badge-mineur { border-color:#0b2c1b; }
+  .p-name { color:#fff; font-size:clamp(1.55rem,7vw,2rem); }
+  .p-verified { color:#59e58a; }
+  .p-tag { border-color:rgba(187,213,194,.22); background:rgba(255,255,255,.06); color:#e4ebe6; }
+  .p-tag-green { border-color:rgba(56,218,109,.35); background:rgba(34,190,89,.12); color:#75ef9d; }
+  .p-tag-gold { border-color:rgba(255,193,28,.4); background:rgba(255,193,28,.1); color:#ffc928; }
+
+  .comp-card { padding:16px 18px; border:1px solid rgba(100,196,123,.25); border-radius:18px; background:rgba(8,44,27,.88); box-shadow:0 12px 30px rgba(0,8,3,.2); }
+  .comp-label { color:#d4ddd7; }
+  .comp-track { height:7px; background:rgba(255,255,255,.1); }
+  .comp-fill { background:linear-gradient(90deg,#22c56b,#ffc11c); }
+
+  .ptabs { position:sticky; top:0; margin:0 0 14px; padding:7px; gap:5px; border:1px solid rgba(91,179,112,.28); border-radius:18px; background:rgba(4,39,23,.94); box-shadow:0 12px 28px rgba(0,8,3,.25); }
+  .ptab { padding:9px 11px; border:1px solid transparent; border-radius:13px; color:#aebdb3; font-size:.78rem; }
+  .ptab.active { border-color:#ffc928; background:linear-gradient(135deg,#ffd14b,#f3b20f); color:#09170d; box-shadow:0 5px 15px rgba(255,193,28,.16); }
+
+  .ic { padding:17px; border:1px solid rgba(74,177,99,.28); border-radius:20px; background:linear-gradient(145deg,rgba(8,46,27,.94),rgba(3,34,20,.94)); box-shadow:0 14px 35px rgba(0,8,3,.2); }
+  .ic h5 { margin-bottom:8px; padding-bottom:12px; border-color:rgba(255,255,255,.08); color:#ffc928; font-size:1rem; }
+  .ir { padding:10px 0; border-color:rgba(255,255,255,.07); }
+  .il { color:#aebdb3; }
+  .iv { color:#f7faf8; overflow-wrap:anywhere; }
+  .iv.empty { color:#718178; }
+  .ptable th { background:rgba(255,193,28,.1); border-color:rgba(255,193,28,.18); color:#ffc928; }
+  .ptable td { border-color:rgba(255,255,255,.07); color:#dce5df; }
+  .empty-state { color:#788a7f; }
+  .fi-item { border-color:rgba(255,255,255,.07); }
+  .fi-name { color:#fff; }
+  .fi-type { color:#93a299; }
+  .sb-prev { border:1px solid rgba(174,198,181,.25); background:rgba(255,255,255,.06); color:#d0dad3; }
+  .sb-next { background:linear-gradient(135deg,#ffd14b,#f3b20f); color:#07140b; }
+
+  @media (min-width:600px) {
+    body { background-size:cover; }
+    .content { padding-top:20px; }
+    .p-header { padding:36px 28px 28px; }
+  }
 </style>
 </head>
 
@@ -106,6 +156,7 @@
 
   <!-- Top bar -->
   <div class="topbar">
+    <a href="{% url 'players:profile_edit' %}" class="topback" aria-label="Retour"><i class="ti ti-arrow-left"></i></a>
     <h1>
       <i class="ti ti-ball-football" style="color:#f1b10f"></i>
       {% if profile.first_name %}{{ profile.first_name }} {{ profile.last_name }}{% else %}Mon Profil{% endif %}

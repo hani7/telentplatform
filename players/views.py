@@ -87,10 +87,11 @@ def player_profile_edit(request):
                         obj.delete()
             files_fs.save()
             step = request.POST.get('_current_step', '1')
+            save_action = request.POST.get('_save_action', 'final')
             messages.success(request, "Profil joueur mis à jour ✅")
             from django.http import HttpResponseRedirect
             from django.urls import reverse
-            if step == '4' or step == 4:
+            if save_action == 'final' and (step == '4' or step == 4):
                 return redirect("players:profile_success")
             return HttpResponseRedirect(reverse("players:profile_edit") + f"?step={step}")
     else:

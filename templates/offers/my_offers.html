@@ -12,11 +12,11 @@
   <link rel="manifest" href="{% static 'manifest.json' %}">
 
   <style>
-    html, body { margin: 0; padding: 0; min-height: 100vh; background: #0a1a0f; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; background: #031d12; }
 
     .offers-wrapper {
       min-height: 100vh;
-      background: linear-gradient(135deg, #0a1a0f 0%, #0d2b18 60%, #0a1a0f 100%);
+      background: linear-gradient(180deg, rgba(1,18,12,.2), rgba(2,31,18,.82) 330px, #031d12 650px), url('{% static "img/bg-img/register-stadium.png" %}') center top / auto 500px fixed no-repeat;
       padding: 0 0 6rem;
     }
 
@@ -29,28 +29,29 @@
 
     /* ── Top Bar ── */
     .offers-topbar {
-      background: rgba(255,255,255,0.05);
+      width: min(calc(100% - 28px), 572px);
+      margin: 0 auto;
+      background: transparent;
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding: 1rem 1.25rem;
+      border-bottom: 0;
+      padding: 14px 0;
       display: flex;
       align-items: center;
       gap: 1rem;
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 20;
     }
     .offers-topbar .back-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px; height: 36px;
+      width: 44px; height: 44px;
       border-radius: 50%;
       background: rgba(255,255,255,0.1);
       border: 1.5px solid rgba(255,255,255,0.3);
       color: #fff;
       text-decoration: none;
-      font-size: 1.1rem;
+      font-size: 1.35rem;
       flex-shrink: 0;
     }
     .offers-topbar .back-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
@@ -61,6 +62,12 @@
       margin: 0;
       flex: 1;
     }
+    .offers-logo { display:block; width:112px; height:auto; }
+    .offers-heading { max-width:600px; margin:22px auto 0; padding:0 16px; text-align:center; }
+    .offers-heading .heading-icon { width:54px; height:54px; margin:0 auto 10px; display:grid; place-items:center; border:1px solid rgba(255,201,40,.45); border-radius:50%; background:rgba(255,193,28,.1); color:#ffc928; font-size:27px; }
+    .offers-heading h1 { margin:0; color:#fff; font-size:clamp(1.65rem,8vw,2.2rem); font-weight:800; letter-spacing:-.035em; }
+    .offers-heading h1 span { color:#ffc928; }
+    .offers-heading p { margin:7px 0 0; color:#bdc9c1; font-size:.88rem; }
     .offers-topbar .badge-count {
       background: #f1b10f;
       color: #000;
@@ -74,7 +81,7 @@
     .offers-content {
       max-width: 600px;
       margin: 0 auto;
-      padding: 1.5rem 1rem;
+      padding: 1.1rem 1rem;
     }
 
     /* ── Messages ── */
@@ -91,6 +98,10 @@
       display: flex;
       gap: 8px;
       margin-bottom: 1.2rem;
+      padding:8px;
+      border:1px solid rgba(74,177,99,.25);
+      border-radius:17px;
+      background:rgba(4,39,23,.9);
       overflow-x: auto;
       padding-bottom: 4px;
     }
@@ -115,19 +126,22 @@
     /* ── Empty State ── */
     .empty-state {
       text-align: center;
-      padding: 3rem 1rem;
-      color: rgba(255,255,255,0.45);
+      padding: 3rem 1.2rem;
+      color: #94a59b;
+      border:1px solid rgba(74,177,99,.25);
+      border-radius:22px;
+      background:linear-gradient(145deg,rgba(8,46,27,.92),rgba(3,34,20,.92));
     }
     .empty-state i { font-size: 3rem; margin-bottom: 1rem; display: block; }
     .empty-state p { font-size: 0.92rem; margin: 0; }
 
     /* ── Offer Card ── */
     .offer-card {
-      background: rgba(255,255,255,0.06);
+      background: linear-gradient(145deg,rgba(8,46,27,.94),rgba(3,34,20,.94));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(255,255,255,0.12);
-      border-radius: 18px;
+      border: 1px solid rgba(74,177,99,.3);
+      border-radius: 21px;
       padding: 1.2rem 1.1rem;
       margin-bottom: 1rem;
       transition: border-color 0.2s, transform 0.2s;
@@ -211,6 +225,7 @@
       transition: all 0.2s;
     }
     .btn-decline:hover { background: rgba(255,80,80,0.22); }
+    @media (min-width:600px) { .offers-wrapper { background-size:cover; } }
   </style>
 </head>
 
@@ -219,8 +234,20 @@
 
     <!-- Top Bar -->
     <div class="offers-topbar">
-      <h1 class="page-title"><i class="ti ti-mail-opened" style="color:#f1b10f;"></i> Mes Offres</h1>
+      {% if user.role == 'COACH' %}
+        <a class="back-btn" href="{% url 'coaches:profile_edit' %}" aria-label="Retour"><i class="ti ti-arrow-left"></i></a>
+      {% else %}
+        <a class="back-btn" href="{% url 'players:profile_edit' %}" aria-label="Retour"><i class="ti ti-arrow-left"></i></a>
+      {% endif %}
+      <a href="{% url 'home' %}" aria-label="FOOTOP"><img class="offers-logo" src="{% static 'img/core-img/footop-logo-white.png' %}" alt="FOOTOP"></a>
+      <span style="flex:1"></span>
       <span class="badge-count">{{ offers|length }}</span>
+    </div>
+
+    <div class="offers-heading">
+      <div class="heading-icon"><i class="ti ti-mail-opened"></i></div>
+      <h1>Mes <span>offres</span></h1>
+      <p>Consultez et gérez les propositions reçues.</p>
     </div>
 
     <div class="offers-content">
@@ -292,8 +319,13 @@
   <!-- Footer -->
   <div class="footer-outer">
     <nav class="footer-pill">
-      <a href="/players/me/" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-      <a href="/players/me/complete/" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
+      {% if user.role == 'COACH' %}
+        <a href="{% url 'coaches:profile_edit' %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
+        <a href="{% url 'coaches:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
+      {% else %}
+        <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
+        <a href="{% url 'players:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
+      {% endif %}
       <a href="/offers/my/" class="footer-pill-item is-active"><i class="ti ti-clipboard-list"></i><span>Offres</span></a>
       <a href="/accounts/logout/" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
     </nav>

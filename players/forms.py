@@ -157,7 +157,7 @@ class PlayerProfileForm(forms.ModelForm):
             "status": "Statut",
             "position": "Poste",
             "desired_salary": "Salaire souhaité",
-            "player_value": "Valeur du joueur",
+            "player_value": "Valeur joueur",
             "currency": "Devise",
             "foot": "Pied",
             "height_cm": "Taille (cm)",
@@ -170,7 +170,7 @@ class PlayerProfileForm(forms.ModelForm):
             "current_club_start": "Date début",
             "current_club_end": "Date fin",
 
-            "player_value": "Valeur du joueur",
+            "player_value": "Valeur joueur",
             "search_objective": "Je cherche...",
 
             "has_agent_contract": "Contrat avec un Agent ?",
@@ -194,11 +194,11 @@ class PlayerProfileForm(forms.ModelForm):
 
         widgets = {
             # Dates
-            "birth_date": forms.DateInput(attrs={"type": "date"}),
-            "current_club_start": forms.DateInput(attrs={"type": "date"}),
-            "current_club_end": forms.DateInput(attrs={"type": "date"}),
-            "agent_contract_start": forms.DateInput(attrs={"type": "date"}),
-            "agent_contract_end": forms.DateInput(attrs={"type": "date"}),
+            "birth_date": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
+            "current_club_start": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
+            "current_club_end": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
+            "agent_contract_start": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
+            "agent_contract_end": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
 
             # Integer
             "height_cm": forms.NumberInput(attrs={"type": "number", "min": 0, "step": 1}),
@@ -216,17 +216,23 @@ class PlayerProfileForm(forms.ModelForm):
             "parent_phone": forms.TextInput(attrs={"type": "tel", "placeholder": "Téléphone du parent/tuteur"}),
             "parent_relation": forms.Select(attrs={"id": "id_parent_relation"}),
             "parent_relation_other": forms.TextInput(attrs={"id": "id_parent_relation_other"}),
-            "parent_birth_date": forms.DateInput(attrs={"type": "date"}),
+            "parent_birth_date": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
             # parent_nationality widget is defined on the class-level ChoiceField override
             "parent_address": forms.TextInput(attrs={"placeholder": "Adresse complète"}),
 
             "gender": forms.Select(),
             "foot": forms.Select(),
-            "availability": forms.Select(attrs={"data-sd-skip": "1"}),
+            # Use the same searchable bottom-sheet selector as Statut/Poste.
+            "availability": forms.Select(),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        if not self.is_bound and self.instance and self.instance.pk:
+            if self.instance.nationality_id:
+                self.fields['nationality'].initial = self.instance.nationality.name
+            if self.instance.parent_nationality_id:
+                self.fields['parent_nationality'].initial = self.instance.parent_nationality.name
         bool_choices = [(True, 'Oui'), (False, 'Non')]
         for field in ['has_agent_contract', 'looking_for_agent', 'has_transfermarkt']:
             self.fields[field].widget = forms.Select(

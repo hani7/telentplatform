@@ -1,3 +1,93 @@
+from pathlib import Path
+
+from django.conf import settings
 from django.test import TestCase
+from django.urls import reverse
+
+from accounts.models import User
+from .forms import PlayerProfileForm
+from .countries import COUNTRIES, get_country_iso, get_flag_emoji
+from .models import PlayerProfile
+
+
+class PlayerProfileOptionalFieldsTests(TestCase):
+    def test_currency_is_optional_in_form_and_profile_ui(self):
+        form = PlayerProfileForm()
+        self.assertFalse(form.fields["currency"].required)
+        self.assertEqual(form.fields["player_value"].label, "Valeur joueur")
+        self.assertNotIn("data-sd-skip", form.fields["availability"].widget.attrs)
+        template = (Path(settings.BASE_DIR) / "templates/players/profile_edit.html").read_text(encoding="utf-8")
+        self.assertIn("'currency'", template.split("const skipRequired =", 1)[1].split("];", 1)[0])
+        self.assertIn("availSelect.value === 'IN_CLUB'", template)
+        self.assertIn("/players/api/clubs/search/", template)
+        self.assertIn("/players/api/clubs/division/", template)
+        self.assertIn("name=\"_save_action\"", template)
+        self.assertIn("requestSubmit()", template)
+        footer_markup = template.split('<nav class="footer-dock">', 1)[1].split('</nav>', 1)[0]
+        self.assertNotIn("Réclamations", footer_markup)
+        self.assertNotIn("Accueil", footer_markup)
+        self.assertIn('class="col-12 pays-col"', template)
+        self.assertIn('class="col-12 div-col"', template)
+        self.assertIn("ti ti-trophy field-ico", template)
+
+    def test_every_country_has_an_iso_code_and_flag_label(self):
+        self.assertGreaterEqual(len(COUNTRIES), 190)
+        for value, label in COUNTRIES:
+            with self.subTest(country=value):
+                self.assertIsNotNone(get_country_iso(value))
+                self.assertTrue(label.startswith(get_flag_emoji(value)))
+
+        labels = dict(COUNTRIES)
+        self.assertIn("🇸🇦", labels["Arabie Saoudite"])
+        self.assertIn("🇬🇧", labels["Royaume-Uni"])
+
+    def test_next_action_saves_profile_and_returns_to_requested_step(self):
+        user = User.objects.create_user(
+            username="step-save", password="strong-password-2026", role=User.Role.PLAYER
+        )
+        profile = PlayerProfile.objects.create(user=user)
+        self.client.force_login(user)
+        response = self.client.post(reverse("players:profile_edit"), {
+            "first_name": "Saved",
+            "last_name": "Player",
+            "birth_date": "2000-01-02",
+            "nationality": "Arabie Saoudite",
+            "_current_step": "2",
+            "_save_action": "next",
+            "previous_clubs-TOTAL_FORMS": "0",
+            "previous_clubs-INITIAL_FORMS": "0",
+            "previous_clubs-MIN_NUM_FORMS": "0",
+            "previous_clubs-MAX_NUM_FORMS": "1000",
+            "files-TOTAL_FORMS": "0",
+            "files-INITIAL_FORMS": "0",
+            "files-MIN_NUM_FORMS": "0",
+            "files-MAX_NUM_FORMS": "1000",
+        })
+        self.assertRedirects(response, reverse("players:profile_edit") + "?step=2")
+        profile.refresh_from_db()
+        self.assertEqual(profile.first_name, "Saved")
+        self.assertEqual(profile.last_name, "Player")
+        self.assertEqual(profile.birth_date.isoformat(), "2000-01-02")
+        self.assertEqual(profile.nationality.name, "Arabie Saoudite")
+
+        edit_again = self.client.get(reverse("players:profile_edit"))
+        self.assertContains(edit_again, 'name="birth_date" value="2000-01-02"')
+        self.assertContains(edit_again, '<option value="Arabie Saoudite" selected>')
+
+        overview = self.client.get(reverse("players:profile_complete"))
+        self.assertEqual(overview.status_code, 200)
+        self.assertContains(overview, "New FOOTOP stadium / glass profile design")
+        self.assertContains(overview, "register-stadium.png")
+
+        offers = self.client.get(reverse("offers:my_offers"))
+        self.assertEqual(offers.status_code, 200)
+        self.assertContains(offers, "offers-heading")
+        self.assertContains(offers, "register-stadium.png")
+
+        success = self.client.get(reverse("players:profile_success"))
+        self.assertEqual(success.status_code, 200)
+        self.assertContains(success, "success-card")
+        self.assertContains(success, "Tout est")
+        self.assertContains(success, reverse("players:public_profile", args=[profile.pk]))
 
 # Create your tests here.

@@ -539,3 +539,19 @@ def get_flag_url(country_name):
         return f"https://flagcdn.com/w40/{iso_code}.png"
     return None
 
+
+def get_flag_emoji(country_name):
+    """Return a native flag emoji for a country while keeping its stored value unchanged."""
+    iso_code = get_country_iso(country_name)
+    if not iso_code or len(iso_code) != 2 or not iso_code.isalpha():
+        return "🌐"
+    return "".join(chr(127397 + ord(letter.upper())) for letter in iso_code)
+
+
+# Labels are presentation-only. Form values remain the canonical French country names,
+# so saved profiles and API auto-fill continue to work exactly as before.
+COUNTRIES = [
+    (value, f"{get_flag_emoji(value)} {label}")
+    for value, label in COUNTRIES
+]
+
