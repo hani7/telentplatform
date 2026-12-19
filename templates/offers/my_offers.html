@@ -323,14 +323,15 @@
   <div class="footer-outer">
     <nav class="footer-pill">
       {% if user.role == 'COACH' %}
-        <a href="{% url 'coaches:profile_edit' %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-        <a href="{% url 'coaches:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
+        <a href="{% url 'coaches:profile_complete' %}" class="footer-pill-item"><span class="footer-profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" style="display:block;width:24px;height:24px;color:inherit" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"></circle><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"></path></svg></span><span>Compte</span></a>
+        <a href="{% url 'coaches:profile_complete' %}?view=overview" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
+        <a href="{% url 'coaches:profile_edit' %}" class="footer-pill-item"><i class="ti ti-pencil"></i><span>Éditer</span></a>
       {% else %}
-        <a href="{% url 'players:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Explorer</span></a>
+        <a href="{% url 'players:profile_complete' %}" class="footer-pill-item"><span class="footer-profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" style="display:block;width:24px;height:24px;color:inherit" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"></circle><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"></path></svg></span><span>Compte</span></a>
+        <a href="{% url 'players:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
         <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-pencil"></i><span>Éditer</span></a>
       {% endif %}
       <a href="{% url 'offers:my_offers' %}" class="footer-pill-item is-active"><i class="ti ti-calendar"></i><span>Mes offres</span></a>
-      {% if user.role == 'COACH' %}<a href="{% url 'accounts:logout' %}" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>{% endif %}
     </nav>
   </div>
 
