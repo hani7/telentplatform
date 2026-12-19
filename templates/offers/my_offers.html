@@ -323,11 +323,11 @@
         <a href="{% url 'coaches:profile_edit' %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
         <a href="{% url 'coaches:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
       {% else %}
-        <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-        <a href="{% url 'players:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Aperçu</span></a>
+        <a href="{% url 'players:profile_complete' %}" class="footer-pill-item"><i class="ti ti-eye"></i><span>Explorer</span></a>
+        <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-pencil"></i><span>Éditer</span></a>
       {% endif %}
-      <a href="/offers/my/" class="footer-pill-item is-active"><i class="ti ti-clipboard-list"></i><span>Offres</span></a>
-      <a href="/accounts/logout/" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
+      <a href="{% url 'offers:my_offers' %}" class="footer-pill-item is-active"><i class="ti ti-calendar"></i><span>Mes offres</span></a>
+      {% if user.role == 'COACH' %}<a href="{% url 'accounts:logout' %}" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>{% endif %}
     </nav>
   </div>
 

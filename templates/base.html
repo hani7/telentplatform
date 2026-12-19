@@ -196,21 +196,17 @@
     <nav class="footer-pill">
 
       {% if user.role == 'PLAYER' %}
-        <a href="/offers/my/" class="footer-pill-item {% if '/offers/my' in request.path %}is-active{% endif %}">
-          <i class="ti ti-clipboard-list"></i>
-          <span data-i18n="footer.offers">Offres</span>
-        </a>
-        <a href="{% url 'players:profile_edit' %}" class="footer-pill-item {% if '/players/me' in request.path and 'edit' not in request.path %}is-active{% endif %}">
-          <i class="ti ti-user-circle"></i>
-          <span data-i18n="footer.profile">Profil</span>
+        <a href="{% url 'players:profile_complete' %}" class="footer-pill-item {% if '/complete/' in request.path or '/players/p/' in request.path %}is-active{% endif %}">
+          <i class="ti ti-eye"></i>
+          <span>Explorer</span>
         </a>
         <a href="{% url 'players:profile_edit' %}" class="footer-pill-item {% if '/players/me' in request.path %}is-active{% endif %}">
           <i class="ti ti-edit"></i>
-          <span data-i18n="footer.edit">Modifier</span>
+          <span>Éditer</span>
         </a>
-        <a href="{% url 'accounts:logout' %}" class="footer-pill-item">
-          <i class="ti ti-logout"></i>
-          <span data-i18n="footer.logout">Déconnexion</span>
+        <a href="{% url 'offers:my_offers' %}" class="footer-pill-item {% if '/offers/my' in request.path %}is-active{% endif %}">
+          <i class="ti ti-calendar"></i>
+          <span>Mes offres</span>
         </a>
 
       {% elif user.role == 'COACH' %}

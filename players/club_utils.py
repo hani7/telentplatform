@@ -1,3 +1,4 @@
+import re
 import unicodedata
 
 # Mapping of normalized football club names to official logo URLs (API-Sports CDN)
@@ -211,8 +212,11 @@ def get_club_logo_url(club_name):
     cleaned = _strip_accents(lowered)
     if cleaned in CLUBS_DATABASE:
         return CLUBS_DATABASE[cleaned]
+    normalized = re.sub(r'[^a-z0-9]+', ' ', cleaned).strip()
+    if normalized in CLUBS_DATABASE:
+        return CLUBS_DATABASE[normalized]
     # Substring search (e.g. "Rapid Vienne U19" or "FC Barcelona")
     for k, url in CLUBS_DATABASE.items():
-        if len(k) >= 5 and (k in lowered or k in cleaned):
+        if len(k) >= 5 and (k in lowered or k in cleaned or k in normalized):
             return url
     return None

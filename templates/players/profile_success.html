@@ -57,11 +57,9 @@
   </div>
 
   <nav class="footer-dock" aria-label="Navigation principale">
-    <a href="{% url 'home' %}" class="dock-item"><i class="ti ti-home"></i><span>Accueil</span></a>
-    <a href="{% url 'players:public_profile' profile.pk %}" class="dock-item active"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-    <a href="{% url 'players:profile_edit' %}" class="dock-item"><i class="ti ti-pencil"></i><span>Modifier</span></a>
-    <a href="{% url 'offers:my_offers' %}" class="dock-item"><i class="ti ti-calendar"></i><span>Offres</span></a>
-    <a href="{% url 'accounts:logout' %}" class="dock-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
+    <a href="{% url 'players:profile_complete' %}" class="dock-item active"><i class="ti ti-eye"></i><span>Explorer</span></a>
+    <a href="{% url 'players:profile_edit' %}" class="dock-item"><i class="ti ti-pencil"></i><span>Éditer</span></a>
+    <a href="{% url 'offers:my_offers' %}" class="dock-item"><i class="ti ti-calendar"></i><span>Mes offres</span></a>
   </nav>
 </body>
 </html>

@@ -7,7 +7,7 @@ body.login-page {
 .login-header .registration-languages button { font-size: 13px; padding: 8px 11px; border: 1px solid transparent; }
 .login-header .registration-languages button[aria-pressed='true'] { background: #05261c90; border-color: var(--gold); }
 .login-header .back-button { width: 43px; height: 43px; }
-.login-main { margin-top: clamp(105px, 22svh, 190px); }
+.login-main { margin-top: clamp(48px, 11svh, 88px); }
 .login-brand { justify-content: center; margin-bottom: 18px; font-size: 30px; }
 .login-brand .brand-mark { width: 49px; height: 55px; mask-size: 225px 55px; -webkit-mask-size: 225px 55px; background: white; }
 .login-heading { text-align: center; }
@@ -38,7 +38,7 @@ body.login-page {
   .login-header .back-button { width: 58px; height: 58px; }
   .login-header .registration-languages { width: 210px; }
   .login-header .registration-languages button { font-size: 17px; padding: 9px 15px; }
-  .login-main { margin-top: clamp(120px, 20svh, 190px); }
+  .login-main { margin-top: clamp(72px, 12svh, 112px); }
   .login-brand { font-size: 48px; margin-bottom: 32px; }
   .login-brand .brand-mark { width: 65px; height: 74px; mask-size: 302px 74px; -webkit-mask-size: 302px 74px; }
   .login-form { margin-top: 38px; }
@@ -53,7 +53,7 @@ body.login-page {
 }
 @media (max-width: 360px) {
   .login-shell { padding-inline: 22px; }
-  .login-main { margin-top: 160px; }
+  .login-main { margin-top: 44px; }
   .login-heading h1 { font-size: 10vw; }
   .login-page .login-link { font-size: 13px; }
 }

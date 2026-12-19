@@ -40,6 +40,8 @@
     .p-header { background: #ffffff; padding: 2.5rem 1.5rem 1.5rem; text-align: center; position: relative; border-bottom: 1px solid #e9ecef; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
     .p-avatar-wrap { position: relative; width: 100px; height: 100px; margin: 0 auto 1rem; }
     .p-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #f1b10f; box-shadow: 0 4px 15px rgba(241, 177, 15, 0.15); background: #f8f9fa; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #ced4da; }
+    .avatar-edit-btn { position:absolute; z-index:3; top:-4px; right:-4px; width:34px; height:34px; display:grid; place-items:center; border:2px solid #ffc11c; border-radius:50%; background:#07351f; color:#ffc928; text-decoration:none; font-size:17px; box-shadow:0 5px 15px rgba(0,0,0,.35); transition:transform .18s,background .18s; }
+    .avatar-edit-btn:hover,.avatar-edit-btn:focus { color:#07140b; background:#ffc928; transform:scale(1.06); }
     .badge-mineur { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); background: #e74c3c; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 50px; border: 2px solid #ffffff; text-transform: uppercase; letter-spacing: 0.05em; }
     .p-name { font-size: 1.6rem; font-weight: 800; margin: 0 0 0.5rem; color: #1a1a1a; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .p-verified { color: #3498db; font-size: 1.2rem; }
@@ -67,6 +69,18 @@
     .ptable th{background:rgba(241,177,15,.1);color:#f1b10f;font-weight:700;padding:8px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
     .ptable td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
     .ptable tr:last-child td{border-bottom:none}
+
+  .club-history-list{display:grid;gap:12px}
+  .club-history-card{padding:15px 12px 12px;border:1px solid rgba(84,183,108,.25);border-radius:17px;background:rgba(255,255,255,.035)}
+  .club-visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+  .club-visual{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+  .club-visual-media{width:54px;height:54px;display:grid;place-items:center;border:1px solid rgba(255,201,40,.3);border-radius:16px;background:rgba(255,255,255,.055);color:#ffc928;font-size:27px}
+  .club-visual-media img{display:block;width:38px;height:38px;object-fit:contain}
+  .club-visual-media .country-flag{width:38px;height:27px;object-fit:cover;border-radius:4px}
+  .club-visual-label{color:#819187;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em}
+  .club-visual-value{width:100%;color:#f5f8f6;font-size:.78rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+  .club-period{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:13px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);color:#9caca2;font-size:.75rem}
+  .club-period i{color:#ffc928}
 
     .empty-state{text-align:center;padding:2rem 1rem;color:rgba(255,255,255,.4)}
     .empty-state i{font-size:2rem;display:block;margin-bottom:8px;opacity:.5}
@@ -174,6 +188,7 @@
         {% else %}
           <div class="p-avatar"><i class="ti ti-user"></i></div>
         {% endif %}
+        <a href="{% url 'players:profile_edit' %}?step=3#profile-photo-upload" class="avatar-edit-btn" aria-label="Ajouter ou modifier la photo de profil" title="Modifier la photo"><i class="ti ti-camera-plus"></i></a>
         {% if profile.is_minor %}
           <div class="badge-mineur">MINEUR</div>
         {% endif %}
@@ -311,15 +326,37 @@
       <div class="ic">
         <h5><i class="ti ti-building"></i> Clubs précédents</h5>
         {% if previous_clubs %}
-          <div style="overflow-x:auto">
-            <table class="ptable">
-              <thead><tr><th>Club</th><th>Pays</th><th>Division</th><th>Début</th><th>Fin</th></tr></thead>
-              <tbody>
-                {% for club in previous_clubs %}
-                <tr><td>{{ club.club_name|default:"—" }}</td><td>{{ club.country|default:"—" }}</td><td>{{ club.division|default:"—" }}</td><td>{{ club.start_date|default:"—" }}</td><td>{{ club.end_date|default:"—" }}</td></tr>
-                {% endfor %}
-              </tbody>
-            </table>
+          <div class="club-history-list">
+            {% for club in previous_clubs %}
+              <article class="club-history-card">
+                <div class="club-visual-grid">
+                  <div class="club-visual">
+                    <div class="club-visual-media">
+                      {% with logo=club.club_name|club_logo_url %}
+                        {% if logo %}<img src="{{ logo }}" alt="Logo {{ club.club_name }}" loading="lazy">{% else %}<i class="ti ti-shield"></i>{% endif %}
+                      {% endwith %}
+                    </div>
+                    <span class="club-visual-label">Club</span>
+                    <span class="club-visual-value">{{ club.club_name|default:"—" }}</span>
+                  </div>
+                  <div class="club-visual">
+                    <div class="club-visual-media">
+                      {% with flag=club.country|flag_url %}
+                        {% if flag %}<img class="country-flag" src="{{ flag }}" alt="Drapeau {{ club.country }}" loading="lazy">{% else %}<i class="ti ti-world"></i>{% endif %}
+                      {% endwith %}
+                    </div>
+                    <span class="club-visual-label">Pays</span>
+                    <span class="club-visual-value">{{ club.country|default:"—" }}</span>
+                  </div>
+                  <div class="club-visual">
+                    <div class="club-visual-media"><i class="ti ti-trophy"></i></div>
+                    <span class="club-visual-label">Division</span>
+                    <span class="club-visual-value">{{ club.division|default:"—" }}</span>
+                  </div>
+                </div>
+                <div class="club-period"><i class="ti ti-calendar"></i><span>Saison {{ club.season|default:"—" }}</span></div>
+              </article>
+            {% endfor %}
           </div>
         {% else %}
           <div class="empty-state"><i class="ti ti-building-off"></i>Aucun club précédent renseigné</div>
@@ -391,16 +428,9 @@
 <!-- Footer -->
 <div class="footer-outer">
   <nav class="footer-pill">
-    {% if profile.pk %}
-      <a href="{% url 'players:public_profile' profile.pk %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-    {% else %}
-      <a href="#" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-    {% endif %}
-    <a href="{% url 'players:profile_complete' %}" class="footer-pill-item is-active"><i class="ti ti-eye"></i><span>Aperçu</span></a>
-    <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-pencil"></i><span>Editer</span></a>
-    <a href="/offers/my/" class="footer-pill-item"><i class="ti ti-clipboard-list"></i><span>Mes offres</span></a>
-
-    <a href="/accounts/logout/" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
+    <a href="{% url 'players:profile_complete' %}" class="footer-pill-item is-active"><i class="ti ti-eye"></i><span>Explorer</span></a>
+    <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-pencil"></i><span>Éditer</span></a>
+    <a href="{% url 'offers:my_offers' %}" class="footer-pill-item"><i class="ti ti-calendar"></i><span>Mes offres</span></a>
   </nav>
 </div>
 

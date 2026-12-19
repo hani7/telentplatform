@@ -7,7 +7,7 @@ from django.urls import reverse
 from accounts.models import User
 from .forms import PlayerProfileForm
 from .countries import COUNTRIES, get_country_iso, get_flag_emoji
-from .models import PlayerProfile
+from .models import PlayerPreviousClub, PlayerProfile
 
 
 class PlayerProfileOptionalFieldsTests(TestCase):
@@ -69,6 +69,13 @@ class PlayerProfileOptionalFieldsTests(TestCase):
         self.assertEqual(profile.last_name, "Player")
         self.assertEqual(profile.birth_date.isoformat(), "2000-01-02")
         self.assertEqual(profile.nationality.name, "Arabie Saoudite")
+        PlayerPreviousClub.objects.create(
+            player=profile,
+            club_name="Al-Hilal Saudi FC",
+            country="Arabie Saoudite",
+            division="Pro League",
+            season="2023-2024",
+        )
 
         edit_again = self.client.get(reverse("players:profile_edit"))
         self.assertContains(edit_again, 'name="birth_date" value="2000-01-02"')
@@ -78,16 +85,29 @@ class PlayerProfileOptionalFieldsTests(TestCase):
         self.assertEqual(overview.status_code, 200)
         self.assertContains(overview, "New FOOTOP stadium / glass profile design")
         self.assertContains(overview, "register-stadium.png")
+        self.assertContains(overview, "club-history-card")
+        self.assertContains(overview, "football/teams/2939.png")
+        self.assertContains(overview, "flagcdn.com/w40/sa.png")
+        self.assertContains(overview, "Pro League")
+        self.assertContains(overview, "avatar-edit-btn")
+        self.assertContains(overview, "?step=3#profile-photo-upload")
+        self.assertContains(overview, 'class="footer-pill-item', count=3)
 
         offers = self.client.get(reverse("offers:my_offers"))
         self.assertEqual(offers.status_code, 200)
         self.assertContains(offers, "offers-heading")
         self.assertContains(offers, "register-stadium.png")
+        self.assertContains(offers, 'class="footer-pill-item', count=3)
 
         success = self.client.get(reverse("players:profile_success"))
         self.assertEqual(success.status_code, 200)
         self.assertContains(success, "success-card")
         self.assertContains(success, "Tout est")
         self.assertContains(success, reverse("players:public_profile", args=[profile.pk]))
+        self.assertContains(success, 'class="dock-item', count=3)
+
+        public = self.client.get(reverse("players:public_profile", args=[profile.pk]))
+        self.assertEqual(public.status_code, 200)
+        self.assertContains(public, 'class="footer-pill-item', count=3)
 
 # Create your tests here.

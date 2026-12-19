@@ -332,22 +332,6 @@
   </div>
 </div>
 
-<!-- Footer -->
-<div class="footer-outer">
-  <nav class="footer-pill">
-    {% if p.pk %}
-      <a href="{% url 'players:public_profile' p.pk %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-    {% else %}
-      <a href="#" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
-    {% endif %}
-    <a href="{% url 'players:profile_complete' %}" class="footer-pill-item is-active"><i class="ti ti-eye"></i><span>Aperçu</span></a>
-    <a href="{% url 'players:profile_edit' %}" class="footer-pill-item"><i class="ti ti-pencil"></i><span>Editer</span></a>
-    <a href="/offers/my/" class="footer-pill-item"><i class="ti ti-clipboard-list"></i><span>Mes offres</span></a>
-
-    <a href="/accounts/logout/" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
-  </nav>
-</div>
-
 <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 <script>
   const tabs=document.querySelectorAll('.ptab');
