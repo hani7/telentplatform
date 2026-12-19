@@ -92,7 +92,7 @@
   <div class="topbar">
     <img class="topbar-logo" src="{% static 'img/core-img/footop-logo-home-current.png' %}" alt="FOOTOP">
     <h1><i class="ti ti-whistle" style="color:#f1b10f"></i> {% if profile.first_name %}{{ profile.first_name }} {{ profile.last_name }}{% else %}Mon Profil{% endif %}</h1>
-    <a href="{% url 'coaches:profile_edit' %}" class="btn-edit"><i class="ti ti-edit"></i> Modifier</a>
+    {% if not is_public %}<a href="{% url 'coaches:profile_edit' %}" class="btn-edit"><i class="ti ti-edit"></i> Modifier</a>{% endif %}
   </div>
 
   <div class="content">
@@ -223,6 +223,7 @@
 </div>
 
 <!-- Footer -->
+{% if not is_public %}
 <div class="footer-outer">
   <nav class="footer-pill">
     <a href="/coaches/me/" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
@@ -231,6 +232,7 @@
     <a href="/accounts/logout/" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
   </nav>
 </div>
+{% endif %}
 
 <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 <script>
