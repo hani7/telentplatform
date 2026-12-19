@@ -755,13 +755,10 @@
     if(typeof updateValidationUI === 'function') updateValidationUI();
   }
 
-  const skipRequired = ['target_club_notes', 'has_transfermarkt', 'transfermarkt_username', 'has_agent_contract', 'looking_for_agent', 'desired_salary', 'player_value', 'currency', 'is_minor', 'parents_notes'];
   function updateValidationUI() {
     document.querySelectorAll('.fc input:not([type=hidden]):not([type=file]), .fc select, .fc textarea').forEach(el => {
       if (el.type === 'checkbox') {
         el.required = el.id === 'consent_checkbox' && cur === 4;
-      } else if (skipRequired.includes(el.name) || el.name.startsWith('files-')) {
-        el.required = false;
       } else if (el.name.startsWith('previous_clubs-') || el.name.startsWith('seasons_form_')) {
         const clubEntry = el.closest('.club-entry');
         if (clubEntry) {

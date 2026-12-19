@@ -88,7 +88,6 @@ def player_profile_edit(request):
             files_fs.save()
             step = request.POST.get('_current_step', '1')
             save_action = request.POST.get('_save_action', 'final')
-            messages.success(request, "Profil joueur mis à jour ✅")
             from django.http import HttpResponseRedirect
             from django.urls import reverse
             if save_action == 'final' and (step == '4' or step == 4):
