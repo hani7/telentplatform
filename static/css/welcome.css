@@ -35,12 +35,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
   grid-template-rows: auto 1fr auto;
   gap: 32px;
 }
-.welcome-header { display: flex; justify-content: flex-start; align-items: center; gap: 8px; direction: ltr; }
-.brand { display: block; width: clamp(84px, 18vw, 180px); max-width: 180px; flex-shrink: 1; }
+.welcome-header { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; direction: ltr; }
+.brand { display: block; width: clamp(112px, 30vw, 220px); max-width: 220px; flex-shrink: 0; }
 .brand img { display: block; width: 100%; height: auto; object-fit: contain; }
 .language-selector {
   display: flex; align-items: center; justify-content: space-between;
-  width: clamp(140px, 38vw, 305px); max-width: 305px; padding: 4px 10px;
+  width: clamp(120px, 34vw, 260px); max-width: 260px; margin-left: auto; padding: 4px 8px;
   border: 1px solid rgba(255,255,255,.3); border-radius: 100px;
   background: rgba(211,221,240,.12); backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -96,8 +96,8 @@ h1 > strong { color: var(--gold); font-weight: inherit; }
 @media (max-width: 600px) {
   .welcome-inner { gap: 25px; min-height: max(100svh, 780px); }
   .welcome-header { gap: 5px; }
-  .brand { width: clamp(72px, 22vw, 96px); }
-  .language-selector { width: clamp(132px, 40vw, 170px); }
+  .brand { width: 112px; }
+  .language-selector { width: 132px; }
   .welcome-content { padding-top: 4svh; }
   .language-selector { padding: 4px 6px; }
   .eyebrow { gap: 12px; margin-bottom: 12px; }
