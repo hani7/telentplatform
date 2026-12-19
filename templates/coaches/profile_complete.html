@@ -137,7 +137,7 @@
     <div class="ptabs">
       <button class="ptab active" onclick="showTab(0)"><i class="ti ti-user"></i> Infos</button>
       <button class="ptab" onclick="showTab(1)"><i class="ti ti-building"></i> Clubs</button>
-      <button class="ptab" onclick="showTab(2)"><i class="ti ti-file"></i> Fichiers</button>
+      <button class="ptab" onclick="showTab(2)"><i class="ti ti-folder"></i> Archives</button>
     </div>
 
     <!-- ═══ Section 0: Infos ═══ -->
@@ -218,14 +218,14 @@
       </div>
       <div class="snav">
         <button class="sb sb-prev" onclick="showTab(0)"><i class="ti ti-arrow-left"></i> Infos</button>
-        <button class="sb sb-next" onclick="showTab(2)">Fichiers <i class="ti ti-arrow-right"></i></button>
+        <button class="sb sb-next" onclick="showTab(2)">Archives <i class="ti ti-arrow-right"></i></button>
       </div>
     </div>
 
     <!-- ═══ Section 2: Files ═══ -->
     <div class="psec" data-s="2">
       <div class="ic">
-        <h5><i class="ti ti-file-upload"></i> Fichiers</h5>
+        <h5><i class="ti ti-folder"></i> Archives</h5>
         {% if files %}
           {% for f in files %}
           <div class="fi-item">
