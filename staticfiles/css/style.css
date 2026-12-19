@@ -9205,3 +9205,107 @@ form .btn-lg {
   color: #ffffff;
   border-color: #ffffff;
 }
+
+/* FOOTOP unified floating application footer */
+.footer-outer {
+  position: fixed !important;
+  z-index: 9999 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  padding: 5px 10px calc(7px + env(safe-area-inset-bottom)) !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+.footer-pill {
+  position: relative;
+  width: min(100%, 520px) !important;
+  min-height: 62px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  gap: 2px !important;
+  padding: 7px 8px !important;
+  overflow: visible !important;
+  border: 1px solid rgba(50, 190, 92, .42) !important;
+  border-radius: 999px !important;
+  background: rgba(3, 43, 23, .96) !important;
+  box-shadow: 0 14px 35px rgba(0, 10, 4, .4), inset 0 1px 0 rgba(255,255,255,.04) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+  pointer-events: auto;
+}
+
+.footer-pill-item {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  padding: 4px 2px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  color: #b8c8be !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  line-height: 1.1 !important;
+}
+
+.footer-pill-item i {
+  color: inherit !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+
+.footer-pill-item span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit !important;
+}
+
+.footer-pill-item:hover,
+.footer-pill-item:focus,
+.footer-pill-item.is-active {
+  background: transparent !important;
+  color: #ffc928 !important;
+}
+
+.footer-pill-item.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 18px;
+  height: 3px;
+  border-radius: 99px;
+  background: #ffc928;
+  box-shadow: 0 0 10px rgba(255, 201, 40, .65);
+  transform: translateX(-50%);
+}
+
+.page-content-wrapper,
+.profile-content,
+.dashboard-content,
+.content-wrap {
+  padding-bottom: max(92px, calc(78px + env(safe-area-inset-bottom))) !important;
+}
+
+@media (min-width: 700px) {
+  .footer-outer { padding-inline: 18px !important; }
+  .footer-pill { min-height: 68px !important; }
+  .footer-pill-item { font-size: 10px !important; }
+  .footer-pill-item i { font-size: 22px !important; }
+}
