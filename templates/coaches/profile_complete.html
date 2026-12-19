@@ -83,6 +83,11 @@
     .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;gap:5px}
     .ptab{flex:1;min-width:0;padding:8px 5px;overflow:hidden;text-overflow:ellipsis}
     .ir{gap:10px}.il{flex:0 0 44%;}.iv{overflow-wrap:anywhere}
+    .identity-card{display:flex;align-items:center;gap:14px;border:1.5px solid rgba(241,177,15,.18);border-radius:16px;background:rgba(4,39,23,.78);padding:14px;margin-bottom:12px}
+    .identity-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #f1b10f;background:rgba(255,255,255,.08);display:grid;place-items:center;flex-shrink:0;color:#f1b10f;font-size:2rem}
+    .identity-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+    .identity-main{min-width:0;flex:1}.identity-name{color:#fff;font-size:1.05rem;font-weight:800;line-height:1.2}.identity-fields{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:8px}.identity-field{font-size:.72rem;color:rgba(255,255,255,.55)}.identity-field strong{display:block;color:#fff;font-size:.82rem;margin-top:2px}
+    .account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.account-action{min-height:42px;border-radius:50px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;font-size:.78rem;font-weight:700}.account-action.password{border-color:rgba(241,177,15,.35);color:#f1b10f}.account-action.logout{border-color:rgba(248,113,113,.28);color:#ff9292}
   </style>
 </head>
 
@@ -101,6 +106,25 @@
       <div class="comp-label"><span>Profil complété</span><span>{{ completion_percentage }}%</span></div>
       <div class="comp-track"><div class="comp-fill" style="width:{{ completion_percentage }}%"></div></div>
     </div>
+
+    {% if not is_public %}
+    <div class="identity-card">
+      <div class="identity-avatar">
+        {% if profile.profile_photo %}<img src="{{ profile.profile_photo.url }}" alt="Photo de profil">{% else %}<i class="ti ti-user"></i>{% endif %}
+      </div>
+      <div class="identity-main">
+        <div class="identity-name">{{ profile.first_name|default:"Prénom" }} {{ profile.last_name|default:"Nom" }}</div>
+        <div class="identity-fields">
+          <div class="identity-field">Date de naissance<strong>{{ profile.birth_date|default:"—" }}</strong></div>
+          <div class="identity-field">Mot de passe<strong>••••••••</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="account-actions">
+      <a class="account-action password" href="{% url 'accounts:password_change' %}"><i class="ti ti-key"></i> Modifier mot de passe</a>
+      <a class="account-action logout" href="{% url 'accounts:logout' %}"><i class="ti ti-logout"></i> Déconnexion</a>
+    </div>
+    {% endif %}
 
     <div class="ptabs">
       <button class="ptab active" onclick="showTab(0)"><i class="ti ti-user"></i> Infos</button>
