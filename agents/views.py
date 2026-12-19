@@ -46,8 +46,7 @@ def agent_profile_edit(request):
         form = AgentProfileForm(request.POST, instance=profile)
         if form.is_valid():
             form.save()
-            messages.success(request, "Profil agent mis à jour ✅")
-            return redirect("agents:profile_edit")
+            return redirect("agents:profile_success")
     else:
         form = AgentProfileForm(instance=profile)
 
@@ -56,6 +55,14 @@ def agent_profile_edit(request):
         "profile": profile,
         "nationalities": Nationality.objects.all().order_by("name"),
     })
+
+@login_required
+def profile_success(request):
+    profile, _ = AgentProfile.objects.get_or_create(
+        user=request.user,
+        defaults={"first_name": request.user.first_name or "", "last_name": request.user.last_name or ""},
+    )
+    return render(request, "agents/profile_success.html", {"profile": profile})
 
 
 @login_required
