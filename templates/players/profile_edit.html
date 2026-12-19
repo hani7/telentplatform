@@ -820,7 +820,9 @@
       next.disabled = true;
       next.classList.add('is-saving');
       next.innerHTML = '<span>Sauvegarde...</span> <i class="ti ti-loader-2"></i>';
-      document.getElementById('pForm').requestSubmit();
+      const form = document.getElementById('pForm');
+      form.noValidate = true;
+      form.requestSubmit();
     }
   });
 
