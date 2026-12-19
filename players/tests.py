@@ -134,8 +134,8 @@ class PlayerProfileOptionalFieldsTests(TestCase):
         self.assertEqual(success.status_code, 200)
         self.assertContains(success, "success-card")
         self.assertContains(success, "Tout est")
-        self.assertContains(success, reverse("players:public_profile", args=[profile.pk]))
-        self.assertContains(success, 'class="dock-item', count=3)
+        self.assertContains(success, reverse("players:profile_complete"))
+        self.assertContains(success, 'class="dock-item', count=4)
 
         public = self.client.get(reverse("players:public_profile", args=[profile.pk]))
         self.assertEqual(public.status_code, 200)
