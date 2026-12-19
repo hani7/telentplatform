@@ -759,7 +759,7 @@
   function updateValidationUI() {
     document.querySelectorAll('.fc input:not([type=hidden]):not([type=file]), .fc select, .fc textarea').forEach(el => {
       if (el.type === 'checkbox') {
-        el.required = false;
+        el.required = el.id === 'consent_checkbox';
       } else if (skipRequired.includes(el.name) || el.name.startsWith('files-')) {
         el.required = false;
       } else if (el.name.startsWith('previous_clubs-') || el.name.startsWith('seasons_form_')) {
@@ -805,7 +805,7 @@
     const currentCard = document.querySelector(`.fc[data-step="${cur}"]`);
     if(currentCard) {
       if(typeof updateValidationUI === 'function') updateValidationUI();
-      const inputs = Array.from(currentCard.querySelectorAll('input:not([type=checkbox]), select, textarea'));
+      const inputs = Array.from(currentCard.querySelectorAll('input, select, textarea'));
       const firstInvalid = inputs.find(i => !i.checkValidity());
       if(firstInvalid) {
         firstInvalid.reportValidity();
@@ -843,7 +843,7 @@
         const currentCard = document.querySelector(`.fc[data-step="${cur}"]`);
         if(currentCard) {
           if(typeof updateValidationUI === 'function') updateValidationUI();
-          const inputs = Array.from(currentCard.querySelectorAll('input:not([type=checkbox]), select, textarea'));
+          const inputs = Array.from(currentCard.querySelectorAll('input, select, textarea'));
           const firstInvalid = inputs.find(inp => !inp.checkValidity());
           if(firstInvalid) {
             firstInvalid.reportValidity();

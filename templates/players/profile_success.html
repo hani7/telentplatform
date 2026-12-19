@@ -35,7 +35,7 @@
     .dock-item.active { color:var(--gold); }
     @media (min-width:600px) { .success-page{padding-top:30px}.success-card{padding:48px 40px 38px}.success-main{padding-top:70px} }
   </style>
-  <script src="{% static 'js/i18n.js' %}?v=5" defer></script>
+  <script src="{% static 'js/i18n.js' %}?v=8" defer></script>
 </head>
 <body>
   <div class="success-page">
@@ -47,11 +47,11 @@
     <main class="success-main">
       <section class="success-card">
         <div class="success-icon" aria-hidden="true"><i class="ti ti-circle-check-filled"></i></div>
-        <p class="eyebrow">Profil enregistré</p>
-        <h1>Tout est <span>prêt !</span></h1>
-        <p class="success-text"><strong>Félicitations, votre profil joueur a bien été créé.</strong><br>Il est maintenant enregistré et pourra être consulté par les clubs, agents et recruteurs autorisés.</p>
-        <a href="{% url 'players:public_profile' profile.pk %}" class="btn-view-profile"><i class="ti ti-eye"></i><span>Voir mon profil</span><i class="ti ti-arrow-right"></i></a>
-        <a href="{% url 'players:profile_edit' %}" class="edit-link"><i class="ti ti-pencil"></i> Modifier mes informations</a>
+        <p class="eyebrow" data-i18n="success.eyebrow">DERNIÈRE ÉTAPE</p>
+        <h1 data-i18n="success.title">Vous y êtes presque ! Félicitations !</h1>
+        <p class="success-text" data-i18n="success.message">Votre profil de joueur a bien été créé. Il est maintenant soumis à une vérification et à une validation par notre équipe d’experts. Une fois validé, votre profil pourra être consulté par les clubs, les agents de football et les recruteurs autorisés.</p>
+        <a href="{% url 'players:public_profile' profile.pk %}" class="btn-view-profile"><i class="ti ti-eye"></i><span data-i18n="success.view_profile">Consulter mon profil</span><i class="ti ti-arrow-right"></i></a>
+        <a href="{% url 'players:profile_edit' %}" class="edit-link"><i class="ti ti-pencil"></i> <span data-i18n="success.edit_profile">Modifier mes informations</span></a>
       </section>
     </main>
   </div>

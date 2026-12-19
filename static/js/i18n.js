@@ -465,6 +465,11 @@
     "Mot de passe réinitialisé": { en: "Password Reset", ar: "تمت إعادة تعيين كلمة المرور" },
     "Votre mot de passe a été défini. Vous pouvez maintenant vous connecter.": { en: "Your password has been set. You may now sign in.", ar: "تم تعيين كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول." },
     "Se connecter": { en: "Sign In", ar: "تسجيل الدخول" }
+    "DERNIÈRE ÉTAPE": { en: "FINAL STEP", ar: "الخطوة الأخيرة" },
+    "Vous y êtes presque ! Félicitations !": { en: "You’re almost there! Congratulations!", ar: "لقد اقتربت من النهاية! تهانينا!" },
+    "Votre profil de joueur a bien été créé. Il est maintenant soumis à une vérification et à une validation par notre équipe d’experts. Une fois validé, votre profil pourra être consulté par les clubs, les agents de football et les recruteurs autorisés.": { en: "Your player profile has been created successfully. It is now subject to review and approval by our team of experts. Once approved, your profile may be viewed by clubs, football agents and authorised recruiters.", ar: "تم إنشاء ملف اللاعب الخاص بك بنجاح. يخضع الآن للمراجعة والموافقة من فريق الخبراء لدينا. بعد الموافقة، يمكن للأندية ووكلاء كرة القدم والكشافين المعتمدين الاطلاع على ملفك." },
+    "Consulter mon profil": { en: "View my profile", ar: "الاطلاع على ملفي الشخصي" },
+    "Modifier mes informations": { en: "Edit my information", ar: "تعديل معلوماتي" }
   };
 
   const origTextMap = new WeakMap();
