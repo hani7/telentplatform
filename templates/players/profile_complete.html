@@ -45,7 +45,7 @@
     .badge-mineur { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); background: #e74c3c; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 50px; border: 2px solid #ffffff; text-transform: uppercase; letter-spacing: 0.05em; }
     .p-name { font-size: 1.6rem; font-weight: 800; margin: 0 0 0.5rem; color: #1a1a1a; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .p-verified { color: #3498db; font-size: 1.2rem; }
-    .p-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 1rem; }
+    .p-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 1rem auto 0; max-width: 420px; }
     .p-tag { background: #f8f9fa; border: 1px solid #e9ecef; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; color: #495057; }
     .p-tag-gold { background: rgba(241, 177, 15, 0.1); border-color: rgba(241, 177, 15, 0.2); color: #d49a0d; }
     .p-tag-green { background: rgba(29, 185, 91, 0.1); border-color: rgba(29, 185, 91, 0.2); color: #1a9e4d; }
@@ -227,16 +227,18 @@
           <i class="ti ti-calendar"></i> {{ profile.age }} ans
         </div>
         {% endif %}
-        <!-- Position -->
         <div class="p-tag p-tag-gold">
-          <i class="ti ti-shoe"></i> {{ profile.position|default:"Non spécifié" }}
+          <i class="ti ti-shoe"></i> {{ profile.position|default:"Poste non spécifié" }}
         </div>
-        <!-- Foot -->
-        {% if profile.get_foot_display %}
         <div class="p-tag">
-          <i class="ti ti-footprints"></i> Pied: {{ profile.get_foot_display }}
+          <i class="ti ti-user"></i> {{ profile.get_gender_display|default:"Sexe non spécifié" }}
         </div>
-        {% endif %}
+        <div class="p-tag p-tag-green">
+          <i class="ti ti-briefcase"></i> {{ profile.get_availability_display|default:"Disponibilité non spécifiée" }}
+        </div>
+        <div class="p-tag">
+          <i class="ti ti-trophy"></i> {{ profile.get_status_display|default:"Niveau non spécifié" }}
+        </div>
       </div>
     </div>
 
