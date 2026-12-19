@@ -759,7 +759,7 @@
   function updateValidationUI() {
     document.querySelectorAll('.fc input:not([type=hidden]):not([type=file]), .fc select, .fc textarea').forEach(el => {
       if (el.type === 'checkbox') {
-        el.required = el.id === 'consent_checkbox';
+        el.required = el.id === 'consent_checkbox' && cur === 4;
       } else if (skipRequired.includes(el.name) || el.name.startsWith('files-')) {
         el.required = false;
       } else if (el.name.startsWith('previous_clubs-') || el.name.startsWith('seasons_form_')) {
