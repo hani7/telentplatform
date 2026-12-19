@@ -12,6 +12,12 @@ class CoachProfileTransfermarktTests(TestCase):
         self.assertIn("['True','true','1','oui','yes']", template)
         self.assertIn("username.required=isYes", template)
 
+    def test_availability_displays_current_club_when_in_post(self):
+        template = (Path(settings.BASE_DIR) / "templates/coaches/profile_edit.html").read_text(encoding="utf-8")
+        self.assertIn('id="current-club-wrap"', template)
+        self.assertIn("syncCurrentClub", template)
+        self.assertIn("['IN_CLUB','in_club','en poste']", template)
+
     def test_availability_uses_searchable_dropdown_like_status(self):
         from .forms import CoachProfileForm
 

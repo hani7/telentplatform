@@ -887,12 +887,23 @@
     const availability=document.querySelector('select[name=availability]');
     const currentClubWrap=document.getElementById('current-club-wrap');
     if(availability&&currentClubWrap){
-      const f=()=>{
-        currentClubWrap.style.display=availability.value==='IN_CLUB'?'block':'none';
-        updateValidationUI();
+      const syncCurrentClub=()=>{
+        const isInClub=['IN_CLUB','in_club','en poste'].includes(String(availability.value).trim().toLowerCase());
+        currentClubWrap.style.display=isInClub?'block':'none';
+        currentClubWrap.querySelectorAll('input,select,textarea').forEach(field=>{
+          field.required=isInClub;
+        });
+        if(!isInClub){
+          currentClubWrap.querySelectorAll('input,textarea').forEach(field=>{
+            if(field.type!=="hidden") field.value='';
+          });
+          currentClubWrap.querySelectorAll('select').forEach(field=>{field.selectedIndex=0;field.dispatchEvent(new Event('change',{bubbles:true}));});
+        }
+        if(typeof updateValidationUI==='function') updateValidationUI();
       };
-      availability.addEventListener('change',f);
-      f();
+      availability.addEventListener('change',syncCurrentClub);
+      availability.addEventListener('input',syncCurrentClub);
+      syncCurrentClub();
     }
     
     const skipRequired = ['target_club_notes', 'has_transfermarkt', 'has_agent_contract', 'looking_for_agent', 'salary_min', 'salary_max', 'current_club_end', 'is_minor', 'parents_notes'];
