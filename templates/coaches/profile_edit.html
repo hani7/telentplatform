@@ -1088,7 +1088,20 @@
   })();
 </script>
 <script src="{% static 'js/searchable-dropdown.js' %}"></script>
-<script>initSearchableDropdowns();</script>
+<script>
+  initSearchableDropdowns();
+  const availabilitySelect = document.querySelector('select[name="availability"]');
+  const coachClubBlock = document.getElementById('current-club-wrap');
+  if (availabilitySelect && coachClubBlock) {
+    const syncCoachClubBlock = () => {
+      const inPost = String(availabilitySelect.value).trim().toUpperCase() === 'IN_CLUB';
+      coachClubBlock.style.display = inPost ? 'block' : 'none';
+    };
+    availabilitySelect.addEventListener('change', syncCoachClubBlock);
+    availabilitySelect.addEventListener('input', syncCoachClubBlock);
+    syncCoachClubBlock();
+  }
+</script>
 <script src="{% static 'js/i18n.js' %}?v=3"></script>
 </body>
 </html>
