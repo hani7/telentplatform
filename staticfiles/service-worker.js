@@ -1,4 +1,4 @@
-const CACHE_NAME = 'footop-v6';
+const CACHE_NAME = 'footop-v7';
 const OFFLINE_URL = '/offline/';
 
 const PRECACHE_ASSETS = [
