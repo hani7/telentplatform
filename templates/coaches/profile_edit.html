@@ -352,16 +352,8 @@
                 <span class="fl">{{ f.division.label }}</span>
                 {{ f.division }}
               </div>
-              <div class="col-6">
-                {{ f.start_date.errors }}
-                <span class="fl">{{ f.start_date.label }}</span>
-                {{ f.start_date }}
-              </div>
-              <div class="col-6">
-                {{ f.end_date.errors }}
-                <span class="fl">{{ f.end_date.label }}</span>
-                {{ f.end_date }}
-              </div>
+              {{ f.start_date.as_hidden }}
+              {{ f.end_date.as_hidden }}
             </div>
 
             <!-- Seasons / Stats -->
