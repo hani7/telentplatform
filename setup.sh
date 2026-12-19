@@ -1,16 +1,23 @@
 #!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+PYTHON="${PYTHON:-python3}"
+
 # =========================================
 # FOOTOP — Production Setup Script (cPanel)
 # Run once after uploading to hosting
 # =========================================
 
 echo "==> Installing dependencies..."
-pip install -r requirements.txt
+"$PYTHON" -m pip install -r "$SCRIPT_DIR/requirements.txt"
 
 echo "==> Applying migrations..."
-python manage.py migrate --noinput
+"$PYTHON" "$SCRIPT_DIR/manage.py" migrate --noinput
 
 echo "==> Collecting static files..."
-python manage.py collectstatic --noinput --clear
+"$PYTHON" "$SCRIPT_DIR/manage.py" collectstatic --noinput --clear
 
 echo "==> Done! Restart your app from cPanel Python App manager."
