@@ -71,6 +71,9 @@
     .footer-pill { pointer-events: auto; background: #1db95b; border-radius: 999px; display: flex; align-items: center; justify-content: space-around; padding: 6px 8px; width: 100%; max-width: 480px; box-shadow: 0 10px 25px rgba(29,185,91,0.3); }
     .footer-pill-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.65rem; font-weight: 500; padding: 6px 2px; border-radius: 14px; transition: all 0.2s ease; flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; }
     .footer-pill-item i{font-size:1.45rem;line-height:1}
+    .footer-profile-icon{position:relative;display:inline-grid!important;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font-size:0!important}
+    .footer-profile-icon::before{content:""!important;width:6px;height:6px;border:1.5px solid currentColor;border-radius:50%;position:absolute;top:3px;left:50%;transform:translateX(-50%)}
+    .footer-profile-icon::after{content:""!important;width:10px;height:5px;border:1.5px solid currentColor;border-bottom:0;border-radius:7px 7px 0 0;position:absolute;bottom:3px;left:50%;transform:translateX(-50%)}
     .footer-pill-item.is-active{font-weight:700;color:#fff}
     .footer-pill-item:hover{color:#fff;background:rgba(0,0,0,.12)}
 
