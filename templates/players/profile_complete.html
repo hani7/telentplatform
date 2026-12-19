@@ -284,6 +284,20 @@
         <div class="ir"><span class="il">Joueur mineur</span><span class="iv">{% if profile.is_minor %}Oui{% else %}Non{% endif %}</span></div>
       </div>
 
+      {% if profile.is_minor or profile.parent_name or profile.parent_email or profile.parent_phone or profile.parent_address %}
+      <div class="ic">
+        <h5><i class="ti ti-users"></i> Informations parentales</h5>
+        <div class="ir"><span class="il">Nom et prénom</span><span class="iv {% if not profile.parent_name %}empty{% endif %}">{{ profile.parent_name|default:"—" }}</span></div>
+        <div class="ir"><span class="il">Lien avec le joueur</span><span class="iv {% if not profile.parent_relation %}empty{% endif %}">{{ profile.get_parent_relation_display|default:"—" }}</span></div>
+        <div class="ir"><span class="il">Date de naissance</span><span class="iv {% if not profile.parent_birth_date %}empty{% endif %}">{{ profile.parent_birth_date|default:"—" }}</span></div>
+        <div class="ir"><span class="il">Nationalité</span><span class="iv {% if not profile.parent_nationality %}empty{% endif %}">{{ profile.parent_nationality|default:"—" }}</span></div>
+        <div class="ir"><span class="il">Adresse</span><span class="iv {% if not profile.parent_address %}empty{% endif %}">{{ profile.parent_address|default:"—" }}</span></div>
+        <div class="ir"><span class="il">Téléphone</span><span class="iv {% if not profile.parent_phone %}empty{% endif %}">{{ profile.parent_phone|default:"—" }}</span></div>
+        <div class="ir"><span class="il">E-mail</span><span class="iv {% if not profile.parent_email %}empty{% endif %}">{{ profile.parent_email|default:"—" }}</span></div>
+        {% if profile.parents_notes %}<div class="ir"><span class="il">Notes</span><span class="iv">{{ profile.parents_notes }}</span></div>{% endif %}
+      </div>
+      {% endif %}
+
       <div class="ic">
         <h5><i class="ti ti-ball-football"></i> Informations football</h5>
         <div class="ir"><span class="il">Statut</span><span class="iv {% if not profile.status %}empty{% endif %}">{{ profile.get_status_display|default:"—" }}</span></div>
