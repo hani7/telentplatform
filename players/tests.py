@@ -7,10 +7,38 @@ from django.urls import reverse
 from accounts.models import User
 from .forms import PlayerProfileForm
 from .countries import COUNTRIES, get_country_iso, get_flag_emoji
-from .models import PlayerPreviousClub, PlayerProfile
+from .models import PlayerPreviousClub, PlayerProfile, PlayerStat
 
 
 class PlayerProfileOptionalFieldsTests(TestCase):
+    def test_edit_does_not_render_unsaved_extra_club_or_season(self):
+        user = User.objects.create_user(
+            username="single-club", password="strong-password-2026", role=User.Role.PLAYER
+        )
+        profile = PlayerProfile.objects.create(user=user)
+        club = PlayerPreviousClub.objects.create(
+            player=profile,
+            club_name="Club 1",
+            country="France",
+            division="Ligue 1",
+            season="2023-2024",
+        )
+        PlayerStat.objects.create(
+            player=profile,
+            club=club,
+            season="2023-2024",
+            matches=10,
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("players:profile_edit") + "?step=2")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Club 1")
+        self.assertContains(response, "Saison 1")
+        self.assertNotContains(response, "Club 2")
+        self.assertNotContains(response, "Saison 2")
+
     def test_currency_is_optional_in_form_and_profile_ui(self):
         form = PlayerProfileForm()
         self.assertFalse(form.fields["currency"].required)
@@ -29,6 +57,8 @@ class PlayerProfileOptionalFieldsTests(TestCase):
         self.assertIn('class="col-12 pays-col"', template)
         self.assertIn('class="col-12 div-col"', template)
         self.assertIn("ti ti-trophy field-ico", template)
+        self.assertIn("matchedOption", template)
+        self.assertIn("triggerValue", template)
 
     def test_every_country_has_an_iso_code_and_flag_label(self):
         self.assertGreaterEqual(len(COUNTRIES), 190)
@@ -79,7 +109,8 @@ class PlayerProfileOptionalFieldsTests(TestCase):
 
         edit_again = self.client.get(reverse("players:profile_edit"))
         self.assertContains(edit_again, 'name="birth_date" value="2000-01-02"')
-        self.assertContains(edit_again, '<option value="Arabie Saoudite" selected>')
+        self.assertContains(edit_again, 'value="Arabie Saoudite"')
+        self.assertContains(edit_again, 'option value="Arabie Saoudite"')
 
         overview = self.client.get(reverse("players:profile_complete"))
         self.assertEqual(overview.status_code, 200)

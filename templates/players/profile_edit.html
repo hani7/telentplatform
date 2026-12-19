@@ -1316,21 +1316,30 @@
                   const countryInput = container.closest('.row').querySelector('select[name$="-country"], input[name$="-country"], select[name="current_club_country"], input[name="current_club_country"]');
                   if (countryInput && club.country) {
                     if (countryInput.tagName.toLowerCase() === 'select') {
-                      let optionFound = false;
+                      let matchedOption = null;
+                      const wantedCountry = club.country.trim().toLocaleLowerCase();
                       for (let i = 0; i < countryInput.options.length; i++) {
-                        let opt = countryInput.options[i];
-                        if (opt.text.toLowerCase() === club.country.toLowerCase() || opt.value === club.country) {
-                          countryInput.value = opt.value;
-                          optionFound = true;
+                        const opt = countryInput.options[i];
+                        if (!opt.value) continue;
+                        const optText = opt.text.replace(/^\S+\s+/, '').trim().toLocaleLowerCase();
+                        if (opt.value.trim().toLocaleLowerCase() === wantedCountry || optText === wantedCountry) {
+                          matchedOption = opt;
                           break;
                         }
                       }
-                      if (!optionFound) countryInput.value = club.country;
+                      if (matchedOption) {
+                        countryInput.value = matchedOption.value;
+                        countryInput.dispatchEvent(new Event('change', { bubbles: true }));
+                        const triggerValue = countryInput.closest('.pays-col')?.querySelector('.sd-val');
+                        if (triggerValue) {
+                          triggerValue.textContent = matchedOption.text;
+                          triggerValue.classList.remove('placeholder');
+                        }
+                      }
                     } else {
                       countryInput.value = club.country;
+                      countryInput.dispatchEvent(new Event('change', { bubbles: true }));
                     }
-                    // Trigger change in case it's a searchable dropdown
-                    countryInput.dispatchEvent(new Event('change', { bubbles: true }));
                   }
                   // Auto-fill division if available
                   const divisionInput = container.closest('.row').querySelector('input[name$="-division"], input[name="current_club_division"]');

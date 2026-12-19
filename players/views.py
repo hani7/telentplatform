@@ -99,16 +99,24 @@ def player_profile_edit(request):
         clubs_fs = PreviousClubFormSet(instance=profile)
         files_fs = FileFormSet(instance=profile)
 
-    # Build season formsets for ALL clubs (saved AND new), using index as prefix
+    # Do not show Django's empty formset extras as saved club or season rows.
+    club_forms = [club_form for club_form in clubs_fs.forms
+                  if club_form.instance.pk or club_form.has_changed()]
+    if not club_forms and not request.method == "POST":
+        club_forms = clubs_fs.forms[:1]
+
     clubs_with_seasons = []
     for i, club_form in enumerate(clubs_fs.forms):
+        if club_form not in club_forms:
+            continue
         club_instance = club_form.instance
         prefix = f"seasons_form_{i}"
         if club_instance.pk:
             season_fs = SeasonStatFormSet(instance=club_instance, prefix=prefix)
         else:
-            # New club: show an empty season formset so user can fill it now
             season_fs = SeasonStatFormSet(prefix=prefix)
+        if season_fs.initial_form_count() == 0:
+            season_fs.extra = 1
         clubs_with_seasons.append((club_form, season_fs))
 
     return render(request, "players/profile_edit.html", {

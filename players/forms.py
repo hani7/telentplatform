@@ -426,7 +426,7 @@ SeasonStatFormSet = inlineformset_factory(
     PlayerPreviousClub,
     PlayerStat,
     form=SeasonStatForm,
-    extra=1,
+    extra=0,
     can_delete=True,
 )
 
