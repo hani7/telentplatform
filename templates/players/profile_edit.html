@@ -52,7 +52,7 @@
 
 
     {% for msg in messages %}
-      {% if "Compte vérifié" not in msg|stringformat:"s" %}
+      {% if "Profil joueur" not in msg|stringformat:"s" and "Compte vérifié" not in msg|stringformat:"s" %}
         <div class="player-msg-bar msg-{{ msg.tags }}">{{ msg }}</div>
       {% endif %}
     {% endfor %}
@@ -1532,6 +1532,6 @@
     }
   });
 </script>
-<script src="{% static 'js/i18n.js' %}?v=6"></script>
+<script src="{% static 'js/i18n.js' %}?v=7"></script>
 </body>
 </html>
