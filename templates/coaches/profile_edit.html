@@ -83,6 +83,22 @@
     .footer-pill-item i{font-size:1.45rem;line-height:1}
     .footer-pill-item.is-active{font-weight:700;color:#fff}
     .footer-pill-item:hover{color:#fff;background:rgba(0,0,0,.12)}
+
+    .pw{background:linear-gradient(180deg,rgba(1,18,12,.18),rgba(2,31,18,.72) 420px,#031d12),url("{% static 'img/bg-img/bg-home.jpg' %}") center top / cover fixed no-repeat}
+    .pw-ovl{background:linear-gradient(180deg,rgba(2,12,18,.42) 0%,rgba(2,31,18,.88) 100%)}
+    .pw-content{max-width:520px;padding:1rem 12px 6rem}
+    .ph{margin-bottom:.9rem}
+    .ph .logo-wrap{width:122px;height:48px;margin:0 auto 8px}
+    .ph .logo-wrap img{height:auto;width:122px}
+    .ph h1{font-size:1.18rem;margin:.15rem 0}
+    .ph p{font-size:.78rem}
+    .steps{gap:5px;margin-bottom:.75rem}
+    .si{border-radius:12px;padding:7px 3px;font-size:.68rem}
+    .fc{border-radius:16px;padding:1rem .9rem;border-color:rgba(241,177,15,.18);background:rgba(4,39,23,.78)}
+    .fc h5{font-size:.92rem;margin-bottom:.75rem}
+    .fc input[type=text],.fc input[type=number],.fc input[type=date],.fc input[type=email],.fc select,.fc textarea,.fsi{border-radius:22px}
+    .fsi{border-radius:14px;background:rgba(255,255,255,.055)}
+    .footer-pill{max-width:480px}
   </style>
 </head>
 
@@ -93,7 +109,7 @@
   <div class="pw-content">
 
     <div class="ph">
-      <div class="logo-wrap"><img src="{% static 'img/core-img/footop-logo-asset1.png' %}" alt="FOOTOP"></div>
+      <div class="logo-wrap"><img src="{% static 'img/core-img/footop-logo-home-current.png' %}" alt="FOOTOP"></div>
       <h1><i class="ti ti-whistle" style="color:#f1b10f"></i> Profil Entraîneur</h1>
       <p>Complète ton profil pour le rendre visible aux clubs et agents</p>
     </div>
@@ -284,7 +300,7 @@
           <span class="fl">{{ form.has_transfermarkt.label }}</span>
           {{ form.has_transfermarkt }}
         </div>
-        <div id="transfermarkt-wrap" style="display:none; margin-top: 5px; margin-bottom: 10px;">
+        <div id="transfermarkt-wrap" class="col-12" style="display:none; margin-top: 5px; margin-bottom: 10px;">
           {{ form.transfermarkt_username.errors }}
           <span class="fl">{{ form.transfermarkt_username.label }}</span>
           {{ form.transfermarkt_username }}
@@ -856,7 +872,18 @@
     
     const tmk=document.querySelector('select[name=has_transfermarkt]');
     const tmw=document.getElementById('transfermarkt-wrap');
-    if(tmk&&tmw){const f=()=>tmw.style.display=tmk.value==='True'?'block':'none';tmk.addEventListener('change',f);f()}
+    if(tmk&&tmw){
+      const syncTransfermarkt=()=>{
+        const isYes=['True','true','1','oui','yes'].includes(String(tmk.value).trim().toLowerCase());
+        tmw.style.display=isYes?'block':'none';
+        const username=tmw.querySelector('input,textarea');
+        if(username){username.required=isYes;}
+        if(!isYes&&username){username.value='';}
+      };
+      tmk.addEventListener('change',syncTransfermarkt);
+      tmk.addEventListener('input',syncTransfermarkt);
+      syncTransfermarkt();
+    }
     
     const availability=document.querySelector('select[name=availability]');
     const currentClubWrap=document.getElementById('current-club-wrap');
@@ -869,7 +896,7 @@
       f();
     }
     
-    const skipRequired = ['target_club_notes', 'has_transfermarkt', 'transfermarkt_username', 'has_agent_contract', 'looking_for_agent', 'salary_min', 'salary_max', 'current_club_end', 'is_minor', 'parents_notes'];
+    const skipRequired = ['target_club_notes', 'has_transfermarkt', 'has_agent_contract', 'looking_for_agent', 'salary_min', 'salary_max', 'current_club_end', 'is_minor', 'parents_notes'];
     let clubSearchTimeout;
     document.addEventListener('input', function(e) {
       if (e.target && e.target.name && (e.target.name.includes('-club_name') || e.target.name === 'current_club_name')) {

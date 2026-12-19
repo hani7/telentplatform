@@ -96,7 +96,7 @@ h1 > strong { color: var(--gold); font-weight: inherit; }
 @media (max-width: 600px) {
   .welcome-inner { gap: 25px; min-height: max(100svh, 780px); }
   .welcome-header { gap: 5px; }
-  .brand { width: 112px; }
+  .brand { width: 122px; }
   .language-selector { width: 132px; }
   .welcome-content { padding-top: 4svh; }
   .language-selector { padding: 4px 6px; }

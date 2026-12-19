@@ -152,7 +152,7 @@ class CoachProfileForm(forms.ModelForm):
             }),
             "visibility_filters": forms.Textarea(attrs={"rows": 2}),
             "visibility_exceptions": forms.Textarea(attrs={"rows": 2}),
-            "availability": forms.Select(attrs={"data-sd-skip": "1"}),
+            "availability": forms.Select(),
             "parent_relation": forms.Select(attrs={"data-sd-skip": "1"}),
             "parent_birth_date": forms.DateInput(attrs={"type": "date"}),
             "parents_notes": forms.Textarea(attrs={"rows": 3}),
