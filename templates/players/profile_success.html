@@ -50,13 +50,14 @@
         <p class="eyebrow" data-i18n="success.eyebrow">DERNIÈRE ÉTAPE</p>
         <h1 data-i18n="success.title">Vous y êtes presque ! Félicitations !</h1>
         <p class="success-text" data-i18n="success.message">Votre profil de joueur a bien été créé. Il est maintenant soumis à une vérification et à une validation par notre équipe d’experts. Une fois validé, votre profil pourra être consulté par les clubs, les agents de football et les recruteurs autorisés.</p>
-        <a href="{% url 'players:public_profile' profile.pk %}" class="btn-view-profile"><i class="ti ti-eye"></i><span data-i18n="success.view_profile">Consulter mon profil</span><i class="ti ti-arrow-right"></i></a>
+        <a href="{% url 'players:profile_complete' %}" class="btn-view-profile"><i class="ti ti-eye"></i><span data-i18n="success.view_profile">Consulter mon profil</span><i class="ti ti-arrow-right"></i></a>
         <a href="{% url 'players:profile_edit' %}" class="edit-link"><i class="ti ti-pencil"></i> <span data-i18n="success.edit_profile">Modifier mes informations</span></a>
       </section>
     </main>
   </div>
 
   <nav class="footer-dock" aria-label="Navigation principale">
+    <a href="{% url 'players:profile_account' %}" class="dock-item"><i class="ti ti-user"></i><span>Compte</span></a>
     <a href="{% url 'players:profile_complete' %}" class="dock-item active"><i class="ti ti-eye"></i><span>Explorer</span></a>
     <a href="{% url 'players:profile_edit' %}" class="dock-item"><i class="ti ti-pencil"></i><span>Éditer</span></a>
     <a href="{% url 'offers:my_offers' %}" class="dock-item"><i class="ti ti-calendar"></i><span>Mes offres</span></a>
