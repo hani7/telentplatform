@@ -1,4 +1,4 @@
-{% load static %}
+{% load static player_tags %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -66,6 +66,56 @@
     .share-panel { margin-bottom: 14px; }
     .share-panel summary { cursor: pointer; text-align: center; }
     .share-panel a { color: #ffc928; }
+    .share-panel { padding: 0; background: #10291d; border-color: rgba(246,193,51,.28); }
+    .share-panel summary {
+      display: flex; align-items: center; gap: 10px; min-height: 48px;
+      padding: 10px 16px; margin: 0; border-radius: 21px;
+      list-style: none; background: linear-gradient(110deg,#ffda65,#f1b10f);
+    }
+    .share-panel summary::-webkit-details-marker { display: none; }
+    .share-panel summary .ti-chevron-down { margin-inline-start: auto; }
+    .share-panel[open] summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+    .share-panel[open] summary .ti-chevron-down { transform: rotate(180deg); }
+    .share-body { padding: 14px; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .share-actions a, .profile-edit-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 40px; padding: 7px 12px; border-radius: 12px;
+      border: 1px solid rgba(177,219,192,.2); background: rgba(255,255,255,.06);
+      color: #ffe09a; text-decoration: none; font-size: .85rem;
+    }
+    .share-actions a:hover, .profile-edit-link:hover { border-color: #ffc928; color: #fff; }
+    .share-copy { display: flex; gap: 8px; flex-wrap: wrap; }
+    .share-copy input { flex: 1 1 13rem; min-width: 0; }
+    .share-copy button { color: #ffe09a; }
+    #club-share-status:empty { display: none; }
+
+    .club-overview .page-header { margin-bottom: 20px; }
+    .overview-card {
+      padding: 18px; border-color: rgba(137,197,153,.24);
+      background: linear-gradient(155deg,rgba(19,51,36,.98),rgba(7,30,22,.96));
+      box-shadow: 0 14px 24px rgba(0,12,5,.24);
+    }
+    .overview-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .overview-heading i { color: #ffc928; }
+    .overview-heading h2 { margin: 0; font-size: .9rem; }
+    .overview-identity { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .overview-identity h3 { color: #fff; margin: 0; font-size: 1.35rem; overflow-wrap: anywhere; }
+    .overview-identity p { color: #d5e3d9; margin: 4px 0 0; overflow-wrap: anywhere; }
+    .overview-emblem {
+      display: grid; place-items: center; flex: 0 0 70px; height: 70px;
+      border: 1px solid rgba(255,209,62,.24); border-radius: 18px;
+      background: rgba(255,255,255,.07); color: #ffc928; font-size: 1.7rem;
+    }
+    .overview-emblem img { width: 52px; height: 52px; object-fit: contain; }
+    .overview-emblem .member-photo { width: 100%; height: 100%; margin: 0; border-radius: 17px; object-fit: cover; }
+    .overview-data { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 0 0 14px; }
+    .overview-data > div { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.055); }
+    .overview-data dt { font-size: .75rem; font-weight: 600; margin-bottom: 3px; }
+    .overview-data dd { margin: 0; color: #fff; font-size: .88rem; }
+    .overview-data img { width: 19px; border-radius: 3px; margin-inline-end: 4px; }
+    .overview-contact { grid-template-columns: minmax(0,1fr); }
+    .overview-contact a { color: inherit; }
     .country-input { position: relative; }
     .country-flag { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 24px; pointer-events: none; }
     .country-flag:not([hidden]) + input { padding-left: 48px; }
@@ -108,7 +158,7 @@
   <div class="profile-wrapper">
     <div class="profile-overlay"></div>
 
-    <div class="profile-content">
+    <div class="profile-content{% if overview %} club-overview{% endif %}">
 
       <div class="page-header">
         <div class="logo-wrap">
@@ -129,16 +179,20 @@
 
       {% if invite_url %}
         <details class="form-card profile-section share-panel">
-          <summary class="btn-save"><i class="ti ti-share"></i> Partager le club</summary>
-          <p class="mt-3 mb-2">
-            <a href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>
-            · <a href="https://www.messenger.com/" target="_blank" rel="noopener" id="club-messenger">Messenger</a>
-            · <a href="{{ email_url }}">E-mail</a>
-          </p>
-          <label class="form-label-custom" for="club-invite-url">Lien d’invitation · valable 7 jours</label>
-          <input class="form-control-custom" id="club-invite-url" value="{{ invite_url }}" readonly>
-          <button class="btn-save" type="button" id="club-copy-invite">Copier le lien</button>
-          <p id="club-share-status" role="status" class="mb-0 mt-2"></p>
+          <summary class="btn-save"><i class="ti ti-share" aria-hidden="true"></i><span>Partager le club</span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+          <div class="share-body">
+            <div class="share-actions">
+              <a href="{{ whatsapp_url }}" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+              <a href="https://www.messenger.com/" target="_blank" rel="noopener" id="club-messenger"><i class="ti ti-brand-messenger" aria-hidden="true"></i> Messenger</a>
+              <a href="{{ email_url }}"><i class="ti ti-mail" aria-hidden="true"></i> E-mail</a>
+            </div>
+            <label class="form-label-custom" for="club-invite-url">Lien d’invitation · valable 7 jours</label>
+            <div class="share-copy">
+              <input class="form-control-custom" id="club-invite-url" value="{{ invite_url }}" dir="ltr" readonly>
+              <button class="profile-edit-link" type="button" id="club-copy-invite"><i class="ti ti-copy" aria-hidden="true"></i> Copier le lien</button>
+            </div>
+            <p id="club-share-status" role="status" class="mb-0 mt-2"></p>
+          </div>
         </details>
       {% endif %}
 
@@ -154,32 +208,40 @@
           <a class="btn-dashboard" href="{% url 'clubs:profile_edit' %}?step=2">Modifier mes informations</a>
         </section>
       {% elif overview %}
-        <section class="form-card profile-section">
-          <h2>Informations du club</h2>
-          {% if club.logo_image %}
-            <img class="club-logo" src="{{ club.logo_image.url }}" alt="">
-          {% elif club.logo_url %}
-            <img class="club-logo" src="{{ club.logo_url }}" alt="">
-          {% endif %}
-          <dl>
-            <dt>Nom du club</dt><dd>{{ club.club_name }}</dd>
-            <dt>Championnat</dt><dd>{{ club.league|default:"—" }}</dd>
-            <dt>Pays</dt><dd>{{ club.country|default:"—" }}</dd>
+        <section class="form-card profile-section overview-card">
+          <header class="overview-heading"><i class="ti ti-building-stadium" aria-hidden="true"></i><h2>Informations du club</h2></header>
+          <div class="overview-identity">
+            <div class="overview-emblem">
+              {% if club.logo_image %}<img src="{{ club.logo_image.url }}" alt="">
+              {% elif club.logo_url %}<img src="{{ club.logo_url }}" alt="">
+              {% else %}<i class="ti ti-shield" aria-hidden="true"></i>{% endif %}
+            </div>
+            <h3>{{ club.club_name }}</h3>
+          </div>
+          <dl class="overview-data">
+            <div><dt>Championnat</dt><dd>{{ club.league|default:"—" }}</dd></div>
+            <div><dt>Pays</dt><dd>{% with flag=club.country|flag_url %}{% if flag %}<img src="{{ flag }}" alt="">{% endif %}{% endwith %}{{ club.country|default:"—" }}</dd></div>
           </dl>
-          {% if not profile.parent_club_id %}<a class="btn-dashboard" href="{% url 'clubs:profile_edit' %}">Modifier le club</a>{% endif %}
+          {% if not profile.parent_club_id %}<a class="profile-edit-link" href="{% url 'clubs:profile_edit' %}"><i class="ti ti-pencil" aria-hidden="true"></i> Modifier le club</a>{% endif %}
         </section>
 
-        <section class="form-card profile-section">
-          <h2>Informations du membre</h2>
-          {% if profile.member_photo %}<img class="member-photo" src="{{ profile.member_photo.url }}" alt="">{% endif %}
-          <dl>
-            <dt>Nom et prénom</dt><dd>{{ profile.member_last_name }} {{ profile.member_first_name }}</dd>
-            <dt>Fonction</dt><dd>{{ profile.function }}</dd>
-            {% if profile.member_email %}<dt>E-mail</dt><dd>{{ profile.member_email }}</dd>{% endif %}
-            {% if profile.member_phone %}<dt>Téléphone</dt><dd>{{ profile.member_phone }}</dd>{% endif %}
-            {% if profile.parent_club_id %}<dt>Identifiant de connexion</dt><dd>{{ request.user.username }}</dd>{% endif %}
-          </dl>
-          <a class="btn-dashboard" href="{% url 'clubs:profile_edit' %}?step=2">Modifier mes informations</a>
+        <section class="form-card profile-section overview-card">
+          <header class="overview-heading"><i class="ti ti-user-circle" aria-hidden="true"></i><h2>Informations du membre</h2></header>
+          <div class="overview-identity">
+            <div class="overview-emblem">
+              {% if profile.member_photo %}<img class="member-photo" src="{{ profile.member_photo.url }}" alt="">
+              {% else %}<i class="ti ti-user" aria-hidden="true"></i>{% endif %}
+            </div>
+            <div><h3>{{ profile.member_last_name }} {{ profile.member_first_name }}</h3><p>{{ profile.function }}</p></div>
+          </div>
+          {% if profile.member_email or profile.member_phone or profile.parent_club_id %}
+            <dl class="overview-data overview-contact">
+              {% if profile.member_email %}<div><dt>E-mail</dt><dd><a href="mailto:{{ profile.member_email }}">{{ profile.member_email }}</a></dd></div>{% endif %}
+              {% if profile.member_phone %}<div><dt>Téléphone</dt><dd><a href="tel:{{ profile.member_phone }}" dir="ltr">{{ profile.member_phone }}</a></dd></div>{% endif %}
+              {% if profile.parent_club_id %}<div><dt>Identifiant de connexion</dt><dd>{{ request.user.username }}</dd></div>{% endif %}
+            </dl>
+          {% endif %}
+          <a class="profile-edit-link" href="{% url 'clubs:profile_edit' %}?step=2"><i class="ti ti-pencil" aria-hidden="true"></i> Modifier mes informations</a>
         </section>
       {% else %}
       <div class="form-card">
