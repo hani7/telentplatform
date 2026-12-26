@@ -14,6 +14,14 @@ class ClubProfile(models.Model):
     logo_image = models.ImageField("Logo du club", upload_to="clubs/logos/", blank=True)
     league = models.CharField("Championnat", max_length=140, blank=True)
     country = models.CharField("Pays", max_length=140, blank=True)
+    parent_club = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, blank=True, related_name="members"
+    )
+    member_first_name = models.CharField("Prénom", max_length=150, blank=True)
+    member_last_name = models.CharField("Nom", max_length=150, blank=True)
+    member_email = models.EmailField("E-mail", blank=True)
+    member_phone = models.CharField("Téléphone", max_length=30, blank=True)
+    member_photo = models.ImageField("Photo de profil", upload_to="clubs/members/", blank=True)
     function = models.CharField(
         "Fonction",
         max_length=80,

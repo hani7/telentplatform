@@ -1,0 +1,52 @@
+from django.contrib.auth import get_user_model
+from django.core import signing
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from .models import ClubProfile
+from .views import INVITE_SALT
+
+
+@override_settings(SECURE_SSL_REDIRECT=False)
+class ClubMemberFlowTests(TestCase):
+    def test_profile_completion_and_invited_member(self):
+        users = get_user_model()
+        owner = users.objects.create_user(username="club-owner", role=users.Role.CLUB)
+        club = ClubProfile.objects.create(user=owner, club_name="FC Exemple", country="France")
+        self.client.force_login(owner)
+        overview = reverse("clubs:profile")
+        step = reverse("clubs:profile_edit") + "?step=2"
+        member_data = {
+            "member_first_name": "Camille",
+            "member_last_name": "Martin",
+            "function_choice": "other",
+        }
+        response = self.client.post(step, member_data)
+        self.assertContains(response, "Précisez votre fonction.")
+        response = self.client.post(step, {**member_data, "function_other": "Recruteur"})
+        self.assertRedirects(response, overview)
+        response = self.client.get(overview)
+        self.assertContains(response, "FC Exemple")
+        self.assertContains(response, "Recruteur")
+        invite_path = reverse("clubs:invite", args=[signing.dumps(club.pk, salt=INVITE_SALT)])
+        self.client.logout()
+
+        response = self.client.get(invite_path)
+        self.assertContains(response, 'name="password"')
+        self.assertNotContains(response, 'name="club_name"')
+        response = self.client.post(invite_path, {
+            "member_first_name": "Alex",
+            "member_last_name": "Durand",
+            "function_choice": "Directeur sportif",
+            "password": "member-example-pass-926!",
+        })
+        self.assertRedirects(response, overview)
+        member = ClubProfile.objects.get(parent_club=club)
+        self.assertEqual(member.club_name, club.club_name)
+        self.assertEqual(member.country, "France")
+        self.assertTrue(member.user.check_password("member-example-pass-926!"))
+        self.assertEqual(int(self.client.session["_auth_user_id"]), member.user_id)
+
+    def test_invalid_link_is_rejected(self):
+        response = self.client.get(reverse("clubs:invite", args=["invalid"]))
+        self.assertEqual(response.status_code, 400)

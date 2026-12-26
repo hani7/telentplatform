@@ -1,4 +1,10 @@
+from urllib.parse import urlencode
+from uuid import uuid4
+
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.core import signing
+from django.db import transaction
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.views.decorators.cache import cache_page
@@ -12,7 +18,10 @@ from coaches.models import CoachProfile
 from offers.models import Offer
 from search.utils import split_by_visibility, get_viewer_context
 from .models import ClubProfile
-from .forms import ClubFunctionForm, ClubProfileForm
+from .forms import ClubFunctionForm, ClubInviteForm, ClubProfileForm
+
+INVITE_SALT = "clubs.member-invitation"
+INVITE_MAX_AGE = 7 * 24 * 60 * 60
 
 # Minimum columns for list rendering
 _PLAYER_LIST_FIELDS = (
@@ -36,12 +45,16 @@ _COACH_LIST_FIELDS = (
 @login_required
 def club_profile_edit(request):
     """Club profile completion / edit page."""
+    if request.user.role != User.Role.CLUB:
+        return redirect("home")
     profile, _ = ClubProfile.objects.get_or_create(
         user=request.user,
         defaults={"club_name": request.user.first_name or ""},
     )
 
     function_step = request.GET.get("step") == "2"
+    if profile.parent_club_id and not function_step:
+        return redirect(reverse("clubs:profile_edit") + "?step=2")
     form_class = ClubFunctionForm if function_step else ClubProfileForm
 
     if request.method == "POST":
@@ -51,7 +64,7 @@ def club_profile_edit(request):
             if not function_step:
                 return redirect(reverse("clubs:profile_edit") + "?step=2")
             messages.success(request, "Profil club mis à jour ✅")
-            return redirect("clubs:profile_edit")
+            return redirect("clubs:profile")
     else:
         form = form_class(instance=profile)
 
@@ -60,6 +73,59 @@ def club_profile_edit(request):
         "profile": profile,
         "function_step": function_step,
         "country_codes": COUNTRY_TO_ISO,
+    })
+
+
+@login_required
+def club_profile(request):
+    if request.user.role != User.Role.CLUB:
+        return redirect("home")
+    profile = ClubProfile.objects.filter(user=request.user).first()
+    if not profile or not profile.member_first_name or not profile.member_last_name:
+        return redirect("clubs:profile_edit")
+
+    club = profile.parent_club or profile
+    token = signing.dumps(club.pk, salt=INVITE_SALT)
+    invite_url = request.build_absolute_uri(reverse("clubs:invite", args=[token]))
+    invite_text = f"Rejoins {club.club_name} sur FOOTOP : {invite_url}"
+    return render(request, "clubs/profile_edit.html", {
+        "profile": profile,
+        "club": club,
+        "overview": True,
+        "invite_url": invite_url,
+        "whatsapp_url": "https://wa.me/?" + urlencode({"text": invite_text}),
+        "email_url": "mailto:?" + urlencode({
+            "subject": "Invitation FOOTOP", "body": invite_text,
+        }).replace("+", "%20"),
+    })
+
+
+def club_invite(request, token):
+    try:
+        club_id = signing.loads(token, salt=INVITE_SALT, max_age=INVITE_MAX_AGE)
+    except signing.BadSignature:
+        return render(request, "clubs/profile_edit.html", {"invalid_invite": True}, status=400)
+    club = get_object_or_404(ClubProfile, pk=club_id, user__role=User.Role.CLUB)
+    form = ClubInviteForm(request.POST, request.FILES) if request.method == "POST" else ClubInviteForm()
+    if request.method == "POST" and form.is_valid():
+        with transaction.atomic():
+            member = form.save(commit=False)
+            user = User.objects.create_user(
+                username=f"club-{uuid4().hex[:16]}",
+                password=form.cleaned_data["password"],
+                first_name=member.member_first_name,
+                last_name=member.member_last_name,
+                role=User.Role.CLUB,
+            )
+            member.user = user
+            member.parent_club = club
+            for field in ("club_name", "country", "league", "logo_url", "logo_image"):
+                setattr(member, field, getattr(club, field))
+            member.save()
+        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        return redirect("clubs:profile")
+    return render(request, "clubs/profile_edit.html", {
+        "form": form, "club": club, "function_step": True, "invite": True,
     })
 
 

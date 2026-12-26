@@ -146,7 +146,7 @@
 
     <div class="dash-topbar">
       <h1 class="page-title"><i class="ti ti-building-stadium" style="color:#f1b10f;"></i> Tableau de bord</h1>
-      <a href="{% url 'clubs:profile_edit' %}" class="btn-profile">
+      <a href="{% url 'clubs:profile' %}" class="btn-profile">
         <i class="ti ti-user-circle"></i> Profil
       </a>
     </div>
@@ -296,7 +296,7 @@
   <div class="footer-outer">
     <nav class="footer-pill">
       <a href="/clubs/dashboard/" class="footer-pill-item is-active"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
-      <a href="/clubs/me/" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
+      <a href="{% url 'clubs:profile' %}" class="footer-pill-item"><i class="ti ti-user-circle"></i><span>Profil</span></a>
       <a href="/offers/suggestions/" class="footer-pill-item"><i class="ti ti-clipboard-list"></i><span>Offres</span></a>
       <a href="/accounts/logout/" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
     </nav>

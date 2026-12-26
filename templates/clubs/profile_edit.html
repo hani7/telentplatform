@@ -55,6 +55,14 @@
     .form-control-custom:focus { outline: none; border-color: #f1b10f; background: rgba(255,255,255,0.13); }
     .club-logo { display: block; width: 110px; height: 110px; object-fit: contain; margin: 0 auto 16px; }
     .club-logo[hidden], .country-flag[hidden] { display: none; }
+    .profile-section { margin-bottom: 14px; color: #fff; }
+    .profile-section h2 { color: #fff; font-size: 1.1rem; }
+    .profile-section dt { color: rgba(255,255,255,.72); }
+    .profile-section dd { overflow-wrap: anywhere; }
+    .member-photo { display: block; width: 88px; height: 88px; object-fit: cover; border-radius: 50%; margin: 0 auto 14px; }
+    .share-panel { margin-bottom: 14px; }
+    .share-panel summary { cursor: pointer; text-align: center; }
+    .share-panel a { color: #ffc928; }
     .country-input { position: relative; }
     .country-flag { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 24px; pointer-events: none; }
     .country-flag:not([hidden]) + input { padding-left: 48px; }
@@ -102,7 +110,8 @@
           <img src="{% static 'img/core-img/footop-logo-asset1-v2.png' %}" alt="FOOTOP">
         </div>
         <h1><i class="ti ti-building-stadium" style="color:#f1b10f;"></i> Profil Club</h1>
-        <p>Complétez votre profil pour commencer</p>
+        {% if invite %}<p>Rejoignez {{ club.club_name }}</p>
+        {% elif not overview and not invalid_invite %}<p>Complétez votre profil pour commencer</p>{% endif %}
       </div>
 
       {% for msg in messages %}
@@ -113,6 +122,50 @@
         {% endif %}
       {% endfor %}
 
+      {% if invalid_invite %}
+        <div class="form-card profile-section">Ce lien d’invitation est invalide ou expiré.</div>
+      {% elif overview %}
+        <details class="form-card profile-section share-panel">
+          <summary class="btn-save"><i class="ti ti-share"></i> Partager une invitation</summary>
+          <p class="mt-3 mb-2">
+            <a href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>
+            · <a href="https://www.messenger.com/" target="_blank" rel="noopener" id="club-messenger">Messenger</a>
+            · <a href="{{ email_url }}">E-mail</a>
+          </p>
+          <label class="form-label-custom" for="club-invite-url">Lien d’invitation · valable 7 jours</label>
+          <input class="form-control-custom" id="club-invite-url" value="{{ invite_url }}" readonly>
+          <button class="btn-save" type="button" id="club-copy-invite">Copier le lien</button>
+          <p id="club-share-status" role="status" class="mb-0 mt-2"></p>
+        </details>
+
+        <section class="form-card profile-section">
+          <h2>Informations du club</h2>
+          {% if club.logo_image %}
+            <img class="club-logo" src="{{ club.logo_image.url }}" alt="">
+          {% elif club.logo_url %}
+            <img class="club-logo" src="{{ club.logo_url }}" alt="">
+          {% endif %}
+          <dl>
+            <dt>Nom du club</dt><dd>{{ club.club_name }}</dd>
+            <dt>Championnat</dt><dd>{{ club.league|default:"—" }}</dd>
+            <dt>Pays</dt><dd>{{ club.country|default:"—" }}</dd>
+          </dl>
+          {% if not profile.parent_club_id %}<a class="btn-dashboard" href="{% url 'clubs:profile_edit' %}">Modifier le club</a>{% endif %}
+        </section>
+
+        <section class="form-card profile-section">
+          <h2>Informations du membre</h2>
+          {% if profile.member_photo %}<img class="member-photo" src="{{ profile.member_photo.url }}" alt="">{% endif %}
+          <dl>
+            <dt>Nom et prénom</dt><dd>{{ profile.member_last_name }} {{ profile.member_first_name }}</dd>
+            <dt>Fonction</dt><dd>{{ profile.function }}</dd>
+            {% if profile.member_email %}<dt>E-mail</dt><dd>{{ profile.member_email }}</dd>{% endif %}
+            {% if profile.member_phone %}<dt>Téléphone</dt><dd>{{ profile.member_phone }}</dd>{% endif %}
+            {% if profile.parent_club_id %}<dt>Identifiant de connexion</dt><dd>{{ request.user.username }}</dd>{% endif %}
+          </dl>
+          <a class="btn-dashboard" href="{% url 'clubs:profile_edit' %}?step=2">Modifier mes informations</a>
+        </section>
+      {% else %}
       <div class="form-card">
         <form method="post" enctype="multipart/form-data" id="club-profile-form"
               data-search-url="{% url 'players:api_clubs_search' %}"
@@ -128,7 +181,7 @@
 
           <div class="row g-3">
             {% for field in form.visible_fields %}
-              <div class="col-12"{% if field.name == 'logo_image' %} id="club-logo-upload"{% if form.logo_url.value and not field.errors %} hidden{% endif %}{% endif %}>
+              <div class="col-12"{% if field.name == 'function_other' %} id="club-function-other"{% elif field.name == 'logo_image' %} id="club-logo-upload"{% if form.logo_url.value and not field.errors %} hidden{% endif %}{% endif %}>
                 <label class="form-label-custom" for="{{ field.id_for_label }}">{{ field.label }}</label>
                 {% if field.name == 'country' %}
                   <div class="country-input">
@@ -149,30 +202,34 @@
           </div>
 
           <button type="submit" class="btn-save">
-            {% if function_step %}<i class="ti ti-device-floppy"></i> Enregistrer
+            {% if invite %}Créer mon profil
+            {% elif function_step %}<i class="ti ti-device-floppy"></i> Enregistrer
             {% else %}Suivant <i class="ti ti-arrow-right"></i>{% endif %}
           </button>
         </form>
 
-        {% if function_step %}
+        {% if function_step and not invite and not profile.parent_club_id %}
           <a href="{% url 'clubs:profile_edit' %}" class="btn-dashboard">← Retour aux informations du club</a>
         {% endif %}
       </div>
+      {% endif %}
 
     </div>
   </div>
 
-  <div class="footer-outer">
+  {% if not invite and not invalid_invite %}<div class="footer-outer">
     <nav class="footer-pill">
       <a href="/clubs/dashboard/" class="footer-pill-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
-      <a href="/clubs/me/" class="footer-pill-item is-active"><i class="ti ti-user-circle"></i><span>Profil</span></a>
+      <a href="{% url 'clubs:profile' %}" class="footer-pill-item is-active"><i class="ti ti-user-circle"></i><span>Profil</span></a>
       <a href="/offers/suggestions/" class="footer-pill-item"><i class="ti ti-clipboard-list"></i><span>Offres</span></a>
       <a href="/accounts/logout/" class="footer-pill-item"><i class="ti ti-logout"></i><span>Déconnexion</span></a>
     </nav>
-  </div>
+  </div>{% endif %}
 
   <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-  {% if not function_step %}
+  {% if overview or function_step %}
+    <script src="{% static 'js/club_member.js' %}" defer></script>
+  {% elif not invalid_invite %}
     {{ country_codes|json_script:"club-country-codes" }}
     <script src="{% static 'js/club_profile.js' %}?v=3" defer></script>
   {% endif %}
