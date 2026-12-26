@@ -48,7 +48,7 @@ class RegistrationTests(TestCase):
             self.assertContains(response, f'data-role="{role}"')
             if role == User.Role.CLUB:
                 self.assertEqual(list(response.context["form"].fields), [
-                    "email", "username", "first_name", "password1",
+                    "email", "username", "first_name", "password1", "password2",
                 ])
                 self.assertContains(response, "Nom du club")
                 self.assertNotContains(response, 'name="terms"')
@@ -57,14 +57,23 @@ class RegistrationTests(TestCase):
                 self.assertContains(response, 'name="terms"')
 
     @patch("accounts.views._send_otp_email")
-    def test_club_registration_accepts_only_four_fields(self, send_email):
+    def test_club_registration_requires_matching_password_confirmation(self, send_email):
         password = "football-strong-2026"
-        response = self.client.post(reverse("accounts:register_club"), {
+        url = reverse("accounts:register_club")
+        data = {
             "email": "club@example.com",
             "username": "newclub",
             "first_name": "New Club",
             "password1": password,
-        })
+        }
+        for confirmation in ("", "different-password"):
+            with self.subTest(confirmation=confirmation):
+                response = self.client.post(url, {**data, "password2": confirmation})
+                self.assertContains(response, 'id="id_password2_error"')
+                self.assertFalse(User.objects.filter(username="newclub").exists())
+        send_email.assert_not_called()
+
+        response = self.client.post(url, {**data, "password2": password})
         self.assertRedirects(response, reverse("accounts:verify_otp"), fetch_redirect_response=False)
         user = User.objects.get(username="newclub", role=User.Role.CLUB)
         self.assertTrue(user.check_password(password))

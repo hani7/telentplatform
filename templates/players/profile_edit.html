@@ -756,11 +756,17 @@
   }
 
   function updateValidationUI() {
+    const skipRequired = [
+      'desired_salary',
+      'player_value',
+      'currency'
+    ];
+
     document.querySelectorAll('.fc input:not([type=hidden]):not([type=file]), .fc select, .fc textarea').forEach(el => {
       if (el.type === 'checkbox') {
         el.required = el.id === 'consent_checkbox' && cur === 4;
       } else {
-        el.required = (el.offsetParent !== null);
+        el.required = el.offsetParent !== null && !skipRequired.includes(el.name);
       }
       
       const wrap = el.closest('.input-wrap');

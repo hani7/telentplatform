@@ -96,7 +96,7 @@ class BaseRegisterForm(forms.ModelForm):
 class ClubRegisterForm(BaseRegisterForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for name in ("last_name", "phone", "password2", "terms"):
+        for name in ("last_name", "phone", "terms"):
             self.fields.pop(name)
         club_name = self.fields["first_name"]
         club_name.label = "Nom du club"
