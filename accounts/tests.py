@@ -110,7 +110,7 @@ class RegistrationTests(TestCase):
         mail_kwargs = send_mail.call_args.kwargs
         self.assertIn("html_message", mail_kwargs)
         self.assertIn("123456", mail_kwargs["html_message"])
-        self.assertIn("footop-logo-asset1.png", mail_kwargs["html_message"])
+        self.assertIn("footop-logo-asset1-v2.png", mail_kwargs["html_message"])
 
     @patch("accounts.views._send_otp_email", side_effect=EmailDeliveryError("SMTP unavailable"))
     def test_resend_reports_delivery_failure_instead_of_false_success(self, send_email):
