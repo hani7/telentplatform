@@ -183,7 +183,7 @@
         // Update trigger display
         if (currentTriggerEl) {
           const valEl = currentTriggerEl.querySelector('.sd-val');
-          if (valEl) { valEl.textContent = opt.text; valEl.classList.remove('placeholder'); }
+          if (valEl) { valEl.textContent = triggerText(currentSelect, opt); valEl.classList.remove('placeholder'); }
         }
         closeOverlay();
       });
@@ -199,6 +199,12 @@
   }
 
   /* ── Convert LARGE select → popup trigger ── */
+  function triggerText(select, option) {
+    return select.hasAttribute('data-sd-short-value') && option.value.startsWith('+')
+      ? option.value
+      : option.text;
+  }
+
   function convertLarge(select) {
     if (select.dataset.sdDone) return;
     select.dataset.sdDone = '1';
@@ -216,11 +222,13 @@
     trigger.setAttribute('role', 'button');
     trigger.setAttribute('tabindex', '0');
     trigger.innerHTML = `
-      <span class="sd-val ${hasVal ? '' : 'placeholder'}">${hasVal ? selOpt.text : 'Sélectionnez'}</span>
+      <span class="sd-val ${hasVal ? '' : 'placeholder'}"></span>
       ${inWrap ? '' : '<span class="sd-arrow">▼</span>'}`;
+    trigger.querySelector('.sd-val').textContent = hasVal ? triggerText(select, selOpt) : 'Sélectionnez';
 
-    const label = select.closest('.col-6, .col-5, .col-4, .col-3, .col-12, .fsi, .fc')
+    const label = select.getAttribute('aria-label') || select.closest('.col-6, .col-5, .col-4, .col-3, .col-12, .fsi, .fc')
                         ?.querySelector('.fl, label')?.textContent?.trim() || '';
+    if (label) trigger.setAttribute('aria-label', label);
 
     trigger.addEventListener('click', () => openOverlay(select, trigger, label));
     trigger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openOverlay(select, trigger, label); });
@@ -229,7 +237,7 @@
     select.addEventListener('change', () => {
       const cur = select.options[select.selectedIndex];
       const valEl = trigger.querySelector('.sd-val');
-      if (cur && cur.value) { valEl.textContent = cur.text; valEl.classList.remove('placeholder'); }
+      if (cur && cur.value) { valEl.textContent = triggerText(select, cur); valEl.classList.remove('placeholder'); }
       else { valEl.textContent = 'Sélectionnez'; valEl.classList.add('placeholder'); }
     });
 

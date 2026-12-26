@@ -20,6 +20,8 @@ class ClubMemberFlowTests(TestCase):
             "member_first_name": "Camille",
             "member_last_name": "Martin",
             "function_choice": "other",
+            "phone_code": "+213",
+            "member_phone": "0783773657",
         }
         response = self.client.post(step, member_data)
         self.assertContains(response, "Précisez votre fonction.")
@@ -28,6 +30,10 @@ class ClubMemberFlowTests(TestCase):
         response = self.client.get(overview)
         self.assertContains(response, "FC Exemple")
         self.assertContains(response, "Recruteur")
+        self.assertContains(response, "+213783773657")
+        response = self.client.get(step)
+        self.assertEqual(response.context["form"]["phone_code"].value(), "+213")
+        self.assertEqual(response.context["form"]["member_phone"].value(), "783773657")
         invite_path = reverse("clubs:invite", args=[signing.dumps(club.pk, salt=INVITE_SALT)])
         self.client.logout()
 

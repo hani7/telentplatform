@@ -1,4 +1,6 @@
 (() => {
+  const form = document.getElementById('club-profile-form');
+  if (form) window.initSearchableDropdowns(form);
   const choice = document.getElementById('id_function_choice');
   const other = document.getElementById('club-function-other');
   if (choice && other) {

@@ -66,6 +66,8 @@
     .country-input { position: relative; }
     .country-flag { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 24px; pointer-events: none; }
     .country-flag:not([hidden]) + input { padding-left: 48px; }
+    .member-phone { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 8px; }
+    .member-phone .sd-wrap, #club-profile-form .sd-wrap { margin-bottom: 0; }
     .club-results { display: grid; gap: 4px; margin-top: 6px; }
     .club-results button { text-align: start; }
     .club-results img { width: 24px; height: 24px; object-fit: contain; margin-inline-end: 8px; }
@@ -181,6 +183,7 @@
 
           <div class="row g-3">
             {% for field in form.visible_fields %}
+              {% if field.name != 'phone_code' %}
               <div class="col-12"{% if field.name == 'function_other' %} id="club-function-other"{% elif field.name == 'logo_image' %} id="club-logo-upload"{% if form.logo_url.value and not field.errors %} hidden{% endif %}{% endif %}>
                 <label class="form-label-custom" for="{{ field.id_for_label }}">{{ field.label }}</label>
                 {% if field.name == 'country' %}
@@ -188,6 +191,12 @@
                     <img id="club-country-flag" class="country-flag" alt="" hidden>
                     {{ field }}
                   </div>
+                {% elif field.name == 'member_phone' %}
+                  <div class="member-phone">
+                    <div>{{ form.phone_code }}</div>
+                    {{ field }}
+                  </div>
+                  {{ form.phone_code.errors }}
                 {% else %}
                   {{ field }}
                 {% endif %}
@@ -198,6 +207,7 @@
                   <div id="club-search-results" class="club-results"></div>
                 {% endif %}
               </div>
+              {% endif %}
             {% endfor %}
           </div>
 
@@ -228,7 +238,8 @@
 
   <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
   {% if overview or function_step %}
-    <script src="{% static 'js/club_member.js' %}" defer></script>
+    <script src="{% static 'js/searchable-dropdown.js' %}?v=3" defer></script>
+    <script src="{% static 'js/club_member.js' %}?v=2" defer></script>
   {% elif not invalid_invite %}
     {{ country_codes|json_script:"club-country-codes" }}
     <script src="{% static 'js/club_profile.js' %}?v=3" defer></script>
