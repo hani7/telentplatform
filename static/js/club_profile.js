@@ -1,13 +1,21 @@
 (() => {
   const form = document.getElementById('club-profile-form');
-  const {club_name: name, logo_url: logo, league, country} = form.elements;
+  const {club_name: name, logo_url: logo, logo_image: upload, league, country} = form.elements;
   const preview = document.getElementById('club-logo-preview');
+  const uploadField = document.getElementById('club-logo-upload');
   const flag = document.getElementById('club-country-flag');
   const countryCodes = JSON.parse(document.getElementById('club-country-codes').textContent);
   const results = document.getElementById('club-search-results');
   const status = document.getElementById('club-search-status');
   let timer;
   let revision = 0;
+  let previewUrl;
+
+  function showClubLogo(url) {
+    preview.hidden = !url;
+    if (url) preview.src = url;
+    else preview.removeAttribute('src');
+  }
 
   function setImage(image, url) {
     if (!/^https?:\/\//i.test(url || '')) {
@@ -41,7 +49,9 @@
     updateFlag();
     logo.value = club.logo || '';
     league.value = club.division || '';
-    setImage(preview, logo.value);
+    upload.value = '';
+    uploadField.hidden = Boolean(logo.value);
+    showClubLogo(logo.value);
     if (league.value || !club.id) return;
 
     status.textContent = 'Recherche du championnat…';
@@ -60,6 +70,9 @@
     clearTimeout(timer);
     results.replaceChildren();
     status.textContent = '';
+    logo.value = '';
+    uploadField.hidden = false;
+    if (!upload.files.length) showClubLogo('');
     const query = name.value.trim();
     if (query.length < 3) return;
 
@@ -87,8 +100,14 @@
   });
 
   preview.addEventListener('error', () => { preview.hidden = true; });
+  upload.addEventListener('change', () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    const file = upload.files[0];
+    previewUrl = file ? URL.createObjectURL(file) : '';
+    showClubLogo(previewUrl);
+  });
   flag.addEventListener('error', () => { flag.hidden = true; });
   country.addEventListener('input', updateFlag);
   updateFlag();
-  setImage(preview, logo.value);
+  showClubLogo(logo.value || preview.dataset.uploadedLogo);
 })();

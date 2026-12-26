@@ -45,7 +45,7 @@ def club_profile_edit(request):
     form_class = ClubFunctionForm if function_step else ClubProfileForm
 
     if request.method == "POST":
-        form = form_class(request.POST, instance=profile)
+        form = form_class(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             form.save()
             if not function_step:

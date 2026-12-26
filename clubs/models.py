@@ -11,6 +11,7 @@ class ClubProfile(models.Model):
 
     club_name = models.CharField("Nom du club", max_length=140)
     logo_url = models.URLField("URL du logo", max_length=500, blank=True)
+    logo_image = models.ImageField("Logo du club", upload_to="clubs/logos/", blank=True)
     league = models.CharField("Championnat", max_length=140, blank=True)
     country = models.CharField("Pays", max_length=140, blank=True)
     function = models.CharField(
