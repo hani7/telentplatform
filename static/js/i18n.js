@@ -376,6 +376,21 @@
     "Licence non renseignée": { en: "License not provided", ar: "الرخصة غير محددة" },
     "Agence non renseignée": { en: "Agency not provided", ar: "الوكالة غير محددة" },
     "Fonction": { en: "Role / Function", ar: "الصفة / الوظيفة" },
+    "Directeur sportif": { en: "Sporting Director", ar: "المدير الرياضي" },
+    "Directeur technique": { en: "Technical Director", ar: "المدير الفني" },
+    "Recruteur": { en: "Scout", ar: "كشاف المواهب" },
+    "Précisez votre fonction": { en: "Specify your role", ar: "حدد وظيفتك" },
+    "Précisez votre fonction.": { en: "Please specify your role.", ar: "يرجى تحديد وظيفتك." },
+    "E-mail": { en: "Email", ar: "البريد الإلكتروني" },
+    "Créer mon profil": { en: "Create my profile", ar: "أنشئ ملفي الشخصي" },
+    "← Retour aux informations du club": { en: "← Back to club information", ar: "العودة إلى معلومات النادي" },
+    "Indicatif pays": { en: "Country calling code", ar: "رمز الاتصال الدولي" },
+    "Indicatif": { en: "Code", ar: "الرمز" },
+    "Sélectionner": { en: "Select", ar: "اختر" },
+    "Sélectionnez": { en: "Select", ar: "اختر" },
+    "Rechercher…": { en: "Search…", ar: "بحث…" },
+    "Aucun résultat": { en: "No results", ar: "لا توجد نتائج" },
+    "Fermer": { en: "Close", ar: "إغلاق" },
 
     // Actions, Buttons, Tabs, Filters, Offers & Search
     "Enregistrer": { en: "Save", ar: "حفظ" },
@@ -795,6 +810,11 @@
   });
 
   window.FOOTOP_I18N = {
+    sourceText: function (element) {
+      return Array.from(element.childNodes, function (node) {
+        return origTextMap.get(node) ?? node.textContent;
+      }).join("").trim();
+    },
     t: function (key) {
       const lang = detectLanguage();
       const dict = TRANSLATIONS[lang] || TRANSLATIONS["fr"];

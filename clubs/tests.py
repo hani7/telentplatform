@@ -43,13 +43,14 @@ class ClubMemberFlowTests(TestCase):
         response = self.client.post(invite_path, {
             "member_first_name": "Alex",
             "member_last_name": "Durand",
-            "function_choice": "Directeur sportif",
+            "function_choice": "Recruteur",
             "password": "member-example-pass-926!",
         })
         self.assertRedirects(response, overview)
         member = ClubProfile.objects.get(parent_club=club)
         self.assertEqual(member.club_name, club.club_name)
         self.assertEqual(member.country, "France")
+        self.assertEqual(member.function, "Recruteur")
         self.assertTrue(member.user.check_password("member-example-pass-926!"))
         self.assertEqual(int(self.client.session["_auth_user_id"]), member.user_id)
 

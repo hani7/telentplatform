@@ -129,7 +129,7 @@
       <div class="sd-sheet">
         <div class="sd-sheet-head">
           <span class="sd-sheet-title">Sélectionner</span>
-          <button class="sd-close-btn" type="button">✕</button>
+          <button class="sd-close-btn" type="button" aria-label="Fermer">✕</button>
         </div>
         <div class="sd-search-wrap">
           <input class="sd-search" type="text" placeholder="Rechercher…" autocomplete="off">
@@ -168,15 +168,18 @@
   function renderList(filter) {
     if (!currentSelect) return;
     listEl.innerHTML = '';
-    const q = filter.toLowerCase();
+    const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const q = normalize(filter);
     let count = 0;
     for (let i = 0; i < currentSelect.options.length; i++) {
       const opt = currentSelect.options[i];
       if (!opt.value) continue;                          // skip blank
-      if (q && !opt.text.toLowerCase().includes(q)) continue;
+      const label = sourceText(opt);
+      const translated = window.FOOTOP_I18N?.t(label) || label;
+      if (q && ![label, translated].some(text => normalize(text).includes(q))) continue;
       const div = document.createElement('div');
       div.className = 'sd-opt' + (currentSelect.value === opt.value ? ' selected' : '');
-      div.textContent = opt.text;
+      div.textContent = label;
       div.addEventListener('click', () => {
         currentSelect.value = opt.value;
         currentSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -199,10 +202,14 @@
   }
 
   /* ── Convert LARGE select → popup trigger ── */
+  function sourceText(element) {
+    return window.FOOTOP_I18N?.sourceText(element) ?? element.textContent.trim();
+  }
+
   function triggerText(select, option) {
     return select.hasAttribute('data-sd-short-value') && option.value.startsWith('+')
       ? option.value
-      : option.text;
+      : sourceText(option);
   }
 
   function convertLarge(select) {
@@ -226,8 +233,9 @@
       ${inWrap ? '' : '<span class="sd-arrow">▼</span>'}`;
     trigger.querySelector('.sd-val').textContent = hasVal ? triggerText(select, selOpt) : 'Sélectionnez';
 
-    const label = select.getAttribute('aria-label') || select.closest('.col-6, .col-5, .col-4, .col-3, .col-12, .fsi, .fc')
-                        ?.querySelector('.fl, label')?.textContent?.trim() || '';
+    const labelElement = select.closest('.col-6, .col-5, .col-4, .col-3, .col-12, .fsi, .fc')
+                               ?.querySelector('.fl, label');
+    const label = select.getAttribute('aria-label') || (labelElement ? sourceText(labelElement) : '');
     if (label) trigger.setAttribute('aria-label', label);
 
     trigger.addEventListener('click', () => openOverlay(select, trigger, label));

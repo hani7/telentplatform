@@ -56,6 +56,7 @@ class ClubFunctionForm(forms.ModelForm):
         ("Directeur sportif", "Directeur sportif"),
         ("Directeur technique", "Directeur technique"),
         ("Entraîneur", "Entraîneur"),
+        ("Recruteur", "Recruteur"),
         ("other", "Autre"),
     )
     function_choice = forms.ChoiceField(label="Fonction", choices=(("", "Sélectionner"),) + FUNCTIONS)

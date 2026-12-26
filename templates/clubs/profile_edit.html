@@ -238,12 +238,12 @@
 
   <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
   {% if overview or function_step %}
-    <script src="{% static 'js/searchable-dropdown.js' %}?v=3" defer></script>
+    <script src="{% static 'js/searchable-dropdown.js' %}?v=4" defer></script>
     <script src="{% static 'js/club_member.js' %}?v=2" defer></script>
   {% elif not invalid_invite %}
     {{ country_codes|json_script:"club-country-codes" }}
     <script src="{% static 'js/club_profile.js' %}?v=3" defer></script>
   {% endif %}
-  <script src="{% static 'js/i18n.js' %}?v=10"></script>
+  <script src="{% static 'js/i18n.js' %}?v=11"></script>
 </body>
 </html>
