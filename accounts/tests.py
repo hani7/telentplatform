@@ -1,4 +1,5 @@
 from unittest.mock import patch
+from django.core import mail
 
 from django.test import TestCase, override_settings
 from django.template.loader import render_to_string
@@ -36,6 +37,21 @@ class RegistrationTests(TestCase):
             "terms": "on",
         }
         return {**data, **changes}
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_password_reset_email_contains_styled_and_plain_versions(self):
+        user = User.objects.create_user(
+            username="reset-test", email="reset@example.com", password="football-strong-2026"
+        )
+        response = self.client.post(reverse("accounts:password_reset"), {"email": user.email})
+        self.assertRedirects(response, reverse("accounts:password_reset_done"))
+        self.assertEqual(len(mail.outbox), 1)
+        message = mail.outbox[0]
+        reset_link = next(line for line in message.body.splitlines() if "/accounts/reset/" in line)
+        html, content_type = message.alternatives[0]
+        self.assertEqual(content_type, "text/html")
+        self.assertIn(f'href="{reset_link}"', html)
+        self.assertIn("footop-logo-asset1-v2.png", html)
 
     def test_role_selection_routes_and_forms(self):
         response = self.client.get(reverse("accounts:register_role"))
