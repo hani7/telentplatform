@@ -3,14 +3,16 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_cookie
+from django.urls import reverse
 
 from accounts.models import User
 from players.models import PlayerProfile
+from players.countries import COUNTRY_TO_ISO
 from coaches.models import CoachProfile
 from offers.models import Offer
 from search.utils import split_by_visibility, get_viewer_context
 from .models import ClubProfile
-from .forms import ClubProfileForm
+from .forms import ClubFunctionForm, ClubProfileForm
 
 # Minimum columns for list rendering
 _PLAYER_LIST_FIELDS = (
@@ -39,16 +41,26 @@ def club_profile_edit(request):
         defaults={"club_name": request.user.first_name or ""},
     )
 
+    function_step = request.GET.get("step") == "2"
+    form_class = ClubFunctionForm if function_step else ClubProfileForm
+
     if request.method == "POST":
-        form = ClubProfileForm(request.POST, instance=profile)
+        form = form_class(request.POST, instance=profile)
         if form.is_valid():
             form.save()
+            if not function_step:
+                return redirect(reverse("clubs:profile_edit") + "?step=2")
             messages.success(request, "Profil club mis à jour ✅")
             return redirect("clubs:profile_edit")
     else:
-        form = ClubProfileForm(instance=profile)
+        form = form_class(instance=profile)
 
-    return render(request, "clubs/profile_edit.html", {"form": form, "profile": profile})
+    return render(request, "clubs/profile_edit.html", {
+        "form": form,
+        "profile": profile,
+        "function_step": function_step,
+        "country_codes": COUNTRY_TO_ISO,
+    })
 
 
 @login_required

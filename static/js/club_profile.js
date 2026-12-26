@@ -2,6 +2,8 @@
   const form = document.getElementById('club-profile-form');
   const {club_name: name, logo_url: logo, league, country} = form.elements;
   const preview = document.getElementById('club-logo-preview');
+  const flag = document.getElementById('club-country-flag');
+  const countryCodes = JSON.parse(document.getElementById('club-country-codes').textContent);
   const results = document.getElementById('club-search-results');
   const status = document.getElementById('club-search-status');
   let timer;
@@ -23,12 +25,20 @@
     return response.json();
   }
 
+  function updateFlag() {
+    const key = country.value.trim().toLowerCase().replace(/-/g, ' ');
+    const normalized = key.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const code = countryCodes[key] || countryCodes[normalized] || key;
+    setImage(flag, /^[a-z]{2}$/.test(code) ? `https://flagcdn.com/w40/${code}.png` : '');
+  }
+
   async function selectClub(club) {
     const selection = ++revision;
     results.replaceChildren();
     status.textContent = '';
     name.value = club.name;
     country.value = club.country || '';
+    updateFlag();
     logo.value = club.logo || '';
     league.value = club.division || '';
     setImage(preview, logo.value);
@@ -77,6 +87,8 @@
   });
 
   preview.addEventListener('error', () => { preview.hidden = true; });
-  logo.addEventListener('input', () => setImage(preview, logo.value));
+  flag.addEventListener('error', () => { flag.hidden = true; });
+  country.addEventListener('input', updateFlag);
+  updateFlag();
   setImage(preview, logo.value);
 })();

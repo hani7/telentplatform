@@ -33,7 +33,7 @@
 
     .page-header { text-align: center; margin-bottom: 1.8rem; }
     .page-header .logo-wrap { display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
-    .page-header .logo-wrap img { height: 36px; width: auto; }
+    .page-header .logo-wrap img { width: min(174px, 65%); height: auto; }
     .page-header h1 { color: #fff; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.3rem; }
     .page-header p { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin: 0; }
 
@@ -53,7 +53,11 @@
     }
     .form-control-custom::placeholder { color: rgba(255,255,255,0.4); }
     .form-control-custom:focus { outline: none; border-color: #f1b10f; background: rgba(255,255,255,0.13); }
-    .club-logo { width: 52px; height: 52px; object-fit: contain; margin-bottom: 8px; }
+    .club-logo { display: block; width: 110px; height: 110px; object-fit: contain; margin: 0 auto 16px; }
+    .club-logo[hidden], .country-flag[hidden] { display: none; }
+    .country-input { position: relative; }
+    .country-flag { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 24px; pointer-events: none; }
+    .country-flag:not([hidden]) + input { padding-left: 48px; }
     .club-results { display: grid; gap: 4px; margin-top: 6px; }
     .club-results button { text-align: start; }
     .club-results img { width: 24px; height: 24px; object-fit: contain; margin-inline-end: 8px; }
@@ -115,15 +119,24 @@
               data-league-url="{% url 'players:api_clubs_division' %}">
           {% csrf_token %}
           {{ form.non_field_errors }}
+          {% if not function_step %}
+            <img id="club-logo-preview" class="club-logo" alt="Logo du club" hidden>
+            {{ form.logo_url }}
+            {{ form.logo_url.errors }}
+          {% endif %}
 
           <div class="row g-3">
-            {% for field in form %}
+            {% for field in form.visible_fields %}
               <div class="col-12">
                 <label class="form-label-custom" for="{{ field.id_for_label }}">{{ field.label }}</label>
-                {% if field.name == 'logo_url' %}
-                  <img id="club-logo-preview" class="club-logo" alt="Logo du club" hidden>
+                {% if field.name == 'country' %}
+                  <div class="country-input">
+                    <img id="club-country-flag" class="country-flag" alt="" hidden>
+                    {{ field }}
+                  </div>
+                {% else %}
+                  {{ field }}
                 {% endif %}
-                {{ field }}
                 {{ field.errors }}
                 {% if field.name == 'club_name' %}
                   <div id="club-search-status" role="status"></div>
@@ -134,13 +147,14 @@
           </div>
 
           <button type="submit" class="btn-save">
-            <i class="ti ti-device-floppy"></i> Enregistrer
+            {% if function_step %}<i class="ti ti-device-floppy"></i> Enregistrer
+            {% else %}Suivant <i class="ti ti-arrow-right"></i>{% endif %}
           </button>
         </form>
 
-        <a href="{% url 'clubs:dashboard' %}" class="btn-dashboard">
-          <i class="ti ti-layout-dashboard"></i> Aller au Tableau de bord →
-        </a>
+        {% if function_step %}
+          <a href="{% url 'clubs:profile_edit' %}" class="btn-dashboard">← Retour aux informations du club</a>
+        {% endif %}
       </div>
 
     </div>
@@ -156,7 +170,10 @@
   </div>
 
   <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-  <script src="{% static 'js/club_profile.js' %}" defer></script>
+  {% if not function_step %}
+    {{ country_codes|json_script:"club-country-codes" }}
+    <script src="{% static 'js/club_profile.js' %}?v=2" defer></script>
+  {% endif %}
   <script src="{% static 'js/i18n.js' %}?v=10"></script>
 </body>
 </html>
