@@ -56,6 +56,7 @@ def club_profile_edit(request):
     if profile.parent_club_id and not function_step:
         return redirect(reverse("clubs:profile_edit") + "?step=2")
     form_class = ClubFunctionForm if function_step else ClubProfileForm
+    first_completion = function_step and not (profile.member_first_name and profile.member_last_name)
 
     if request.method == "POST":
         form = form_class(request.POST, request.FILES, instance=profile)
@@ -63,6 +64,8 @@ def club_profile_edit(request):
             form.save()
             if not function_step:
                 return redirect(reverse("clubs:profile_edit") + "?step=2")
+            if first_completion and not profile.parent_club_id:
+                return redirect("clubs:profile_success")
             messages.success(request, "Profil club mis à jour ✅")
             return redirect("clubs:profile")
     else:
@@ -77,6 +80,19 @@ def club_profile_edit(request):
 
 
 @login_required
+def club_profile_success(request):
+    if request.user.role != User.Role.CLUB:
+        return redirect("home")
+    profile = get_object_or_404(ClubProfile, user=request.user)
+    if not profile.member_first_name or not profile.member_last_name or profile.parent_club_id:
+        return redirect("clubs:profile")
+    return render(request, "clubs/profile_edit.html", {
+        "profile_success": True,
+        **club_share_context(request, profile),
+    })
+
+
+@login_required
 def club_profile(request):
     if request.user.role != User.Role.CLUB:
         return redirect("home")
@@ -85,19 +101,25 @@ def club_profile(request):
         return redirect("clubs:profile_edit")
 
     club = profile.parent_club or profile
-    token = signing.dumps(club.pk, salt=INVITE_SALT)
-    invite_url = request.build_absolute_uri(reverse("clubs:invite", args=[token]))
-    invite_text = f"Rejoins {club.club_name} sur FOOTOP : {invite_url}"
     return render(request, "clubs/profile_edit.html", {
         "profile": profile,
         "club": club,
         "overview": True,
+        **club_share_context(request, club),
+    })
+
+
+def club_share_context(request, club):
+    token = signing.dumps(club.pk, salt=INVITE_SALT)
+    invite_url = request.build_absolute_uri(reverse("clubs:invite", args=[token]))
+    invite_text = f"Rejoins {club.club_name} sur FOOTOP : {invite_url}"
+    return {
         "invite_url": invite_url,
         "whatsapp_url": "https://wa.me/?" + urlencode({"text": invite_text}),
         "email_url": "mailto:?" + urlencode({
             "subject": "Invitation FOOTOP", "body": invite_text,
         }).replace("+", "%20"),
-    })
+    }
 
 
 def club_invite(request, token):
