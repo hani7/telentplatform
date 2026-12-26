@@ -53,6 +53,10 @@
     }
     .form-control-custom::placeholder { color: rgba(255,255,255,0.4); }
     .form-control-custom:focus { outline: none; border-color: #f1b10f; background: rgba(255,255,255,0.13); }
+    .club-logo { width: 52px; height: 52px; object-fit: contain; margin-bottom: 8px; }
+    .club-results { display: grid; gap: 4px; margin-top: 6px; }
+    .club-results button { text-align: start; }
+    .club-results img { width: 24px; height: 24px; object-fit: contain; margin-inline-end: 8px; }
 
     .msg-bar { border-radius: 12px; padding: 0.65rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; }
 
@@ -106,22 +110,27 @@
       {% endfor %}
 
       <div class="form-card">
-        <form method="post">
+        <form method="post" id="club-profile-form"
+              data-search-url="{% url 'players:api_clubs_search' %}"
+              data-league-url="{% url 'players:api_clubs_division' %}">
           {% csrf_token %}
+          {{ form.non_field_errors }}
 
           <div class="row g-3">
-            <div class="col-12">
-              <span class="form-label-custom">Nom du club</span>
-              <input class="form-control-custom" name="club_name"
-                     value="{{ form.club_name.value|default:'' }}"
-                     placeholder="Ex: JS Kabylie, MC Alger...">
-            </div>
-            <div class="col-12">
-              <span class="form-label-custom">Fonction</span>
-              <input class="form-control-custom" name="function"
-                     value="{{ form.function.value|default:'' }}"
-                     placeholder="Ex: Président, Directeur sportif, Recruteur...">
-            </div>
+            {% for field in form %}
+              <div class="col-12">
+                <label class="form-label-custom" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% if field.name == 'logo_url' %}
+                  <img id="club-logo-preview" class="club-logo" alt="Logo du club" hidden>
+                {% endif %}
+                {{ field }}
+                {{ field.errors }}
+                {% if field.name == 'club_name' %}
+                  <div id="club-search-status" role="status"></div>
+                  <div id="club-search-results" class="club-results"></div>
+                {% endif %}
+              </div>
+            {% endfor %}
           </div>
 
           <button type="submit" class="btn-save">
@@ -147,6 +156,7 @@
   </div>
 
   <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/club_profile.js' %}" defer></script>
   <script src="{% static 'js/i18n.js' %}?v=10"></script>
 </body>
 </html>
