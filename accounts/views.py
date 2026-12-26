@@ -4,7 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_http_methods, require_POST
 from django.contrib.auth.views import LoginView
 
-from .forms import LoginForm, BaseRegisterForm
+from .forms import LoginForm, BaseRegisterForm, ClubRegisterForm
 from .models import User, OTPCode, DEFAULT_OTP_TEST_CODE
 from .utils import EmailDeliveryError, send_otp_email as _send_otp_email
 from players.models import PlayerProfile
@@ -52,8 +52,9 @@ def register_role(request):
 
 
 def _register_generic(request, role, template_name):
+    form_class = ClubRegisterForm if role == User.Role.CLUB else BaseRegisterForm
     if request.method == "POST":
-        form = BaseRegisterForm(request.POST)
+        form = form_class(request.POST)
         if form.is_valid():
             user = form.save(role=role)
 
@@ -96,7 +97,7 @@ def _register_generic(request, role, template_name):
 
             return redirect("accounts:verify_otp")
     else:
-        form = BaseRegisterForm()
+        form = form_class()
 
     return render(request, template_name, {
         "form": form, "role": role, "role_label": dict(User.Role.choices)[role],

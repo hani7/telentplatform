@@ -21,8 +21,10 @@
       </div>
       {% endif %}
     {% endfor %}
+    {% if form.terms %}
     <label class="terms-label" for="id_terms">{{ form.terms }}<span><span data-i18n="accept">J’accepte les</span> <span class="gold" data-i18n="terms">conditions d’utilisation</span> <span data-i18n="and">et la</span> <span class="gold" data-i18n="privacy">politique de confidentialité</span>.</span></label>
     {% if form.terms.errors %}<div class="field-errors" id="id_terms_error" role="alert">{{ form.terms.errors }}</div>{% endif %}
+    {% endif %}
     <button class="gold-button account-submit" type="submit"><span data-i18n="create">Créer mon compte</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
   </form>
   <p class="login-link"><span data-i18n="already">Déjà inscrit ?</span> <a href="{% url 'accounts:login' %}" data-i18n="signin">Se connecter</a></p>

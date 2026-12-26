@@ -91,3 +91,17 @@ class BaseRegisterForm(forms.ModelForm):
         if commit:
             user.save()
         return user
+
+
+class ClubRegisterForm(BaseRegisterForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in ("last_name", "phone", "password2", "terms"):
+            self.fields.pop(name)
+        club_name = self.fields["first_name"]
+        club_name.label = "Nom du club"
+        club_name.required = True
+        club_name.widget.attrs.update({
+            "placeholder": "Nom de votre club",
+            "autocomplete": "organization",
+        })

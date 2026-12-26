@@ -25,7 +25,7 @@
       "footer.profile": "Profil",
       "footer.edit": "Modifier",
       "footer.logout": "Déconnexion",
-      "footer.dashboard": "Dashboard",
+      "footer.dashboard": "Tableau de bord",
       "sidebar.welcome": "Bienvenue sur FOOTOP",
       "sidebar.guest": "Invité",
       "sidebar.copyright": "Tous droits réservés.",
@@ -63,7 +63,12 @@
       "complete.tab_clubs": "Clubs",
       "complete.tab_stats": "Stats",
       "complete.tab_files": "Fichiers",
-      "complete.modify": "Modifier"
+      "complete.modify": "Modifier",
+      "success.eyebrow": "DERNIÈRE ÉTAPE",
+      "success.title": "Vous y êtes presque ! Félicitations !",
+      "success.message": "Votre profil de joueur a bien été créé. Il est maintenant soumis à une vérification et à une validation par notre équipe d’experts. Une fois validé, votre profil pourra être consulté par les clubs, les agents de football et les recruteurs autorisés.",
+      "success.view_profile": "Consulter mon profil",
+      "success.edit_profile": "Modifier mes informations"
     },
     en: {
       "nav.home": "Home",
@@ -116,7 +121,12 @@
       "complete.tab_clubs": "Clubs",
       "complete.tab_stats": "Stats",
       "complete.tab_files": "Files",
-      "complete.modify": "Edit"
+      "complete.modify": "Edit",
+      "success.eyebrow": "FINAL STEP",
+      "success.title": "You’re almost there! Congratulations!",
+      "success.message": "Your player profile has been created successfully. It is now being reviewed and approved by our team of experts. Once approved, your profile can be viewed by clubs, football agents and authorised recruiters.",
+      "success.view_profile": "View my profile",
+      "success.edit_profile": "Edit my information"
     },
     ar: {
       "nav.home": "الرئيسية",
@@ -169,7 +179,12 @@
       "complete.tab_clubs": "الأندية",
       "complete.tab_stats": "إحصاءات",
       "complete.tab_files": "الملفات",
-      "complete.modify": "تعديل"
+      "complete.modify": "تعديل",
+      "success.eyebrow": "الخطوة الأخيرة",
+      "success.title": "لقد اقتربت من النهاية! تهانينا!",
+      "success.message": "تم إنشاء ملف اللاعب الخاص بك بنجاح. يخضع الآن للمراجعة والموافقة من فريق الخبراء لدينا. بعد الموافقة، يمكن للأندية ووكلاء كرة القدم والكشافين المعتمدين الاطلاع على ملفك.",
+      "success.view_profile": "عرض ملفي الشخصي",
+      "success.edit_profile": "تعديل معلوماتي"
     }
   };
 
@@ -191,7 +206,31 @@
     "Tableau de bord": { en: "Dashboard", ar: "لوحة التحكم" },
     "Tableau de bord Agent": { en: "Agent Dashboard", ar: "لوحة تحكم الوكيل" },
     "Tableau de bord Club": { en: "Club Dashboard", ar: "لوحة تحكم النادي" },
-    "Dashboard": { en: "Dashboard", ar: "لوحة التحكم" },
+    "Dashboard": { fr: "Tableau de bord", en: "Dashboard", ar: "لوحة التحكم" },
+    "Logout": { fr: "Déconnexion", en: "Logout", ar: "تسجيل الخروج" },
+    "Edit": { fr: "Modifier", en: "Edit", ar: "تعديل" },
+    "Navigation principale": { en: "Main navigation", ar: "التنقل الرئيسي" },
+    "Profil créé": { en: "Profile created", ar: "تم إنشاء الملف الشخصي" },
+    "Profil agent créé": { en: "Agent profile created", ar: "تم إنشاء ملف الوكيل" },
+    "Compte joueur": { en: "Player account", ar: "حساب اللاعب" },
+    "Succès !": { en: "Success!", ar: "تم بنجاح!" },
+    "Retour à la connexion": { en: "Back to sign in", ar: "العودة إلى تسجيل الدخول" },
+    "Nous vous avons envoyé des instructions par e-mail pour définir votre mot de passe. Vous devriez les recevoir sous peu.": { en: "We emailed you instructions to set your password. They should arrive shortly.", ar: "أرسلنا إليك تعليمات تعيين كلمة المرور عبر البريد الإلكتروني. يُفترض أن تصلك قريبًا." },
+    "Si vous ne recevez pas d'e-mail, assurez-vous que vous avez saisi la bonne adresse e-mail et vérifiez votre dossier de spam.": { en: "If you don’t receive an email, check that you entered the correct address and look in your spam folder.", ar: "إذا لم يصلك البريد، فتأكد من صحة العنوان الذي أدخلته وتحقق من مجلد الرسائل غير المرغوب فيها." },
+    "Le lien de réinitialisation du mot de passe est invalide, peut-être parce qu'il a déjà été utilisé.": { en: "The password reset link is invalid. It may have already been used.", ar: "رابط إعادة تعيين كلمة المرور غير صالح. ربما سبق استخدامه." },
+    "Demander une nouvelle réinitialisation": { en: "Request a new reset link", ar: "اطلب رابطًا جديدًا لإعادة التعيين" },
+    "Principal": { en: "Main", ar: "الرئيسية" },
+    "Vue d’ensemble": { en: "Overview", ar: "نظرة عامة" },
+    "Communauté": { en: "Community", ar: "المجتمع" },
+    "Système": { en: "System", ar: "النظام" },
+    "Administrateur": { en: "Administrator", ar: "مسؤول النظام" },
+    "Administration": { en: "Administration", ar: "الإدارة" },
+    "Gestion des profils": { en: "Profile management", ar: "إدارة الملفات الشخصية" },
+    "Voir le site": { en: "View site", ar: "عرض الموقع" },
+    "Rechercher": { en: "Search", ar: "بحث" },
+    "Rechercher par nom ou e-mail…": { en: "Search by name or email…", ar: "ابحث بالاسم أو البريد الإلكتروني…" },
+    "Tous les statuts": { en: "All statuses", ar: "جميع الحالات" },
+    "Actifs": { en: "Active", ar: "نشط" },
     "Mes Offres": { en: "My Offers", ar: "عروضي" },
     "Mes offres": { en: "My Offers", ar: "عروضي" },
     "Mes Suggestions": { en: "My Suggestions", ar: "ترشيحاتي" },
@@ -242,6 +281,11 @@
     "Félicitations, votre profil joueur a bien été créé.": { en: "Congratulations, your player profile has been created.", ar: "تهانينا، تم إنشاء ملف اللاعب الخاص بك." },
     "Il est maintenant enregistré et pourra être consulté par les clubs, agents et recruteurs autorisés.": { en: "It is now saved and can be viewed by authorized clubs, agents and recruiters.", ar: "تم حفظه الآن ويمكن للأندية والوكلاء والمستكشفون المعتمدون عرضه." },
     "Modifier mes informations": { en: "Edit my information", ar: "تعديل معلوماتي" },
+    "Votre profil d’agent a bien été créé.": { en: "Your agent profile has been created successfully.", ar: "تم إنشاء ملف الوكيل الخاص بك بنجاح." },
+    "Votre profil d’entraîneur a bien été créé.": { en: "Your coach profile has been created successfully.", ar: "تم إنشاء ملف المدرب الخاص بك بنجاح." },
+    "Il est maintenant soumis à une vérification et à une validation par notre équipe d’experts. Une fois validé, vous pourrez consulter les profils des joueurs et des entraîneurs autorisés.": { en: "It is now being reviewed and approved by our team of experts. Once approved, you can view authorised player and coach profiles.", ar: "يخضع الآن للمراجعة والموافقة من فريق الخبراء لدينا. بعد الموافقة، يمكنك عرض ملفات اللاعبين والمدربين المصرح بها." },
+    "Il est maintenant soumis à une vérification et à une validation par notre équipe d’experts. Une fois validé, votre profil pourra être consulté par les clubs, les agents de football et les recruteurs autorisés.": { en: "It is now being reviewed and approved by our team of experts. Once approved, your profile can be viewed by clubs, football agents and authorised recruiters.", ar: "يخضع الآن للمراجعة والموافقة من فريق الخبراء لدينا. بعد الموافقة، يمكن للأندية ووكلاء كرة القدم والكشافين المعتمدين الاطلاع على ملفك." },
+    "Accéder au tableau de bord": { en: "Go to dashboard", ar: "الانتقال إلى لوحة التحكم" },
 
     // Form Field Labels (Player / Coach / Agent / Club)
     "Prénom": { en: "First Name", ar: "الاسم الأول" },
@@ -325,10 +369,18 @@
     "Spécialisation": { en: "Specialization", ar: "التخصص" },
     "Années d'expérience": { en: "Years of Experience", ar: "سنوات الخبرة" },
     "Biographie": { en: "Biography", ar: "السيرة الذاتية" },
+    "Informations professionnelles": { en: "Professional Information", ar: "المعلومات المهنية" },
+    "Licence": { en: "License", ar: "الرخصة" },
+    "Agence": { en: "Agency", ar: "الوكالة" },
+    "Années d’expérience": { en: "Years of Experience", ar: "سنوات الخبرة" },
+    "Licence non renseignée": { en: "License not provided", ar: "الرخصة غير محددة" },
+    "Agence non renseignée": { en: "Agency not provided", ar: "الوكالة غير محددة" },
     "Fonction": { en: "Role / Function", ar: "الصفة / الوظيفة" },
 
     // Actions, Buttons, Tabs, Filters, Offers & Search
     "Enregistrer": { en: "Save", ar: "حفظ" },
+    "Retour": { en: "Back", ar: "رجوع" },
+    "Modifier mot de passe": { en: "Change password", ar: "تغيير كلمة المرور" },
     "Précédent": { en: "Previous", ar: "السابق" },
     "Suivant": { en: "Next", ar: "التالي" },
     "Valider": { en: "Submit", ar: "تأكيد" },
@@ -463,8 +515,12 @@
     "Veuillez entrer votre nouveau mot de passe deux fois.": { en: "Please enter your new password twice.", ar: "يرجى إدخال كلمة المرور الجديدة مرتين." },
     "Changer le mot de passe": { en: "Change Password", ar: "تغيير كلمة المرور" },
     "Mot de passe réinitialisé": { en: "Password Reset", ar: "تمت إعادة تعيين كلمة المرور" },
+    "Modifier le mot de passe": { en: "Change Password", ar: "تغيير كلمة المرور" },
+    "Mot de passe modifié": { en: "Password Changed", ar: "تم تغيير كلمة المرور" },
+    "Votre nouveau mot de passe est actif.": { en: "Your new password is now active.", ar: "كلمة المرور الجديدة مفعلة الآن." },
+    "Retour au profil": { en: "Back to profile", ar: "العودة إلى الملف الشخصي" },
     "Votre mot de passe a été défini. Vous pouvez maintenant vous connecter.": { en: "Your password has been set. You may now sign in.", ar: "تم تعيين كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول." },
-    "Se connecter": { en: "Sign In", ar: "تسجيل الدخول" }
+    "Se connecter": { en: "Sign In", ar: "تسجيل الدخول" },
     "DERNIÈRE ÉTAPE": { en: "FINAL STEP", ar: "الخطوة الأخيرة" },
     "Vous y êtes presque ! Félicitations !": { en: "You’re almost there! Congratulations!", ar: "لقد اقتربت من النهاية! تهانينا!" },
     "Votre profil de joueur a bien été créé. Il est maintenant soumis à une vérification et à une validation par notre équipe d’experts. Une fois validé, votre profil pourra être consulté par les clubs, les agents de football et les recruteurs autorisés.": { en: "Your player profile has been created successfully. It is now subject to review and approval by our team of experts. Once approved, your profile may be viewed by clubs, football agents and authorised recruiters.", ar: "تم إنشاء ملف اللاعب الخاص بك بنجاح. يخضع الآن للمراجعة والموافقة من فريق الخبراء لدينا. بعد الموافقة، يمكن للأندية ووكلاء كرة القدم والكشافين المعتمدين الاطلاع على ملفك." },
@@ -522,7 +578,7 @@
       const entry = PHRASES[trimmed];
       if (!entry) return;
 
-      const translated = lang === "fr" ? trimmed : (entry[lang] || trimmed);
+      const translated = entry[lang] || trimmed;
       const leading = orig.match(/^\s*/)[0];
       const trailing = orig.match(/\s*$/)[0];
       if (textNode.nodeValue !== leading + translated + trailing) {
@@ -532,15 +588,17 @@
   }
 
   function translateAttributes(root, lang) {
-    root.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (el) {
-      if (el.hasAttribute("data-i18n-placeholder")) return;
+    const attributes = ["placeholder", "aria-label", "title"];
+    root.querySelectorAll("[placeholder], [aria-label], [title]").forEach(function (el) {
       let store = origAttrMap.get(el);
       if (!store) { store = {}; origAttrMap.set(el, store); }
-      if (store.placeholder === undefined) store.placeholder = el.placeholder;
-
-      const entry = PHRASES[store.placeholder.trim()];
-      if (entry) {
-        el.placeholder = lang === "fr" ? store.placeholder : (entry[lang] || store.placeholder);
+      for (const attribute of attributes) {
+        if (!el.hasAttribute(attribute)) continue;
+        if (attribute === "placeholder" && el.hasAttribute("data-i18n-placeholder")) continue;
+        if (attribute === "aria-label" && el.hasAttribute("data-i18n-aria")) continue;
+        store[attribute] ??= el.getAttribute(attribute);
+        const entry = PHRASES[store[attribute].trim()];
+        if (entry) el.setAttribute(attribute, entry[lang] || store[attribute]);
       }
     });
   }
@@ -550,11 +608,9 @@
       origAttrMap.set(document.documentElement, { title: document.title });
     }
     const baseTitle = origAttrMap.get(document.documentElement).title;
-    const parts = baseTitle.split(" - ");
-    if (parts.length === 2 && PHRASES[parts[0].trim()]) {
-      const tr = lang === "fr" ? parts[0].trim() : (PHRASES[parts[0].trim()][lang] || parts[0].trim());
-      document.title = tr + " - " + parts[1];
-    }
+    const heading = baseTitle.split(/\s+[-–—]\s+/)[0];
+    const entry = PHRASES[heading.trim()];
+    if (entry) document.title = (entry[lang] || heading) + baseTitle.slice(heading.length);
   }
 
   function applyLanguage(lang) {
@@ -581,7 +637,7 @@
             el.insertAdjacentText("beforeend", " " + dict[key]);
           }
         } else {
-          el.textContent = dict[key];
+          if (el.textContent !== dict[key]) el.textContent = dict[key];
         }
       });
 
